@@ -731,7 +731,7 @@ def resolve_sa_sched(v):
         raise ValueError(f"--sa-sched must be auto:<tag>, got {v!r}")
     f = io_utils.RES / f"run_{v.split(':', 1)[1]}_sel.json"
     if not f.exists():
-        raise FileNotFoundError(f"--sa-sched {v}: selection file {f} missing (run scripts/pc1_e5_calib.py --select first)")
+        raise FileNotFoundError(f"--sa-sched {v}: selection file {f} missing (run experiments/chain_schedule.py --select first)")
     s = json.loads(f.read_text()); t0, t1, R = float(s["sa_tau0"]), float(s["sa_tau1"]), int(s["sa_restarts"])
     if not (0 < t1 <= t0 <= 5 and 1 <= R <= 20):
         raise ValueError(f"--sa-sched {v}: implausible selection {s}")

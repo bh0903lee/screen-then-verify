@@ -21,6 +21,7 @@ recomputed with any data tool.
 | `results/runs/`, `results/start_cache/` | per-run result tables and shared start graphs: **in the separate data archive** (see "Results") |
 | `results/*_sketch_acc_metrics.csv`, `results/models/conformal/` | calibration outputs that later runs read (spectral slope kappa, conformal thresholds) |
 | `results/shifted_targets/`, `results/path_type_pools/selection.json` | inputs of later runs: the shifted evaluation targets (`--target-override`) and the chosen path-type variant (`--tswap-path auto`) |
+| `results/unreached_targets/`, `results/run_unreached_targets__calibration_sel.json` | inputs of the annealed chains: the targets no selector satisfies and the calibration targets (`--target-override`), and the chosen cooling schedule (`--sa-sched auto:unreached_targets__calibration`) |
 | `results/claims.csv` | every reported number: paper location, value, result files, computation |
 
 ## Installation
@@ -67,6 +68,9 @@ the downloaded files.
 | `experiments/shifted_targets.py` | evaluation targets moved off the main correlation axis of the Mixed targets (two least-variance directions, both signs); writes `results/shifted_targets/` |
 | `experiments/remeasure_modularity.py` | modularity of targets, starts and first-hit graphs of the partition check under CNM, Louvain, Leiden and the higher-precision oracle |
 | `experiments/path_type_pools.py` | fixed-state diagnostic of the path-length proposal type; `--select` writes `results/path_type_pools/selection.json` |
+| `experiments/unreached_targets.py` | the evaluation targets that no selector of the frontier runs satisfies at u = 0.4 with any of the four operators; writes `results/unreached_targets/population.json` and `.csv` |
+| `experiments/chain_schedule.py` | cooling schedule of the annealed chains on calibration seeds 20–22: `--build` picks the calibration targets, `--select` the schedule (`results/run_unreached_targets__calibration_sel.json`) |
+| `experiments/replay_witness.py` | recomputes every graph an annealed chain found (`--witness`) in a fresh process with the exact oracle; writes `results/run_<tag>_replay.csv` |
 
 Outputs go to `results/run_<tag>/<operator>_seed<seed>_<selector>.csv`.
 
@@ -92,7 +96,12 @@ verifications per step), `--beam-multiband` (all `--beam-bands` recorded in one 
 `--warm-strict` (a start or target missing from the cache is an error); `--tswap-path C|P|G|fake|auto` (a path-length
 type for typed swap; `fake` is the control) with `--tswap-path-roots`, `--tswap-path-replace`; `--prop-stats` and
 `--report-resid` (record-only columns); `--louvain-max-passes n` (record-only cap on the passes of one Louvain level,
-used for one higher-precision run whose Louvain level did not terminate; results are identical whenever a level ends).
+used for one higher-precision run whose Louvain level did not terminate; results are identical whenever a level ends);
+for the chains (`sa_free` and the other chain selectors) `--sa-budget` (proposals, one exact evaluation each),
+`--sa-tau0`, `--sa-tau1` (geometric temperature schedule), `--sa-restarts`, `--sa-sched auto:<name>` (schedule read from
+`results/run_<name>_sel.json`), `--sa-stall-restart` (restart from the start graph after three consecutive empty
+candidate batches), `--stop-band u` (stop at the first state inside band u) and `--witness` (save the first graph inside
+the band to `results/run_<tag>/witness/`).
 
 ## Reproducing the paper
 
@@ -113,6 +122,9 @@ otherwise; run the files in this order, since later steps read what earlier ones
    runs exist. Run `frontier.txt` before `robustness.txt`, `tolerance_profiles.txt`, `shifted_targets.txt`,
    `partition_check.txt` and `path_type.txt`: their runs assert that they start from the same graphs
    (`--expect-start-from`), and `shifted_targets.py` reads the start hashes of the frontier runs.
+   Run `frontier.txt` also before `unreached_targets.txt`, which runs in file order: the greedy screen on the
+   calibration seeds, `chain_schedule.py --build`, the three calibration schedules, `--select`, `unreached_targets.py`
+   (reads the frontier runs), the chains, and `replay_witness.py`.
    `shifted_targets.txt`, `partition_check.txt` and `path_type.txt` run in file order (targets before runs; the
    `remeasure_modularity.py --part hits` lines after the runs whose graphs they read; the path-type pools, which read the
    candidate pools of `candidate_pool.txt`, and `--select` before the runs). The two GCN-predictor lines for
@@ -157,6 +169,10 @@ It adds `results/runs/` and `results/start_cache/`:
   higher-precision oracle (`remeasure_modularity.py`);
 - `results/runs/path_type/fixed_state_candidates.csv.gz`, `fixed_state_pools.csv.gz`: the fixed-state path-type
   diagnostic, one row per candidate and per (state, pool) (`path_type_pools.py`);
+- `results/runs/unreached_targets/annealed_chain_witness/`: the `--witness` record of each of the 230 annealed chains
+  (operator, seed, target); the 51 with `hit` true hold the graph found inside the bands (node order and adjacency as
+  in the run), and `annealed_chain_replay.csv.gz` is their fresh-process recheck (`replay_witness.py`). To rerun the
+  recheck on these records, copy the folder to `results/run_unreached_targets__annealed_chain/witness/`;
 - `results/start_cache/<name>/`: start graphs and targets of the synthetic runs.
 
 Trained models, candidate pools used as training data and value-network checkpoints are not distributed; `jobs/`
