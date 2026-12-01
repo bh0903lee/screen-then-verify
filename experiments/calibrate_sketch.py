@@ -17,8 +17,9 @@ def timed_oracle(G):
     return m, t
 
 
-def run(arm, seed, n_targets, n_steps, tag, k_big=16, split="eval", source="mix7", warm="ws", kband=None, noise_k=None, families=None):
-    cfg = M.Cfg(source=source, warm=warm, kband=tuple(kband) if kband else P.KBAND, noise_k=noise_k, **({"families": list(families)} if families else {}))
+def run(arm, seed, n_targets, n_steps, tag, k_big=16, split="eval", source="mix7", warm="ws", kband=None, noise_k=None, families=None, degree=6.0):
+    cfg = M.Cfg(source=source, warm=warm, kband=tuple(kband) if kband else P.KBAND, noise_k=noise_k, **({"families": list(families)} if families else {}),
+                **({"mean_degree": float(degree)} if float(degree) != 6.0 else {}))
     cfg.arm_weights = M.arm_weights_of(arm); groups = P.arm_groups(arm); rows = []
     if split == "train" and warm == "noised" and source == "mix7":
         import targets as PT
@@ -157,13 +158,15 @@ if __name__ == "__main__":
     ap.add_argument("--oracle-lam", default="exact", choices=["eigsh", "eigh", "exact"])
     ap.add_argument("--warm", default="ws"); ap.add_argument("--kband", type=float, nargs=2, default=None)
     ap.add_argument("--families", nargs="+", default=None)
+    ap.add_argument("--degree", type=float, default=6.0)
     ap.add_argument("--oracle-apl", default="nx", choices=["nx", "igraph"])
     a = ap.parse_args()
     M.set_nodes(a.nodes)
     M.set_oracle_lam(a.oracle_lam)
     M.set_oracle_apl(a.oracle_apl)
+    M.set_degree(a.degree)
     if a.summary:
         summary(a.tag, None, exclude_family=a.exclude_family, out_tag=a.out_tag, fig_dir=a.fig_dir)
     else:
         warm, nk = M.parse_warm(a.warm)
-        run(a.arm, a.seed, a.targets, a.steps, a.tag, split=a.split, source=a.source, warm=warm, kband=a.kband, noise_k=nk, families=a.families)
+        run(a.arm, a.seed, a.targets, a.steps, a.tag, split=a.split, source=a.source, warm=warm, kband=a.kband, noise_k=nk, families=a.families, degree=a.degree)

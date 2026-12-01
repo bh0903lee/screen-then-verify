@@ -1,5 +1,6 @@
 """Edit operators (swap, 3-swap, rewire, add/delete, joint-degree swap) and typed, screened and diverse proposals."""
 import random
+import time
 import numpy as np
 import networkx as nx
 from networkx.algorithms.community import greedy_modularity_communities
@@ -367,7 +368,89 @@ def _kind_score(G, op, kind, ctx):
     raise ValueError(kind)
 
 
-KIND_METRIC = {"r": "assortativity", "tri": "clustering", "comm": "modularity", "spec": "spectral_gap"}
+KIND_METRIC = {"r": "assortativity", "tri": "clustering", "comm": "modularity", "spec": "spectral_gap", "path": "avg_path_length"}
+
+PATH_CFG = None
+PATH_MODES = ("C", "P", "G", "fake")
+PATH_GPAIR = 16
+STATS_ON = False
+PATH_STATS = {}
+_PSTAT_KEYS = ("path_steps", "path_req", "path_fill", "path_tries", "path_disc", "t_prop_s", "t_path_s")
+
+
+def path_stats_reset():
+    PATH_STATS.clear(); PATH_STATS.update({k: 0 for k in _PSTAT_KEYS}); PATH_STATS["t_prop_s"] = 0.0; PATH_STATS["t_path_s"] = 0.0
+
+
+path_stats_reset()
+
+
+def _bfs_all(G, roots):
+    return [nx.single_source_shortest_path_length(G, s) for s in roots]
+
+
+def _lhat(dists, n):
+    if any(len(d) < n for d in dists):
+        return None
+    return float(np.mean([sum(d.values()) / (n - 1) for d in dists]))
+
+
+def _lb(dist, u, v):
+    return max(abs(D[u] - D[v]) for D in dist)
+
+
+def _far_swap(G, nodes, rng, dist):
+    A = nodes[rng.randrange(len(nodes))]; NA = G[A]; best, bl = None, -1
+    for B in rng.sample(nodes, min(PATH_GPAIR, len(nodes))):
+        if B == A or B in NA:
+            continue
+        l_ = _lb(dist, A, B)
+        if l_ > bl:
+            bl, best = l_, B
+    if best is None or bl < 2:
+        return None
+    B = best; ca = [x for x in G[A] if x != B]
+    if not ca:
+        return None
+    C = ca[rng.randrange(len(ca))]; db = [x for x in G[B] if x not in (A, C)]
+    if not db:
+        return None
+    D = db[rng.randrange(len(db))]
+    if G.has_edge(C, D):
+        return None
+    return ("swap", (A, C, D, B), "swap")
+
+
+def _sample_path(G, edges, nodes, rng, want, ctx):
+    mode = PATH_CFG["mode"]
+    if mode == "fake":
+        op = _sample_swap(G, edges, rng)
+        return (op[0], op[1], "tswap:fake") if op else None
+    n = G.number_of_nodes(); roots = ctx["roots"]; dist = ctx["dist"]; l0 = ctx["lhat"]
+    use_c = want > 0 or mode == "C"
+    for _ in range(_TRIES):
+        if STATS_ON:
+            PATH_STATS["path_tries"] += 1
+        op = _far_swap(G, nodes, rng, dist) if (mode == "G" and want < 0) else _sample_swap(G, edges, rng)
+        if op is None:
+            continue
+        if mode == "P" and want < 0:
+            a, b, c, d = op[1]
+            if _lb(dist, a, d) + _lb(dist, c, b) - 2 <= 0:
+                continue
+        apply_op(G, op)
+        try:
+            if use_c:
+                l1 = _lhat(_bfs_all(G, roots), n); ok = l1 is not None and (l1 - l0) * want > 0; disc = l1 is None
+            else:
+                ok = nx.is_connected(G); disc = not ok
+        finally:
+            revert_op(G, op)
+        if disc and STATS_ON:
+            PATH_STATS["path_disc"] += 1
+        if ok:
+            return (op[0], op[1], "tswap:path")
+    return None
 
 
 def _uniform_sampler(base_op, G, edges, nodes, rng, kband):
@@ -509,6 +592,7 @@ class DtriScorer:
 def gen_ops(G, groups, K, rng, res=None, kband=KBAND, abl=None, mask_connected=True, weights=None, pswap_model=None):
     if res is None:
         res = np.zeros(5, np.float32)
+    t_g0 = time.perf_counter() if STATS_ON else None
     w = weights or {gr: 1 for gr in groups}; tot = sum(w[gr] for gr in groups)
     share = {gr: (K * w[gr]) // tot for gr in groups}; share[groups[0]] += K - sum(share.values())
     nodes = list(G.nodes()); edges = list(G.edges()); n = G.number_of_nodes()
@@ -527,15 +611,34 @@ def gen_ops(G, groups, K, rng, res=None, kband=KBAND, abl=None, mask_connected=T
         elif gr in TYPED_GROUPS:
             base_op = TYPED_GROUPS[gr]
             kinds = TADDDEL_KINDS if gr == "tadddel" else ([k for k in TSWAP_KINDS if k != "r"] if gr == "tjdm" else TSWAP_KINDS)
+            pc = PATH_CFG if gr == "tswap" else None
+            if pc is not None:
+                kinds = ["path"] if pc.get("only") else [k for k in kinds if k != pc.get("replace")] + ["path"]
             wants = {k: _want(res, KIND_METRIC[k]) for k in kinds}
             active = [k for k in kinds if wants[k] != 0]
+            if pc is not None and wants["path"] != 0:
+                if STATS_ON:
+                    PATH_STATS["path_steps"] += 1
+                if pc["mode"] != "fake":
+                    R_ = int(pc.get("roots", 8))
+                    ctx["roots"] = list(nodes) if (R_ <= 0 or R_ >= len(nodes)) else rng.sample(nodes, R_)
+                    ctx["dist"] = _bfs_all(G, ctx["roots"]); ctx["lhat"] = _lhat(ctx["dist"], n)
             for i in range(cnt):
                 if active:
                     kind = active[i % len(active)]; want = wants[kind]
                 else:
                     kind, want = kinds[0], 0
-                op = (_sample_tadddel(G, edges, nodes, rng, kind, want, ctx, kband) if gr == "tadddel"
-                      else _sample_typed(base_op, G, edges, nodes, rng, kind, want, ctx, kband))
+                if kind == "path" and want != 0:
+                    t_p0 = time.perf_counter()
+                    op = _sample_path(G, edges, nodes, rng, want, ctx)
+                    if STATS_ON:
+                        PATH_STATS["path_req"] += 1; PATH_STATS["path_fill"] += int(op is not None)
+                        PATH_STATS["t_path_s"] += time.perf_counter() - t_p0
+                elif kind == "path":
+                    op = _sample_typed(base_op, G, edges, nodes, rng, kind, 0, ctx, kband)
+                else:
+                    op = (_sample_tadddel(G, edges, nodes, rng, kind, want, ctx, kband) if gr == "tadddel"
+                          else _sample_typed(base_op, G, edges, nodes, rng, kind, want, ctx, kband))
                 if op is not None:
                     got.append(op); st["kinds"][op[2]] = st["kinds"].get(op[2], 0) + 1
         elif gr == "pswap":
@@ -593,6 +696,8 @@ def gen_ops(G, groups, K, rng, res=None, kband=KBAND, abl=None, mask_connected=T
                 masked += 1; continue
         out.append(op)
     st["produced"] = len(out); st["masked"] = masked
+    if t_g0 is not None:
+        PATH_STATS["t_prop_s"] = PATH_STATS.get("t_prop_s", 0.0) + time.perf_counter() - t_g0
     return out, fied, st
 
 

@@ -44,6 +44,10 @@ python experiments/train_direct_predictor.py --arm S_swap --tag training_pools__
 python experiments/train_direct_predictor.py --arm S_tswap --tag training_pools__learner_scaling --train-seeds 100-195 --val-seeds 90-93 --no-refit-val --out results/models/learner_scaling_boosting/s96
 python experiments/train_direct_predictor.py --arm S_tadddel --tag training_pools__learner_scaling --train-seeds 100-195 --val-seeds 90-93 --no-refit-val --out results/models/learner_scaling_boosting/s96
 python experiments/train_direct_predictor.py --arm S_rewire --tag training_pools__learner_scaling --train-seeds 100-195 --val-seeds 90-93 --no-refit-val --out results/models/learner_scaling_boosting/s96
+python experiments/train_direct_predictor.py --arm S_swap --tag training_pools__N400 --out results/models/boosting_N400
+python experiments/train_direct_predictor.py --arm S_tswap --tag training_pools__N400 --out results/models/boosting_N400
+python experiments/train_direct_predictor.py --arm S_tadddel --tag training_pools__N400 --out results/models/boosting_N400
+python experiments/train_direct_predictor.py --arm S_rewire --tag training_pools__N400 --out results/models/boosting_N400
 python experiments/train_gnn_predictor.py --arm S_swap --tag training_pools__gcn_predictor --out results/models/gcn --m3-dir results/models/boosting
 python experiments/train_gnn_predictor.py --arm S_tswap --tag training_pools__gcn_predictor --out results/models/gcn --m3-dir results/models/boosting
 python experiments/train_gnn_predictor.py --arm S_tadddel --tag training_pools__gcn_predictor --out results/models/gcn --m3-dir results/models/boosting
@@ -76,6 +80,10 @@ python experiments/train_gnn_predictor.py --arm S_rewire --tag training_pools__g
 python experiments/train_gnn_predictor.py --arm S_rewire --tag training_pools__gcn_predictor --exclude-family gaussian_part --out results/models/held_out_family/excl_gaussian_part --m3-dir results/models/held_out_family_boosting/excl_gaussian_part
 python experiments/train_gnn_predictor.py --arm S_rewire --tag training_pools__gcn_predictor --exclude-family relaxed_caveman --out results/models/held_out_family/excl_relaxed_caveman --m3-dir results/models/held_out_family_boosting/excl_relaxed_caveman
 python experiments/train_gnn_predictor.py --arm S_rewire --tag training_pools__gcn_predictor --exclude-family extended_ba --out results/models/held_out_family/excl_extended_ba --m3-dir results/models/held_out_family_boosting/excl_extended_ba
+python experiments/train_gnn_predictor.py --arm S_swap --tag training_pools__N400 --out results/models/gcn_N400 --m3-dir results/models/boosting_N400 --ref-tag none --device cuda
+python experiments/train_gnn_predictor.py --arm S_tswap --tag training_pools__N400 --out results/models/gcn_N400 --m3-dir results/models/boosting_N400 --ref-tag none --device cuda
+python experiments/train_gnn_predictor.py --arm S_tadddel --tag training_pools__N400 --out results/models/gcn_N400 --m3-dir results/models/boosting_N400 --ref-tag none --device cuda
+python experiments/train_gnn_predictor.py --arm S_rewire --tag training_pools__N400 --out results/models/gcn_N400 --m3-dir results/models/boosting_N400 --ref-tag none --device cuda
 python experiments/train_ranker.py --arm S_swap --pool-tag training_pools__learner_scaling --train-seeds 100-105 --val-seeds 90-93 --family gin --feat L --target dW --out results/models/learner_scaling_gnn/s6/gin
 python experiments/train_ranker.py --arm S_swap --pool-tag training_pools__learner_scaling --train-seeds 100-105 --val-seeds 90-93 --family ginpe --feat L --target dW --out results/models/learner_scaling_gnn/s6/ginpe
 python experiments/train_ranker.py --arm S_swap --pool-tag training_pools__learner_scaling --train-seeds 100-105 --val-seeds 90-93 --family gps --feat L --target dW --out results/models/learner_scaling_gnn/s6/gps

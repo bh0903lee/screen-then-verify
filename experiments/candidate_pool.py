@@ -23,10 +23,11 @@ def rank_metrics(score, w, bs=BS):
     return out
 
 
-def collect(arm, seed, n_targets, steps, kmax, tag, split="eval", lam_scale="auto:sketch_calibration__N200_seeds20-22", warm_cache=None, target_cache=None, save_pools=False):
+def collect(arm, seed, n_targets, steps, kmax, tag, split="eval", lam_scale="auto:sketch_calibration__N200_seeds20-22", warm_cache=None, target_cache=None, save_pools=False, nodes=200):
     M.set_oracle_lam("exact")
+    M.set_nodes(nodes)
     cfg = M.Cfg(K=kmax, oracle_lam="exact", warm_cache=warm_cache, target_cache=target_cache); cfg.arm_weights = M.arm_weights_of(arm); groups = P.arm_groups(arm)
-    kappa = M.resolve_lam_scale(lam_scale, arm=arm, nodes=200)
+    kappa = M.resolve_lam_scale(lam_scale, arm=arm, nodes=nodes)
     tt, et = M.targets_for(cfg, seed); et = tt if split == "train" else et
     cand_rows = []; feats = []; pools = {}; t0 = time.time(); last = max(steps)
     for ti, (t, fam) in enumerate(et[:n_targets]):
@@ -109,5 +110,6 @@ if __name__ == "__main__":
     ap.add_argument("--tag", default="candidate_pool__evaluation_states"); ap.add_argument("--split", default="eval", choices=("eval", "train"))
     ap.add_argument("--sketch-lam-scale", default="auto:sketch_calibration__N200_seeds20-22"); ap.add_argument("--warm-cache", default=None); ap.add_argument("--target-cache", default=None)
     ap.add_argument("--save-pools", action="store_true")
+    ap.add_argument("--nodes", type=int, default=200)
     a = ap.parse_args()
-    collect(a.arm, a.seed, a.targets, sorted(a.steps), a.kmax, a.tag, split=a.split, lam_scale=a.sketch_lam_scale, warm_cache=a.warm_cache, target_cache=a.target_cache, save_pools=a.save_pools)
+    collect(a.arm, a.seed, a.targets, sorted(a.steps), a.kmax, a.tag, split=a.split, lam_scale=a.sketch_lam_scale, warm_cache=a.warm_cache, target_cache=a.target_cache, save_pools=a.save_pools, nodes=a.nodes)

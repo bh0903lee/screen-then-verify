@@ -17,9 +17,10 @@ recomputed with any data tool.
 | `experiments/` | command-line entry points (below) |
 | `baselines/generative/` | wrappers around two public graph generators (not included; see "Generative baselines") |
 | `jobs/` | `<experiment>.txt`: the exact command line of every run behind the paper, one per line |
-| `data/` | `networks.csv` (28 public networks: source URL, SHA-256, citation), `network_clusters.csv`, `download_networks.py` |
+| `data/` | `networks.csv` (28 public networks: source URL, SHA-256, citation, and their five statistics), `network_clusters.csv`, `download_networks.py` |
 | `results/runs/`, `results/start_cache/` | per-run result tables and shared start graphs: **in the separate data archive** (see "Results") |
 | `results/*_sketch_acc_metrics.csv`, `results/models/conformal/` | calibration outputs that later runs read (spectral slope kappa, conformal thresholds) |
+| `results/shifted_targets/`, `results/path_type_pools/selection.json` | inputs of later runs: the shifted evaluation targets (`--target-override`) and the chosen path-type variant (`--tswap-path auto`) |
 | `results/claims.csv` | every reported number: paper location, value, result files, computation |
 
 ## Installation
@@ -63,6 +64,9 @@ the downloaded files.
 | `experiments/action_gap.py`, `label_saturation.py`, `value_replay.py` | diagnostics of the value learners |
 | `experiments/start_diagnostics.py` | start graphs of the real-network runs at four randomization strengths (start score, distance to the network, typed support of the reversing swaps) |
 | `experiments/spreading_outcomes.py` | conditional modularity shifts: SIR calibration and threshold choice on the real network, spreading outcomes of the edited graphs |
+| `experiments/shifted_targets.py` | evaluation targets moved off the main correlation axis of the Mixed targets (two least-variance directions, both signs); writes `results/shifted_targets/` |
+| `experiments/remeasure_modularity.py` | modularity of targets, starts and first-hit graphs of the partition check under CNM, Louvain, Leiden and the higher-precision oracle |
+| `experiments/path_type_pools.py` | fixed-state diagnostic of the path-length proposal type; `--select` writes `results/path_type_pools/selection.json` |
 
 Outputs go to `results/run_<tag>/<operator>_seed<seed>_<selector>.csv`.
 
@@ -77,6 +81,18 @@ oracle screen; `a+b` mixes operators, `a@m+b@n` fixes the candidate share, `L1`â
 verified); `uct`; `sa_free`, `hill`, `hill_free`, `mcmcf*` (chains); `rho*`, `rhov*` (synthetic rankers of given
 quality); `skq<q>` (Sketch with q verifications); `cv<alpha>` (adaptive verification); `olr_k8`, `olrm_k8`, `ogb_k8`,
 `mf_k8`, `bsk_k8`, `lsk_k8` (generic online surrogates).
+
+**Further options** used by the later experiments (each leaves a run unchanged at its default): `--beam-k-expand c`
+(children drawn per frontier graph of the beam), `--beam-width b` and `--beam-verify v` (Sketch-Beam width and
+verifications per step), `--beam-multiband` (all `--beam-bands` recorded in one pass); `--tol-profile` (`C=0.5`, `ell=0.5`,
+`Q=0.5`, `lam=0.5`, `r=0.5`: one tolerance unit halved; `iqr:0.22`: every unit 0.22 of the interquartile range over
+`data/networks.csv`); `--degree d` with `--kband` (mean degree of targets and warm starts); `--target-override <file>`
+(shifted targets on the original starts); `--expect-start-from <run>` (asserts the start hashes of an earlier run);
+`--oracle-q best` (modularity as the maximum over the CNM and five Louvain partitions, the higher-precision oracle);
+`--warm-strict` (a start or target missing from the cache is an error); `--tswap-path C|P|G|fake|auto` (a path-length
+type for typed swap; `fake` is the control) with `--tswap-path-roots`, `--tswap-path-replace`; `--prop-stats` and
+`--report-resid` (record-only columns); `--louvain-max-passes n` (record-only cap on the passes of one Louvain level,
+used for one higher-precision run whose Louvain level did not terminate; results are identical whenever a level ends).
 
 ## Reproducing the paper
 
@@ -94,7 +110,13 @@ otherwise; run the files in this order, since later steps read what earlier ones
    `modularity_shift.txt` runs in file order: calibration and threshold choice on each real network, the editing runs,
    then the outcome lines, which read the graphs the editing runs save. The `start_diagnostics.py` lines of
    `real_strengths.txt` compare the strongest-randomization starts with the starts of `real_networks.txt` when those
-   runs exist.
+   runs exist. Run `frontier.txt` before `robustness.txt`, `tolerance_profiles.txt`, `shifted_targets.txt`,
+   `partition_check.txt` and `path_type.txt`: their runs assert that they start from the same graphs
+   (`--expect-start-from`), and `shifted_targets.py` reads the start hashes of the frontier runs.
+   `shifted_targets.txt`, `partition_check.txt` and `path_type.txt` run in file order (targets before runs; the
+   `remeasure_modularity.py --part hits` lines after the runs whose graphs they read; the path-type pools, which read the
+   candidate pools of `candidate_pool.txt`, and `--select` before the runs). The two GCN-predictor lines for
+   `N400` in `model_training.txt` use `--device cuda`; `--device cpu` gives the same procedure without a GPU.
 5. `jobs/generative.txt` â€” generative baselines, in file order (see "Generative baselines").
 
 The synthetic runs read their start graphs and targets from `results/start_cache/` (`--warm-cache`, `--target-cache`).
@@ -130,6 +152,11 @@ It adds `results/runs/` and `results/start_cache/`:
   shifts, the first graph inside the band (or the lowest-W graph of an unsatisfied run) with its five statistics, the drift
   `D4` of the other four statistics in tolerance units, and its SIR and threshold-model outcomes; and the transmission
   probabilities and threshold chosen on each real network;
+- `results/runs/partition_check/remeasured_targets_starts.csv.gz`, `remeasured_first_hits.csv.gz`: modularity of the
+  targets, starts and first-hit graphs of the partition check under CNM, Louvain (20 seeds), Leiden (20 seeds) and the
+  higher-precision oracle (`remeasure_modularity.py`);
+- `results/runs/path_type/fixed_state_candidates.csv.gz`, `fixed_state_pools.csv.gz`: the fixed-state path-type
+  diagnostic, one row per candidate and per (state, pool) (`path_type_pools.py`);
 - `results/start_cache/<name>/`: start graphs and targets of the synthetic runs.
 
 Trained models, candidate pools used as training data and value-network checkpoints are not distributed; `jobs/`

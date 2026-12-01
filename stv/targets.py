@@ -8,6 +8,7 @@ sys.path[:0] = [str(_REPO / "stv"), str(_REPO / "experiments")]
 import graph_env as base
 
 N = 200; KBAND = (5.5, 6.5); MIN_N = 150
+KD = 6.0
 KEYS = base.KEYS
 FAMILIES = ["ws", "holme_kim", "sbm", "soft_rgg", "gaussian_part", "relaxed_caveman", "extended_ba"]
 
@@ -24,38 +25,56 @@ def _seed(rng):
     return int(rng.integers(1 << 30))
 
 
+def set_degree(kd):
+    global KD
+    KD = float(kd)
+
+
+def kband_for(kd):
+    return (float(kd) - 0.5, float(kd) + 0.5)
+
+
+def _k_int():
+    return int(round(KD))
+
+
+def _m_ba():
+    return max(1, int(round(KD / 2.0)))
+
+
 def g_ws(rng):
-    return _lcc(nx.watts_strogatz_graph(N, 6, float(rng.uniform(0.02, 0.6)), seed=_seed(rng)))
+    return _lcc(nx.watts_strogatz_graph(N, _k_int(), float(rng.uniform(0.02, 0.6)), seed=_seed(rng)))
 
 
 def g_holme_kim(rng):
-    return _lcc(nx.powerlaw_cluster_graph(N, 3, float(rng.uniform(0.0, 1.0)), seed=_seed(rng)))
+    return _lcc(nx.powerlaw_cluster_graph(N, _m_ba(), float(rng.uniform(0.0, 1.0)), seed=_seed(rng)))
 
 
 def g_sbm(rng):
     b = int(rng.integers(2, 7)); sizes = [N // b] * b; sizes[0] += N - sum(sizes); s = N / b
-    ratio = float(rng.uniform(1.5, 20.0)); pout = 6.0 / (ratio * (s - 1) + (N - s)); pin = min(1.0, ratio * pout)
+    ratio = float(rng.uniform(1.5, 20.0)); pout = KD / (ratio * (s - 1) + (N - s)); pin = min(1.0, ratio * pout)
     P = np.full((b, b), pout); np.fill_diagonal(P, pin)
     return _lcc(nx.stochastic_block_model(sizes, P, seed=_seed(rng)))
 
 
 def g_soft_rgg(rng):
-    r = float(np.sqrt(6.0 / (N * np.pi)) * rng.uniform(0.95, 1.25))
+    r = float(np.sqrt(KD / (N * np.pi)) * rng.uniform(0.95, 1.25))
     return _lcc(nx.soft_random_geometric_graph(N, r, seed=_seed(rng)))
 
 
 def g_gaussian_part(rng):
     s = int(rng.integers(20, 60)); v = float(rng.uniform(5, 20))
-    pin = float(rng.uniform(0.05, 0.16)); pout = float(rng.uniform(0.004, 0.018))
+    f = KD / 6.0
+    pin = float(rng.uniform(0.05 * f, 0.16 * f)); pout = float(rng.uniform(0.004 * f, 0.018 * f))
     return _lcc(nx.gaussian_random_partition_graph(N, s, v, pin, pout, seed=_seed(rng)))
 
 
 def g_relaxed_caveman(rng):
-    return _lcc(nx.relaxed_caveman_graph(N // 7, 7, float(rng.uniform(0.1, 0.5)), seed=_seed(rng)))
+    return _lcc(nx.relaxed_caveman_graph(N // (_k_int() + 1), _k_int() + 1, float(rng.uniform(0.1, 0.5)), seed=_seed(rng)))
 
 
 def g_extended_ba(rng):
-    return _lcc(nx.extended_barabasi_albert_graph(N, 3, float(rng.uniform(0.0, 0.15)), float(rng.uniform(0.0, 0.15)),
+    return _lcc(nx.extended_barabasi_albert_graph(N, _m_ba(), float(rng.uniform(0.0, 0.15)), float(rng.uniform(0.0, 0.15)),
                                                   seed=_seed(rng)))
 
 

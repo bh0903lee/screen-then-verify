@@ -11,6 +11,11 @@ EXP = "run"
 CONFIGS = ((32, 64), (64, 64))
 MAX_EP, LR, BATCH = 15, 1e-3, 64
 torch.set_num_threads(1)
+DEV = None
+
+
+def _d(t):
+    return t if DEV is None else t.to(DEV)
 
 
 def load_pools(arm, tag):
@@ -73,19 +78,19 @@ def run_epoch(net, opt, idx, data, train=True):
         batch = order[b0: b0 + BATCH]; preds = []
         for i in batch:
             sd, ti, st = keys[i]; G, ops, n = graphs[gidx[(sd, int(ti), int(st))]]
-            preds.append(net(an_of(G, n, ops[int(pos[i])]), X[i], torch.from_numpy(Xl[i])))
-        pv = torch.stack(preds); tv = torch.from_numpy(y[batch])
+            preds.append(net(_d(an_of(G, n, ops[int(pos[i])])), _d(X[i]), _d(torch.from_numpy(Xl[i]))))
+        pv = torch.stack(preds); tv = _d(torch.from_numpy(y[batch]))
         if train:
             loss = torch.mean((pv - tv) ** 2); opt.zero_grad(); loss.backward(); opt.step(); loss_sum += float(loss) * len(batch)
         else:
-            out[b0: b0 + len(batch)] = pv.detach().numpy()
+            out[b0: b0 + len(batch)] = pv.detach().cpu().numpy()
     return loss_sum / max(len(order), 1), (None if train else out)
 
 
-def train(arm, tag, out, max_ep=MAX_EP, configs=CONFIGS, m3_dir=None, exclude_family=None):
+def train(arm, tag, out, max_ep=MAX_EP, configs=CONFIGS, m3_dir=None, exclude_family=None, ref_tag="training_pools__direct_predictors"):
     torch.manual_seed(0); np.random.seed(0)
     df, F = load_table(arm, tag); pools = load_pools(arm, tag); out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    same_as_ref = check_same_pools(df, arm)
+    same_as_ref = check_same_pools(df, arm, ref_tag) if ref_tag not in (None, "none") else False
     if exclude_family:
         assert exclude_family in set(df.family), f"family {exclude_family!r} not in the table ({sorted(set(df.family))})"
         keep = (df.family != exclude_family).values; df, F = df[keep].reset_index(drop=True), np.asarray(F)[keep]
@@ -99,7 +104,7 @@ def train(arm, tag, out, max_ep=MAX_EP, configs=CONFIGS, m3_dir=None, exclude_fa
     data = (graphs, gidx, pos, keys, X, Xs, (y / ysd).astype(np.float32)); dv = df.iloc[va].reset_index(drop=True)
     report = []; best = {"top1": None, "top8": None}
     for emb, hid in configs:
-        torch.manual_seed(0); net = PR.make_gnet(Xs.shape[1], emb, hid); opt = torch.optim.Adam(net.parameters(), lr=LR); name = f"gnet_e{emb}_h{hid}"
+        torch.manual_seed(0); net = _d(PR.make_gnet(Xs.shape[1], emb, hid)); opt = torch.optim.Adam(net.parameters(), lr=LR); name = f"gnet_e{emb}_h{hid}"
         for ep in range(1, max_ep + 1):
             t1 = time.time(); tl, _ = run_epoch(net, opt, tr, data, True)
             with torch.no_grad():
@@ -116,7 +121,7 @@ def train(arm, tag, out, max_ep=MAX_EP, configs=CONFIGS, m3_dir=None, exclude_fa
         report.append(dict(arm=arm, feat=PR.GFEAT, model=ref, n_train=0, n_val=len(va), fit_s=0.0, val_rmse=np.nan, **{f"val_{k}": round(float(v), 4) for k, v in state_scores(dv, sc_).items()}))
     allidx = np.arange(len(df))
     for obj in ("top1", "top8"):
-        _, name, (emb, hid), ep = best[obj]; torch.manual_seed(0); net = PR.make_gnet(Xs.shape[1], emb, hid); opt = torch.optim.Adam(net.parameters(), lr=LR); t1 = time.time()
+        _, name, (emb, hid), ep = best[obj]; torch.manual_seed(0); net = _d(PR.make_gnet(Xs.shape[1], emb, hid)); opt = torch.optim.Adam(net.parameters(), lr=LR); t1 = time.time()
         for _ in range(ep):
             run_epoch(net, opt, allidx, data, True)
         meta = dict(selected=f"{name}_ep{ep}", objective=obj, deploy_k=DEPLOY_K, n_fit=int(len(df)), n_local=int(Xs.shape[1]), emb=emb, hidden=hid, epochs=ep, same_pools_as_reference=bool(same_as_ref),
@@ -137,6 +142,8 @@ def train(arm, tag, out, max_ep=MAX_EP, configs=CONFIGS, m3_dir=None, exclude_fa
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--arm", required=True); ap.add_argument("--tag", default="training_pools__gcn_predictor"); ap.add_argument("--out", default=str(io_utils.RES / "models" / "gcn"))
     ap.add_argument("--max-ep", type=int, default=MAX_EP); ap.add_argument("--m3-dir", default=None)
+    ap.add_argument("--ref-tag", default="training_pools__direct_predictors")
+    ap.add_argument("--device", default="cpu")
     ap.add_argument("--exclude-family", default=None)
     a = ap.parse_args()
     if a.exclude_family:
@@ -144,4 +151,7 @@ if __name__ == "__main__":
             sys.exit("--exclude-family must not overwrite the GNN models: give a separate --out")
         if not a.m3_dir:
             sys.exit("--exclude-family needs --m3-dir pointing at direct-predictor models trained without the same family")
-    train(a.arm, a.tag, a.out, max_ep=a.max_ep, m3_dir=a.m3_dir, exclude_family=a.exclude_family)
+    if a.device != "cpu":
+        assert torch.cuda.is_available(), "--device cuda but torch sees no GPU"
+        DEV = torch.device(a.device)
+    train(a.arm, a.tag, a.out, max_ep=a.max_ep, m3_dir=a.m3_dir, exclude_family=a.exclude_family, ref_tag=a.ref_tag)

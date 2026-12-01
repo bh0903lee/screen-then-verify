@@ -38,6 +38,30 @@ python experiments/calibrate_sketch.py --arm S_tswap --seed 20 --split train --w
 python experiments/calibrate_sketch.py --arm S_tswap --seed 21 --split train --warm noised:1250 --nodes 5000 --targets 4 --steps 20 --tag sketch_calibration__N5000 --oracle-lam exact --oracle-apl igraph --families holme_kim sbm soft_rgg extended_ba ws
 python experiments/calibrate_sketch.py --arm S_swap --seed 20 --split train --warm noised:1250 --nodes 5000 --targets 4 --steps 20 --tag sketch_calibration__N5000 --oracle-lam exact --oracle-apl igraph --families ws holme_kim sbm soft_rgg extended_ba
 python experiments/calibrate_sketch.py --arm S_swap --seed 21 --split train --warm noised:1250 --nodes 5000 --targets 4 --steps 20 --tag sketch_calibration__N5000 --oracle-lam exact --oracle-apl igraph --families holme_kim sbm soft_rgg extended_ba ws
+python experiments/calibrate_sketch.py --arm S_swap --seed 20 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_swap --seed 21 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_swap --seed 22 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_tswap --seed 20 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_tswap --seed 21 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_tswap --seed 22 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_tadddel --seed 20 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_tadddel --seed 21 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_tadddel --seed 22 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_rewire --seed 20 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_rewire --seed 21 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_rewire --seed 22 --split train --tag sketch_calibration__degree4 --oracle-lam exact --degree 4 --kband 3.5 4.5
+python experiments/calibrate_sketch.py --arm S_swap --seed 20 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_swap --seed 21 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_swap --seed 22 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_tswap --seed 20 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_tswap --seed 21 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_tswap --seed 22 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_tadddel --seed 20 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_tadddel --seed 21 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_tadddel --seed 22 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_rewire --seed 20 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_rewire --seed 21 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_rewire --seed 22 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
 python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N200_seeds20-22
 python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N400 --nodes 400
 python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N800 --nodes 800
@@ -50,4 +74,6 @@ python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N200_
 python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N200_seeds20-22 --exclude-family extended_ba --out-tag sketch_calibration__N200_lofo_excl_extended_ba --oracle-lam exact
 python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N2000 --oracle-lam exact
 python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N5000 --oracle-lam exact
+python experiments/calibrate_sketch.py --summary --tag sketch_calibration__degree4 --oracle-lam exact
+python experiments/calibrate_sketch.py --summary --tag sketch_calibration__degree10 --oracle-lam exact
 python experiments/conformal_thresholds.py --tag sketch_calibration__conformal_seeds23-25 --kappa-tag sketch_calibration__N200_seeds20-22 --out results/models/conformal/tau.csv

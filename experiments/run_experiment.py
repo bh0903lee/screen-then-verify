@@ -278,9 +278,9 @@ class NoisedEnv(base.SwapEnv):
 
 class CachedSwapEnv(base.SwapEnv):
 
-    def __init__(self, spec, key, cache_dir):
+    def __init__(self, spec, key, cache_dir, strict=False):
         super().__init__(spec, forward_sweep=True)
-        self.key = key; self.cache_dir = Path(cache_dir)
+        self.key = key; self.cache_dir = Path(cache_dir); self.strict = bool(strict)
 
     @staticmethod
     def _load(f):
@@ -292,6 +292,8 @@ class CachedSwapEnv(base.SwapEnv):
         if seed in self._cache:
             return self._cache[seed].copy()
         f = self.cache_dir / f"{self.key}_s{seed}.json"
+        if not f.exists() and self.strict:
+            raise FileNotFoundError(f"warm-start cache miss {f} (strict: E1/E3 runs must reuse the archived start)")
         if not f.exists():
             G = super()._start(seed)
             self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -314,12 +316,16 @@ class CachedSwapEnv(base.SwapEnv):
 
 def make_ws_env(t, cfg):
     if getattr(cfg, "warm_cache", None):
-        ident = {"m": {k: round(float(t[k]), 6) for k in ("clustering", "avg_path_length", "assortativity")},
+        tk = t.get("_wkey", t)
+        ident = {"m": {k: round(float(tk[k]), 6) for k in ("clustering", "avg_path_length", "assortativity")},
                  "deg": [int(x) for x in t.get("degree_seq", [])],
                  "source": cfg.source, "warm": cfg.warm}
+        if float(getattr(cfg, "mean_degree", 6.0)) != 6.0:
+            ident["kd"] = float(cfg.mean_degree)
         key = hashlib.md5(json.dumps(ident, sort_keys=True).encode()).hexdigest()[:16]
         wc = Path(cfg.warm_cache)
-        return CachedSwapEnv(spec_of(t), key, wc if wc.is_absolute() else _REPO / wc)
+        strict = bool(getattr(cfg, "tol_profile", None) or getattr(cfg, "target_override", None) or getattr(cfg, "warm_strict", False))
+        return CachedSwapEnv(spec_of(t), key, wc if wc.is_absolute() else _REPO / wc, strict=strict)
     return base.SwapEnv(spec_of(t), forward_sweep=True)
 
 
@@ -382,6 +388,24 @@ def _modularity_best(G):
         return float(best)
     except Exception:
         return 0.0
+
+
+LOUVAIN_CAP = {"max_passes": None, "hits": 0}
+
+
+def install_louvain_cap(max_passes):
+    import inspect
+    import networkx.algorithms.community.louvain as LV
+    src = inspect.getsource(LV._one_level)
+    old = "    while nb_moves > 0:\n        nb_moves = 0\n"
+    if src.count(old) != 1:
+        raise RuntimeError("install_louvain_cap: networkx _one_level source changed; cannot install the pass cap")
+    new = ("    _passes = 0\n    while nb_moves > 0:\n        _passes += 1\n        if _passes > _LOUVAIN_CAP[\"max_passes\"]:\n"
+           "            _LOUVAIN_CAP[\"hits\"] += 1\n            break\n        nb_moves = 0\n")
+    ns = dict(LV.__dict__); ns["_LOUVAIN_CAP"] = LOUVAIN_CAP
+    exec(compile(src.replace(old, new), LV.__file__, "exec"), ns)
+    LOUVAIN_CAP["max_passes"] = int(max_passes)
+    LV._one_level = ns["_one_level"]
 
 
 def set_oracle_q(mode):
@@ -454,6 +478,106 @@ def set_oracle_lam(mode):
         CM.METRIC_FUNCTIONS["spectral_gap"] = _spectral_gap_exact
     else:
         raise ValueError(f"oracle_lam must be eigsh | eigh | exact, got {mode!r}")
+
+
+TOL_DEFAULT = {k: float(v) for k, v in base.TOL.items()}
+TOL_ALIAS = {"C": "clustering", "clustering": "clustering", "ell": "avg_path_length", "l": "avg_path_length",
+             "avg_path_length": "avg_path_length", "Q": "modularity", "modularity": "modularity", "lam": "spectral_gap",
+             "lam2": "spectral_gap", "spectral_gap": "spectral_gap", "r": "assortativity", "assortativity": "assortativity"}
+REAL_MANIFEST = _REPO / "data" / "networks.csv"
+
+
+def real_iqr():
+    d = pd.read_csv(REAL_MANIFEST)
+    return {k: float(np.percentile(d[k].astype(float), 75) - np.percentile(d[k].astype(float), 25)) for k in base.KEYS}, len(d)
+
+
+def parse_tol_profile(v):
+    if v is None or str(v).strip() in ("", "none", "base"):
+        return None
+    v = str(v).strip(); units = dict(TOL_DEFAULT)
+    if v.lower().startswith("iqr:"):
+        iq, n = real_iqr(); ratio = float(v.split(":", 1)[1])
+        if not 0 < ratio <= 2:
+            raise ValueError(f"--tol-profile {v}: implausible ratio")
+        return {k: round(ratio * iq[k], 6) for k in base.KEYS}
+    for part in v.split(","):
+        k, s = part.split("=")
+        k = TOL_ALIAS.get(k.strip())
+        if k is None:
+            raise ValueError(f"--tol-profile: unknown statistic in {part!r} (use C, ell, Q, lam, r)")
+        s = float(s)
+        if not 0 < s <= 10:
+            raise ValueError(f"--tol-profile: implausible scale in {part!r}")
+        units[k] = TOL_DEFAULT[k] * s
+    return units
+
+
+def check_tol():
+    assert TB.TOL is base.TOL, "bands.TOL is not the base.TOL object"
+    want = np.array([base.TOL[k] for k in base.KEYS], np.float64)
+    assert np.array_equal(SK.TOL, np.array([base.TOL[k] for k in SK.KEYS], np.float64)), f"sketch.TOL {SK.TOL} != base.TOL {want}"
+    for name, mod in list(sys.modules.items()):
+        t = getattr(mod, "TOL", None) if mod is not None else None
+        if t is None or t is base.TOL or t is SK.TOL:
+            continue
+        if isinstance(t, dict) and set(base.KEYS) <= set(t):
+            assert all(float(t[k]) == float(base.TOL[k]) for k in base.KEYS), f"{name}.TOL {t} != base.TOL {base.TOL}"
+        elif isinstance(t, np.ndarray) and t.shape == (len(base.KEYS),):
+            assert np.array_equal(t.astype(np.float64), want), f"{name}.TOL {t} != base.TOL {want}"
+    return {k: float(base.TOL[k]) for k in base.KEYS}
+
+
+def install_tol(units):
+    units = TOL_DEFAULT if units is None else units
+    for k in base.KEYS:
+        base.TOL[k] = float(units[k])
+    SK.TOL[:] = np.array([base.TOL[k] for k in SK.KEYS], np.float64)
+    got = check_tol()
+    if units is not TOL_DEFAULT:
+        log.info(f"[tol] units = {got}")
+    return got
+
+
+def set_degree(kd):
+    kd = float(kd)
+    if kd == PT.KD and kd == base.AVG_DEG:
+        return
+    PT.set_degree(kd); base.AVG_DEG = kd
+    log.info(f"[degree] mean degree = {kd} (targets.KD, graph_env.AVG_DEG; source kband {PT.kband_for(kd)})")
+
+
+def _resolve(p):
+    p = Path(p); return p if p.is_absolute() else _REPO / p
+
+
+def apply_target_override(etargets, seed, path):
+    js = json.loads(_resolve(path).read_text()); out = []
+    for e in js["seeds"].get(str(int(seed)), []):
+        i = int(e["orig_target"]); t0, fam = etargets[i]
+        if fam != e["family"] or any(abs(float(t0[k]) - float(e["orig"][k])) > 1e-9 for k in base.KEYS):
+            raise RuntimeError(f"target override {path}: seed {seed} target {i} does not match the cached target ({fam}, {t0})")
+        t = dict(t0); t.update({k: float(v) for k, v in (e.get("values") or {}).items()})
+        t["_orig_ti"] = i; t["_wkey"] = {k: t0[k] for k in base.KEYS}; t["_expect_hash"] = e.get("start_hash")
+        t["_ov_cols"] = {"orig_target": i, "shift_id": e.get("shift_id", ""), "mahal": e.get("mahal", np.nan), "mahal0": e.get("mahal0", np.nan)}
+        out.append((t, fam))
+    return out
+
+
+def expected_starts(tag, arm, seed):
+    d = io_utils.RES / f"{EXP}_{tag}"; m = {}
+    fs = [f for f in sorted(d.glob(f"{arm}_seed{seed}_*.csv")) if not f.name.endswith("_signal.csv")]
+    if not fs:
+        raise FileNotFoundError(f"--expect-start-from {tag}: no {arm}_seed{seed}_*.csv under {d}")
+    for f in fs:
+        x = pd.read_csv(f, usecols=["target", "start_hash"]).drop_duplicates()
+        for ti, h in zip(x.target, x.start_hash.astype(str)):
+            if m.setdefault(int(ti), h) != h:
+                raise RuntimeError(f"--expect-start-from {tag}: target {ti} has two start hashes ({m[int(ti)]}, {h})")
+    return m
+
+
+STEP1_POOL = {}
 
 
 _PSWAP_CACHE = {}
@@ -599,6 +723,19 @@ def resolve_uct_widen(v, c=1.0):
             raise ValueError(f"--uct-widen {v}: implausible selection {s}")
         return a_, c_
     return float(v), float(c)
+
+
+def resolve_sa_sched(v):
+    v = str(v)
+    if not v.lower().startswith("auto:"):
+        raise ValueError(f"--sa-sched must be auto:<tag>, got {v!r}")
+    f = io_utils.RES / f"run_{v.split(':', 1)[1]}_sel.json"
+    if not f.exists():
+        raise FileNotFoundError(f"--sa-sched {v}: selection file {f} missing (run scripts/pc1_e5_calib.py --select first)")
+    s = json.loads(f.read_text()); t0, t1, R = float(s["sa_tau0"]), float(s["sa_tau1"]), int(s["sa_restarts"])
+    if not (0 < t1 <= t0 <= 5 and 1 <= R <= 20):
+        raise ValueError(f"--sa-sched {v}: implausible selection {s}")
+    return t0, t1, R
 
 
 def resolve_lam_scale(v, arm=None, nodes=200):
@@ -1094,7 +1231,7 @@ def sa_temperature(policy, i, B, cfg):
     return 0.0
 
 
-def sa_rollout(policy, env, groups, sd, cfg, fam=None, weights=None):
+def sa_rollout(policy, env, groups, sd, cfg, fam=None, weights=None, ckpt=None):
     t_w0 = time.perf_counter(); n_ev0 = getattr(env, "n_eval", 0); t_ev0 = getattr(env, "t_eval", 0.0)
     G, res, reps = reset_connected(env, sd); G = G.copy(); n = G.number_of_nodes(); rng = random.Random(sd)
     start_hash = graph_hash(G); B = int(cfg.sa_budget) if cfg.sa_budget else int(cfg.greedy_k * cfg.T)
@@ -1103,41 +1240,111 @@ def sa_rollout(policy, env, groups, sd, cfg, fam=None, weights=None):
     bind0 = base.KEYS[int(np.argmax(np.abs(res)))]; bind_cnt = {k: 0 for k in base.KEYS}
     W = worst(res); n_prop = 0; n_acc = 0; stalls = 0; stop_reason = "budget"
     g_hit = None; band_hit = get_band(SAVE_BAND)
+    stop = get_band(cfg.stop_band) if getattr(cfg, "stop_band", None) else None
+    R = int(getattr(cfg, "sa_restarts", None) or 1); B_r = B // R if R > 1 else B; restart = 0; G_start = G.copy() if R > 1 else None
+    res_start = res.copy(); want_w = bool(getattr(cfg, "witness", False)); wit = None; band_w = stop if stop is not None else band_hit
+    stall_rs = bool(getattr(cfg, "sa_stall_restart", False)); n_stall_rs = 0; prop_at_rs = -1; rs_dry = 0; dep = [0]; d_cur = 0
+    track = R > 1 or stall_rs
+    if stall_rs and G_start is None:
+        G_start = G.copy()
+    deg_start = sorted((int(d) for _, d in G.degree()), reverse=True) if want_w else None
+    ck = ckpt if (ckpt is not None and ckpt.on) else None; resumes = 0
     if cfg.save_graphs and TB.sat_band(res, band_hit):
         g_hit = list(G.edges())
+
+    def _wit_snapshot(G_, r_):
+        m_ = base.compute_metrics(G_, base.KEYS)
+        return dict(nodes=[int(v) for v in G_.nodes()], adj=[[int(u) for u in G_[v]] for v in G_.nodes()],
+                    res_inrun=[float(x) for x in r_], metrics_post={k: float(m_[k]) for k in base.KEYS},
+                    n_nodes=G_.number_of_nodes(), n_edges=G_.number_of_edges(), proposals_to_hit=n_prop, evals_to_hit=getattr(env, "n_eval", 0) - n_ev0,
+                    edits_to_hit=None)
+
+    if want_w and TB.sat_band(res, band_w):
+        wit = _wit_snapshot(G, res); wit["edits_to_hit"] = 0
+    if ck is not None:
+        st_ = ck.load()
+        if st_ is not None and st_.get("done"):
+            env.n_eval = n_ev0 + st_["n_eval_d"]; env.t_eval = t_ev0 + st_["t_eval_d"]
+            return st_["out"]
+        if st_ is not None:
+            (G, res, W, pool, traj, oracle, chosen, orc_cum, acc, tot_cum, wall_cum, bind_cnt, n_prop, n_acc, stalls, g_hit, wit, restart,
+             G_start) = (st_[k] for k in ("G", "res", "W", "pool", "traj", "oracle", "chosen", "orc_cum", "acc", "tot_cum", "wall_cum",
+                                          "bind_cnt", "n_prop", "n_acc", "stalls", "g_hit", "wit", "restart", "G_start"))
+            rng.setstate(st_["rng"]); _set_rng_states(st_["rng_glob"]); resumes = st_.get("resumes", 0) + 1
+            n_stall_rs, prop_at_rs, rs_dry, dep, d_cur = (st_.get("n_stall_rs", 0), st_.get("prop_at_rs", -1), st_.get("rs_dry", 0),
+                                                          st_.get("dep", [0]), st_.get("d_cur", 0))
+            env.n_eval = n_ev0 + st_["n_eval_d"]; env.t_eval = t_ev0 + st_["t_eval_d"]; t_w0 = time.perf_counter() - st_["wall"]
     while n_prop < B and (policy in SA_UNCAPPED or n_acc < cfg.T):
+        if ck is not None and ck.due():
+            ck.save(dict(G=G, res=res, W=W, pool=pool, traj=traj, oracle=oracle, chosen=chosen, orc_cum=orc_cum, acc=acc, tot_cum=tot_cum,
+                         wall_cum=wall_cum, bind_cnt=bind_cnt, n_prop=n_prop, n_acc=n_acc, stalls=stalls, g_hit=g_hit, wit=wit, restart=restart,
+                         G_start=G_start, rng=rng.getstate(), rng_glob=_rng_states(), resumes=resumes, step=n_prop,
+                         n_stall_rs=n_stall_rs, prop_at_rs=prop_at_rs, rs_dry=rs_dry, dep=dep, d_cur=d_cur,
+                         n_eval_d=getattr(env, "n_eval", 0) - n_ev0, t_eval_d=getattr(env, "t_eval", 0.0) - t_ev0, wall=time.perf_counter() - t_w0))
+        if stop is not None and TB.sat_band(res, stop):
+            stop_reason = "stop_band"; break
+        if R > 1 and n_prop >= (restart + 1) * B_r and restart < R - 1:
+            restart += 1; G = G_start.copy(); res = res_start.copy(); W = worst(res); pool = []; stalls = 0
+            traj.append(res.copy()); orc_cum.append(oracle); tot_cum.append(getattr(env, "n_eval", 0) - n_ev0); wall_cum.append(time.perf_counter() - t_w0)
+            d_cur = 0; dep.append(0)
         if not pool:
             ops = candidates(G, groups, res, rng, cfg, acc=acc, env=env, weights=weights, fam=fam)
             if not ops:
                 stalls += 1
+                if stalls >= 3 and stall_rs:
+                    rs_dry = rs_dry + 1 if prop_at_rs == n_prop else 1
+                    if rs_dry >= 3:
+                        stop_reason = "no_candidates"; break
+                    n_stall_rs += 1; prop_at_rs = n_prop; G = G_start.copy(); res = res_start.copy(); W = worst(res); pool = []; stalls = 0; d_cur = 0
+                    traj.append(res.copy()); orc_cum.append(oracle); tot_cum.append(getattr(env, "n_eval", 0) - n_ev0)
+                    wall_cum.append(time.perf_counter() - t_w0); dep.append(0)
+                    log.info(f"    [sa] stall restart {n_stall_rs} at proposal {n_prop}/{B}")
+                    continue
                 if stalls >= 3:
                     stop_reason = "no_candidates"; break
                 continue
             stalls = 0; pool = list(ops); rng.shuffle(pool)
         op = pool.pop()
         r1 = eval_op(env, G, op); oracle += 1; n_prop += 1; W1 = worst(r1); dW = W1 - W
-        tau = sa_temperature(policy, n_prop - 1, B, cfg)
+        tau = sa_temperature(policy, (n_prop - 1) - restart * B_r if R > 1 else n_prop - 1, B_r, cfg)
         if dW <= 0 or (tau > 0 and rng.random() < math.exp(-dW / tau)):
             bind_cnt[base.KEYS[int(np.argmax(np.abs(res)))]] += 1
             P.apply_op(G, op); res = r1; W = W1; n_acc += 1; pool = []
             traj.append(res.copy()); chosen.append(op); orc_cum.append(oracle)
             tot_cum.append(getattr(env, "n_eval", 0) - n_ev0); wall_cum.append(time.perf_counter() - t_w0)
+            d_cur += 1; dep.append(d_cur)
             if cfg.save_graphs and g_hit is None and TB.sat_band(res, band_hit):
                 g_hit = list(G.edges())
+            if want_w and wit is None and TB.sat_band(res, band_w):
+                wit = _wit_snapshot(G, res); wit["edits_to_hit"] = int(d_cur)
     if stop_reason == "budget" and n_prop < B:
         stop_reason = "edit_cap"
     nreq = max(acc.get("requested", 1), 1); nsteps = max(n_acc, 1)
-    return dict(traj=traj, oracle=oracle, oracle_cum=orc_cum, tot_cum=tot_cum, wall_cum=wall_cum,
-                g_hit=g_hit, g_final=(list(G.edges()) if cfg.save_graphs else None),
-                oracle_total=getattr(env, "n_eval", 0) - n_ev0, sa_stop=stop_reason, t_wall=round(time.perf_counter() - t_w0, 3), oracle_time=round(getattr(env, "t_eval", 0.0) - t_ev0, 3), start_hash=start_hash, kbar_start=kbar0, kbar_final=P.kbar(G),
-                best_worst=min(worst(r) for r in traj), bind0=bind0, ws_repairs=reps, screen_calls=acc.get("screen_calls", 0),
-                sketch_calls=0, sketch_cand=0, sketch_time=0.0,
-                pool_overlap=round(acc.get("div_sum", 0.0) / max(acc.get("div_n", 1), 1), 4),
-                steps=n_acc, k_eff=round(acc.get("produced", 0) / max(acc.get("steps", 1), 1), 2),
-                fallback_rate=round(acc.get("fallback", 0) / nreq, 4), mask_rate=round(acc.get("masked", 0) / nreq, 4),
-                sa_proposals=n_prop, sa_accepted=n_acc, sa_accept_rate=round(n_acc / max(n_prop, 1), 4), sa_budget=B,
-                **{f"bind_frac_{k}": round(bind_cnt[k] / nsteps, 3) for k in base.KEYS},
-                **P.op_usage(chosen))
+    out = dict(traj=traj, oracle=oracle, oracle_cum=orc_cum, tot_cum=tot_cum, wall_cum=wall_cum,
+               g_hit=g_hit, g_final=(list(G.edges()) if cfg.save_graphs else None),
+               oracle_total=getattr(env, "n_eval", 0) - n_ev0, sa_stop=stop_reason, t_wall=round(time.perf_counter() - t_w0, 3), oracle_time=round(getattr(env, "t_eval", 0.0) - t_ev0, 3), start_hash=start_hash, kbar_start=kbar0, kbar_final=P.kbar(G),
+               best_worst=min(worst(r) for r in traj), bind0=bind0, ws_repairs=reps, screen_calls=acc.get("screen_calls", 0),
+               sketch_calls=0, sketch_cand=0, sketch_time=0.0,
+               pool_overlap=round(acc.get("div_sum", 0.0) / max(acc.get("div_n", 1), 1), 4),
+               steps=n_acc, k_eff=round(acc.get("produced", 0) / max(acc.get("steps", 1), 1), 2),
+               fallback_rate=round(acc.get("fallback", 0) / nreq, 4), mask_rate=round(acc.get("masked", 0) / nreq, 4),
+               sa_proposals=n_prop, sa_accepted=n_acc, sa_accept_rate=round(n_acc / max(n_prop, 1), 4), sa_budget=B,
+               **{f"bind_frac_{k}": round(bind_cnt[k] / nsteps, 3) for k in base.KEYS},
+               **P.op_usage(chosen))
+    if R > 1:
+        out["sa_restarts_done"] = restart + 1
+    if want_w:
+        if wit is not None:
+            wit["start_degrees"] = deg_start
+        out["_witness"] = wit
+    if stall_rs:
+        out["sa_stall_restarts"] = n_stall_rs
+    if track:
+        out["edit_depth"] = dep
+    out["stop_reason"] = stop_reason; out["ckpt_resumes"] = resumes
+    if ck is not None:
+        ck.save(dict(step=-1, done=True, out=out, n_eval_d=getattr(env, "n_eval", 0) - n_ev0, t_eval_d=getattr(env, "t_eval", 0.0) - t_ev0))
+    return out
 
 
 LAST_HIT_GRAPH = {"edges": None}
@@ -1161,6 +1368,8 @@ def beam_rollout(env, groups, sd, cfg, band, net=None, kind="value_rel", fam=Non
         children = []
         for (G, res, _, _) in beam:
             ops = candidates(G, groups, res, rng, cfg, env=env, fam=fam)
+            if depth == 1:
+                STEP1_POOL[("beam", sd)] = list(ops)
             if not ops:
                 continue
             pool = ops if len(ops) <= cfg.k_expand else rng.sample(ops, cfg.k_expand)
@@ -1190,11 +1399,13 @@ def beam_sketch_rollout(env, groups, sd, cfg, band, fam=None, acc=None, ckpt=Non
     keep_best = bool(getattr(cfg, "save_best", False)); keep_traj = bool(getattr(cfg, "save_traj", False))
     ck = ckpt if (ckpt is not None and ckpt.on) else None
     bw = float(worst(res0)); acc.update(beam_best_worst=round(bw, 4), beam_depth_hit=np.nan, beam_depth=0)
+    rb = np.asarray(res0, np.float32).copy()
     g_best = list(G0.edges()) if keep_best else None
     trj = dict(w=[bw], tot=[getattr(env, "n_eval", 0) - n_ev0], wall=[time.perf_counter() - t_w0]) if keep_traj else None
 
     def _finish(ret):
         acc["_stop"] = acc.get("_stop", "horizon")
+        acc["_rb"] = [float(x) for x in rb]
         if keep_best:
             acc["_g_best"] = g_best
         if keep_traj:
@@ -1222,18 +1433,20 @@ def beam_sketch_rollout(env, groups, sd, cfg, band, fam=None, acc=None, ckpt=Non
     if st_ is not None:
         beam = st_["beam"]; rng.setstate(st_["rng"]); rng_sk.setstate(st_["rng_sk"]); _set_rng_states(st_["rng_glob"])
         oracle = st_["oracle"]; skc, skn, skt = st_["skc"], st_["skn"], st_["skt"]; bw = st_["bw"]; g_best = st_["g_best"]; trj = st_["trj"]
-        acc.update(st_["acc"]); d0_ = st_["step"]
+        acc.update(st_["acc"]); d0_ = st_["step"]; rb = st_.get("rb", rb)
         env.n_eval = n_ev0 + st_["n_eval_d"]; env.t_eval = t_ev0 + st_["t_eval_d"]; t_w0 = time.perf_counter() - st_["wall"]
     for depth in range(d0_, cfg.T + 1):
         if ck is not None and ck.due():
             ck.save(dict(step=depth, beam=beam, rng=rng.getstate(), rng_sk=rng_sk.getstate(), rng_glob=_rng_states(), oracle=oracle,
-                         skc=skc, skn=skn, skt=skt, bw=bw, g_best=g_best, trj=trj, acc=dict(acc), n_eval_d=getattr(env, "n_eval", 0) - n_ev0,
+                         skc=skc, skn=skn, skt=skt, bw=bw, g_best=g_best, trj=trj, acc=dict(acc), rb=rb, n_eval_d=getattr(env, "n_eval", 0) - n_ev0,
                          t_eval_d=getattr(env, "t_eval", 0.0) - t_ev0, wall=time.perf_counter() - t_w0))
         if B_max is not None and getattr(env, "n_eval", 0) - n_ev0 >= B_max:
             acc["_stop"] = "budget"; break
         scored = []; part = {}
         for bi, (G, res, comm, age) in enumerate(beam):
             ops = candidates(G, groups, res, rng, cfg, env=env, fam=fam)
+            if depth == 1:
+                STEP1_POOL[("beam_sketch", sd)] = list(ops)
             if not ops:
                 continue
             reuse = comm if (comm is not None and age < cfg.sketch_q_refresh) else None
@@ -1247,12 +1460,14 @@ def beam_sketch_rollout(env, groups, sd, cfg, band, fam=None, acc=None, ckpt=Non
             acc["_stop"] = "no_candidates"; break
         scored.sort(key=lambda x: (x[0], x[1]))
         children = []
-        for _, _, bi, op in scored[:cfg.b]:
+        for _, _, bi, op in scored[:_beam_v(cfg)]:
             G = beam[bi][0]
             P.apply_op(G, op); r = env.residuals(G); oracle += 1
             Gc = G.copy(); P.revert_op(G, op); children.append((Gc, r, part[bi][0], part[bi][1] + 1))
             if keep_best and float(worst(r)) < bw:
                 g_best = list(Gc.edges())
+            if float(worst(r)) < bw:
+                rb = np.asarray(r, np.float32).copy()
             bw = min(bw, float(worst(r)))
         acc.update(beam_best_worst=round(bw, 4), beam_depth=depth)
         if keep_traj:
@@ -1261,25 +1476,26 @@ def beam_sketch_rollout(env, groups, sd, cfg, band, fam=None, acc=None, ckpt=Non
             LAST_HIT_GRAPH["edges"] = list(min(children, key=lambda c_: float((np.abs(c_[1]) / band[0]).max()))[0].edges())
             acc.update(sketch_calls=skc, sketch_cand=skn, sketch_time=round(skt, 3), beam_depth_hit=depth); acc["_stop"] = "hit"
             return _finish((1, oracle))
-        beam = children
+        beam = _beam_keep(children, cfg)
     LAST_HIT_GRAPH["edges"] = None
     acc.update(sketch_calls=skc, sketch_cand=skn, sketch_time=round(skt, 3))
     return _finish((0, oracle))
 
 
 def beam_sketch_multiband(env, groups, sd, cfg, bands, fam=None, ckpt=None):
+    _assert_uniform(bands)
     t_w0 = time.perf_counter(); t_ev0 = getattr(env, "t_eval", 0.0); n_ev0 = getattr(env, "n_eval", 0)
     G0, res0, _ = reset_connected(env, sd); G0 = G0.copy(); rng = random.Random(sd); oracle = 0; n = G0.number_of_nodes()
     rng_sk = random.Random(sd * 7 + 1); skc = 0; skn = 0; skt = 0.0
     ck = ckpt if (ckpt is not None and ckpt.on) else None; wcap = getattr(cfg, "max_wall_s", None)
     keep_traj = bool(getattr(cfg, "save_traj", False)); resumes = 0
-    bw = float(worst(res0)); depth_done = 0
+    bw = float(worst(res0)); depth_done = 0; rb = np.asarray(res0, np.float32).copy()
     trj = dict(w=[bw], tot=[getattr(env, "n_eval", 0) - n_ev0], wall=[time.perf_counter() - t_w0]) if keep_traj else None
     hits = {}
 
     def snap(b, sat, edges, depth_hit, stop):
         a = dict(beam_best_worst=round(bw, 4), beam_depth_hit=depth_hit, beam_depth=depth_done, sketch_calls=skc, sketch_cand=skn,
-                 sketch_time=round(skt, 3), _stop=stop)
+                 sketch_time=round(skt, 3), _stop=stop, _rb=[float(x) for x in rb])
         hits[b] = dict(sat=sat, oracle=oracle, tot=getattr(env, "n_eval", 0) - n_ev0, t_eval=getattr(env, "t_eval", 0.0) - t_ev0,
                        wall=round(time.perf_counter() - t_w0, 3), edges=edges, acc=a)
 
@@ -1306,12 +1522,12 @@ def beam_sketch_multiband(env, groups, sd, cfg, bands, fam=None, ckpt=None):
     if st_ is not None:
         beam = st_["beam"]; rng.setstate(st_["rng"]); rng_sk.setstate(st_["rng_sk"]); _set_rng_states(st_["rng_glob"])
         oracle = st_["oracle"]; skc, skn, skt = st_["skc"], st_["skn"], st_["skt"]; bw = st_["bw"]; trj = st_["trj"]; hits = st_["hits"]
-        depth_done = st_["depth_done"]; d0_ = st_["step"]; resumes = st_["resumes"] + 1
+        depth_done = st_["depth_done"]; d0_ = st_["step"]; resumes = st_["resumes"] + 1; rb = st_.get("rb", rb)
         env.n_eval = n_ev0 + st_["n_eval_d"]; env.t_eval = t_ev0 + st_["t_eval_d"]; t_w0 = time.perf_counter() - st_["wall"]
     for depth in range(d0_, cfg.T + 1):
         if ck is not None and ck.due():
             ck.save(dict(step=depth, beam=beam, rng=rng.getstate(), rng_sk=rng_sk.getstate(), rng_glob=_rng_states(), oracle=oracle,
-                         skc=skc, skn=skn, skt=skt, bw=bw, trj=trj, hits=hits, depth_done=depth_done, resumes=resumes,
+                         skc=skc, skn=skn, skt=skt, bw=bw, trj=trj, hits=hits, depth_done=depth_done, resumes=resumes, rb=rb,
                          n_eval_d=getattr(env, "n_eval", 0) - n_ev0, t_eval_d=getattr(env, "t_eval", 0.0) - t_ev0, wall=time.perf_counter() - t_w0))
         if B_max is not None and getattr(env, "n_eval", 0) - n_ev0 >= B_max:
             return finish("budget")
@@ -1320,6 +1536,8 @@ def beam_sketch_multiband(env, groups, sd, cfg, bands, fam=None, ckpt=None):
         scored = []; part = {}
         for bi, (G, res, comm, age) in enumerate(beam):
             ops = candidates(G, groups, res, rng, cfg, env=env, fam=fam)
+            if depth == 1:
+                STEP1_POOL[("beam_sketch", sd)] = list(ops)
             if not ops:
                 continue
             reuse = comm if (comm is not None and age < cfg.sketch_q_refresh) else None
@@ -1333,10 +1551,12 @@ def beam_sketch_multiband(env, groups, sd, cfg, bands, fam=None, ckpt=None):
             return finish("no_candidates")
         scored.sort(key=lambda x: (x[0], x[1]))
         children = []
-        for _, _, bi, op in scored[:cfg.b]:
+        for _, _, bi, op in scored[:_beam_v(cfg)]:
             G = beam[bi][0]
             P.apply_op(G, op); r = env.residuals(G); oracle += 1
             Gc = G.copy(); P.revert_op(G, op); children.append((Gc, r, part[bi][0], part[bi][1] + 1))
+            if float(worst(r)) < bw:
+                rb = np.asarray(r, np.float32).copy()
             bw = min(bw, float(worst(r)))
         depth_done = depth
         if keep_traj:
@@ -1349,7 +1569,102 @@ def beam_sketch_multiband(env, groups, sd, cfg, bands, fam=None, ckpt=None):
                 snap(b, 1, list(min(children, key=lambda c_: float((np.abs(c_[1]) / bd).max()))[0].edges()), depth, "hit")
         if len(hits) == len(bands):
             return finish("hit")
-        beam = children
+        beam = _beam_keep(children, cfg)
+    return finish("horizon")
+
+
+def _assert_uniform(bands):
+    for b in bands:
+        f, crit = get_band(b)
+        if crit != "worst" or not np.all(np.asarray(f) == np.asarray(f).flat[0]):
+            raise ValueError(f"multiband beam needs uniform worst bands, got {b}")
+
+
+def _beam_v(cfg):
+    v = getattr(cfg, "beam_verify", None)
+    return int(v) if v is not None else int(cfg.b)
+
+
+def _beam_keep(children, cfg):
+    if _beam_v(cfg) <= cfg.b:
+        return children
+    return sorted(children, key=lambda c_: worst(c_[1]))[:cfg.b]
+
+
+def beam_oracle_multiband(env, groups, sd, cfg, bands, fam=None, ckpt=None):
+    _assert_uniform(bands)
+    t_w0 = time.perf_counter(); t_ev0 = getattr(env, "t_eval", 0.0); n_ev0 = getattr(env, "n_eval", 0)
+    G0, res0, _ = reset_connected(env, sd); G0 = G0.copy(); rng = random.Random(sd); oracle = 0
+    ck = ckpt if (ckpt is not None and ckpt.on) else None; wcap = getattr(cfg, "max_wall_s", None)
+    keep_traj = bool(getattr(cfg, "save_traj", False)); resumes = 0
+    bw = float(worst(res0)); depth_done = 0; u0 = get_band(bands[0])[0]
+    trj = dict(w=[bw], tot=[getattr(env, "n_eval", 0) - n_ev0], wall=[time.perf_counter() - t_w0]) if keep_traj else None
+    hits = {}
+
+    def snap(b, sat, edges, depth_hit, stop):
+        hits[b] = dict(sat=sat, oracle=oracle, tot=getattr(env, "n_eval", 0) - n_ev0, t_eval=getattr(env, "t_eval", 0.0) - t_ev0,
+                       wall=round(time.perf_counter() - t_w0, 3), edges=edges,
+                       acc=dict(beam_best_worst=round(bw, 4), beam_depth_hit=depth_hit, beam_depth=depth_done, _stop=stop))
+
+    def finish(stop):
+        for b in bands:
+            if b not in hits:
+                snap(b, 0, None, np.nan, stop)
+        out = dict(hits=hits, resumes=resumes, traj=trj)
+        if ck is not None:
+            ck.save(dict(step=-1, done=True, out=out, n_eval_d=getattr(env, "n_eval", 0) - n_ev0, t_eval_d=getattr(env, "t_eval", 0.0) - t_ev0))
+        return out
+
+    st_ = ck.load() if ck is not None else None
+    if st_ is not None and st_.get("done"):
+        env.n_eval = n_ev0 + st_["n_eval_d"]; env.t_eval = t_ev0 + st_["t_eval_d"]
+        return st_["out"]
+    for b in bands:
+        if TB.sat_band(res0, get_band(b)):
+            snap(b, 1, list(G0.edges()), 0, "hit")
+    if len(hits) == len(bands):
+        return finish("hit")
+    beam = [(G0, res0, float((np.abs(res0) / u0).max()))]
+    B_max = getattr(cfg, "max_oracle", None); d0_ = 1
+    if st_ is not None:
+        beam = st_["beam"]; rng.setstate(st_["rng"]); _set_rng_states(st_["rng_glob"]); oracle = st_["oracle"]; bw = st_["bw"]; trj = st_["trj"]
+        hits = st_["hits"]; depth_done = st_["depth_done"]; d0_ = st_["step"]; resumes = st_["resumes"] + 1
+        env.n_eval = n_ev0 + st_["n_eval_d"]; env.t_eval = t_ev0 + st_["t_eval_d"]; t_w0 = time.perf_counter() - st_["wall"]
+    for depth in range(d0_, cfg.T + 1):
+        if ck is not None and ck.due():
+            ck.save(dict(step=depth, beam=beam, rng=rng.getstate(), rng_glob=_rng_states(), oracle=oracle, bw=bw, trj=trj, hits=hits,
+                         depth_done=depth_done, resumes=resumes, n_eval_d=getattr(env, "n_eval", 0) - n_ev0,
+                         t_eval_d=getattr(env, "t_eval", 0.0) - t_ev0, wall=time.perf_counter() - t_w0))
+        if B_max is not None and getattr(env, "n_eval", 0) - n_ev0 >= B_max:
+            return finish("budget")
+        if wcap is not None and time.perf_counter() - t_w0 >= wcap:
+            return finish("wall_cap")
+        children = []
+        for (G, res, _) in beam:
+            ops = candidates(G, groups, res, rng, cfg, env=env, fam=fam)
+            if depth == 1:
+                STEP1_POOL[("beam", sd)] = list(ops)
+            if not ops:
+                continue
+            pool = ops if len(ops) <= cfg.k_expand else rng.sample(ops, cfg.k_expand)
+            for op in pool:
+                P.apply_op(G, op); r = env.residuals(G); oracle += 1; sc = float((np.abs(r) / u0).max())
+                Gc = G.copy(); P.revert_op(G, op); children.append((Gc, r, sc)); bw = min(bw, float(worst(r)))
+        if not children:
+            return finish("no_candidates")
+        depth_done = depth
+        if keep_traj:
+            trj["w"].append(bw); trj["tot"].append(getattr(env, "n_eval", 0) - n_ev0); trj["wall"].append(time.perf_counter() - t_w0)
+        for b in bands:
+            if b in hits:
+                continue
+            bd = get_band(b)[0]
+            if min(float((np.abs(c_[1]) / bd).max()) for c_ in children) <= 1.0:
+                snap(b, 1, list(min(children, key=lambda c_: float((np.abs(c_[1]) / bd).max()))[0].edges()), depth, "hit")
+        if len(hits) == len(bands):
+            return finish("hit")
+        children.sort(key=lambda x: x[2])
+        beam = children[:cfg.b]
     return finish("horizon")
 
 
@@ -1465,8 +1780,12 @@ def targets_for(cfg, seed):
     ident = dict(source=cfg.source, seed=int(seed), train=int(cfg.train_targets), eval=int(cfg.eval_targets),
                  families=list(cfg.families) if getattr(cfg, "families", None) else None,
                  oracle_lam=getattr(cfg, "oracle_lam", "eigsh"), oracle_q=getattr(cfg, "oracle_q", "cnm"))
+    if float(getattr(cfg, "mean_degree", 6.0)) != 6.0:
+        ident["mean_degree"] = float(cfg.mean_degree)
     key = hashlib.md5(json.dumps(ident, sort_keys=True).encode()).hexdigest()[:16]
     d = Path(tc); d = d if d.is_absolute() else _REPO / d; f = d / f"targets_{key}.json"
+    if not f.exists() and getattr(cfg, "target_strict", False):
+        raise FileNotFoundError(f"target cache miss {f} (--warm-strict)")
     if not f.exists():
         tr, ev = _targets_for_raw(cfg, seed)
         d.mkdir(parents=True, exist_ok=True)
@@ -1501,8 +1820,12 @@ def _targets_for_raw(cfg, seed):
     if cfg.source == "mix7":
         fams = cfg.families if getattr(cfg, "families", None) else PT.FAMILIES
         own = (cfg.warm == "own")
-        return (PT.sample_targets(cfg.train_targets, 1000 + seed, families=fams, with_degseq=own),
-                PT.sample_targets(cfg.eval_targets, 7000 + seed, families=fams, with_degseq=own, with_graph=(cfg.warm == "noised")))
+        kd = float(getattr(cfg, "mean_degree", 6.0))
+        if kd != PT.KD:
+            raise RuntimeError(f"mean degree {kd} not installed in pc_targets (KD = {PT.KD}); run_job / set_degree must run first")
+        kb = {"kband": PT.kband_for(kd)} if kd != 6.0 else {}
+        return (PT.sample_targets(cfg.train_targets, 1000 + seed, families=fams, with_degseq=own, **kb),
+                PT.sample_targets(cfg.eval_targets, 7000 + seed, families=fams, with_degseq=own, with_graph=(cfg.warm == "noised"), **kb))
     raise ValueError(f"unknown target source {cfg.source}")
 
 
@@ -1586,6 +1909,18 @@ def result_fingerprint(cfg, arm, seed, policy):
             ident.pop(_k)
     if cur.get("proposal_metrics", "mask") != "mask":
         ident["proposal_metrics"] = str(cur["proposal_metrics"])
+    if cur.get("tol_profile"):
+        ident["tol_units"] = {k: round(float(v), 9) for k, v in parse_tol_profile(cur["tol_profile"]).items()}
+    if cur.get("mean_degree") is not None and float(cur["mean_degree"]) != 6.0:
+        ident["mean_degree"] = float(cur["mean_degree"])
+    if cur.get("target_override"):
+        ident["target_override_md5"] = hashlib.md5(_resolve(cur["target_override"]).read_bytes()).hexdigest()[:12]
+    for _k in ("beam_verify", "sa_restarts", "sa_stall_restart"):
+        if cur.get(_k) is not None:
+            ident[_k] = cur[_k]
+    for _k in ("tswap_path", "tswap_path_roots", "tswap_path_replace"):
+        if cur.get(_k) is not None:
+            ident[_k] = cur[_k]
     ident.update(arm=str(arm), seed=int(seed), policy=str(policy))
     if cur.get("lam_lofo"):
         ident["sketch_lam_scale"] = {f: round(float(v), 6) for f, v in sorted(cur["lam_lofo"].items())}
@@ -1644,7 +1979,43 @@ def _save_traj(od, arm, seed, pol, ti, trj, band=None):
     os.replace(tmp, td / f"{arm}_seed{seed}_{pol}_t{ti}{'_' + band if band else ''}.npz")
 
 
+def _check_starts(cfg, arm, seed, etargets, eenvs):
+    exp = expected_starts(cfg.expect_start, arm, seed) if getattr(cfg, "expect_start", None) else {}
+    kd = float(getattr(cfg, "mean_degree", 6.0))
+    if not exp and kd == 6.0 and not any(t.get("_expect_hash") for t, _ in etargets):
+        return
+    for ti, ((t, fam), env) in enumerate(zip(etargets, eenvs)):
+        oi = t.get("_orig_ti", ti); G0 = reset_connected(env, 7000 + seed + oi)[0]; h = graph_hash(G0)
+        want = t.get("_expect_hash") or exp.get(oi)
+        if (t.get("_expect_hash") or exp) and want != h:
+            raise RuntimeError(f"start mismatch seed {seed} target {ti} (orig {oi}, {fam}): {h} != expected {want}")
+        if kd != 6.0:
+            kb = P.kbar(G0)
+            if not (kd - 0.5 - 1e-9 <= kb <= kd + 0.5 + 1e-9):
+                raise RuntimeError(f"start ⟨k⟩ {kb:.3f} outside the target degree band of {kd} (seed {seed} target {ti})")
+    log.info(f"  [starts] {len(etargets)} start graphs checked (expected hashes: {bool(exp) or any(t.get('_expect_hash') for t, _ in etargets)}, kd {kd})")
+
+
+def _witness_path(od, arm, seed, pol, ti):
+    return od / "witness" / f"{arm}_seed{seed}_{pol}_t{ti}.json"
+
+
+def _save_witness(od, arm, seed, pol, ti, t, fam, out, band=None, oracle=None):
+    w = out.get("_witness"); wd = od / "witness"; wd.mkdir(exist_ok=True)
+    rec = dict(arm=arm, seed=int(seed), policy=pol, target=int(ti), family=fam, orig_target=int(t.get("_orig_ti", ti)),
+               targets={k: float(t[k]) for k in base.KEYS}, tol={k: float(base.TOL[k]) for k in base.KEYS},
+               start_hash=out["start_hash"], best_worst=float(out["best_worst"]), hit=w is not None, band=band or SAVE_BAND,
+               oracle=oracle or {}, stop_reason=out.get("stop_reason"), sa_stall_restarts=out.get("sa_stall_restarts"))
+    if w is not None:
+        rec.update(w)
+    tmp = wd / f".{arm}_seed{seed}_{pol}_t{ti}.{os.getpid()}.json"; tmp.write_text(json.dumps(rec, default=float))
+    os.replace(tmp, _witness_path(od, arm, seed, pol, ti))
+
+
 def _graphs_ok(od, arm, seed, pol, n_targets, cfg):
+    if getattr(cfg, "witness", False) and pol in SA_POLICIES:
+        if not all(_witness_path(od, arm, seed, pol, ti).exists() for ti in range(n_targets)):
+            return False
     if not getattr(cfg, "save_graphs", False):
         return True
     for ti in range(n_targets):
@@ -1740,6 +2111,12 @@ def run_job(arm, seed, policies, tag, cfg):
     set_oracle_lam(getattr(cfg, "oracle_lam", "eigsh"))
     set_oracle_q(getattr(cfg, "oracle_q", "cnm"))
     set_oracle_apl(getattr(cfg, "oracle_apl", "nx"))
+    if getattr(cfg, "tol_profile", None):
+        install_tol(parse_tol_profile(cfg.tol_profile))
+    elif any(float(base.TOL[k]) != TOL_DEFAULT[k] for k in base.KEYS):
+        install_tol(None)
+    set_degree(getattr(cfg, "mean_degree", 6.0))
+    install_tswap_path(cfg)
     cfg.ext_arm = arm
     od = out_dir(tag); band = get_band(TRAIN_BAND); groups = P.arm_groups(arm)
     weights = {g: w for g, w in P.arm_spec(arm)}; weights = None if len(set(weights.values())) == 1 else weights
@@ -1752,6 +2129,10 @@ def run_job(arm, seed, policies, tag, cfg):
         done_marker.write_text(time.strftime("%Y-%m-%d %H:%M:%S")); log.info(f"[{arm} seed{seed}] all done — skip"); return
     log.info(f"[{arm} seed{seed}] groups={groups} todo={todo}")
     ttargets, etargets = targets_for(cfg, seed)
+    if getattr(cfg, "target_override", None):
+        etargets = apply_target_override(etargets, seed, cfg.target_override)
+        if not etargets:
+            done_marker.write_text(time.strftime("%Y-%m-%d %H:%M:%S")); log.info(f"[{arm} seed{seed}] no override targets — nothing to do"); return
     n_t = len(etargets)
     todo = [p for p in policies if not (_result_ok(od / f"{arm}_seed{seed}_{p}.csv", cfg, arm, seed, n_t, p) and _graphs_ok(od, arm, seed, p, n_t, cfg))]
     for p_ in todo:
@@ -1763,8 +2144,9 @@ def run_job(arm, seed, policies, tag, cfg):
         t_s = time.perf_counter(); env = make_eval_env(t, cfg)
         if proposal_full(cfg):
             install_dual_residuals(env)
-        env = count_env(env); reps_ = reset_connected(env, 7000 + seed + ti)[2]
+        env = count_env(env); reps_ = reset_connected(env, 7000 + seed + t.get("_orig_ti", ti))[2]
         eenvs.append(env); setup_s.append((round(time.perf_counter() - t_s, 3), reps_))
+    _check_starts(cfg, arm, seed, etargets, eenvs)
     t0 = time.time()
     nrep = sum(int(r > 0) for _, r in setup_s)
     log.info(f"  [warm-start] {len(eenvs)} eval targets cached, {nrep} repaired to connected ({time.time()-t0:.0f}s)")
@@ -1798,24 +2180,30 @@ def run_job(arm, seed, policies, tag, cfg):
             log.info(f"  [{pol}] model {model.path.name} ({model.meta.get('selected')}, hash {model.hash})")
         rows = []; lofo_cache = {}
         for ti, (t, fam) in enumerate(etargets):
-            env = eenvs[ti]; sd = 7000 + seed + ti
+            env = eenvs[ti]; sd = 7000 + seed + t.get("_orig_ti", ti)
             if getattr(cfg, "lam_lofo", None):
                 cfg.sketch_lam_scale = float(cfg.lam_lofo[fam])
             if pol in PRED_POLICIES and getattr(cfg, "pred_lofo", False):
                 model = lofo_model(cfg, arm, pol, fam, lofo_cache)
             info = env.info.get(sd, {}) if isinstance(env, NoisedEnv) else {}
+            if "_ov_cols" in t:
+                info = {**info, **t["_ov_cols"]}
             if pol in ("beam", "beam_vrel", "beam_sketch"):
                 res0 = None
                 sh = graph_hash(reset_connected(env, sd)[0])
                 pb = _primary_band(cfg); hits_x = {}; g_best_b = None; hit_main = None
                 mb = None
-                if pol == "beam_sketch" and getattr(cfg, "beam_multiband", False):
-                    mb = beam_sketch_multiband(env, groups, sd, cfg, [b for b in bands_of(cfg) if b in cfg.beam_bands], fam=fam,
-                                               ckpt=_run_ckpt(od, cfg, arm, seed, pol, ti, "multi"))
+                if pol in ("beam_sketch", "beam") and getattr(cfg, "beam_multiband", False):
+                    fn_ = beam_sketch_multiband if pol == "beam_sketch" else beam_oracle_multiband
+                    P.path_stats_reset()
+                    mb = fn_(env, groups, sd, cfg, [b for b in bands_of(cfg) if b in cfg.beam_bands], fam=fam,
+                             ckpt=_run_ckpt(od, cfg, arm, seed, pol, ti, "multi"))
+                    mb_ps = dict(P.PATH_STATS)
                     if getattr(cfg, "save_traj", False) and mb["traj"] is not None:
                         _save_traj(od, arm, seed, pol, ti, mb["traj"], band="multi")
                 for b in bands_of(cfg):
                     acc_b = {}; n_ev0 = getattr(env, "n_eval", 0); t_w0 = time.perf_counter(); t_ev0 = getattr(env, "t_eval", 0.0)
+                    P.path_stats_reset()
                     if mb is not None and b in cfg.beam_bands:
                         h_ = mb["hits"][b]; sat, orc = h_["sat"], h_["oracle"]; acc_b = dict(h_["acc"]); acc_b["_resumes"] = mb["resumes"]
                         LAST_HIT_GRAPH["edges"] = h_["edges"]
@@ -1853,15 +2241,22 @@ def run_job(arm, seed, policies, tag, cfg):
                     if getattr(cfg, "stop_reason", False):
                         row["stop_reason"] = acc_b.get("_stop", "") if b in cfg.beam_bands else ""
                         row["ckpt_resumes"] = acc_b.get("_resumes", 0)
+                    if b in cfg.beam_bands:
+                        row.update(prop_cols(cfg, mb_ps if mb is not None else None)); row.update(resid_cols(cfg, acc_b.get("_rb")))
                     rows.append({**row, **info})
                 if cfg.save_graphs and pb in cfg.beam_bands and pb in bands_of(cfg):
                     xk = dict(hits_x, **({"best": g_best_b} if getattr(cfg, "save_best", False) else {}))
                     _save_graph(od, arm, seed, pol, ti, hit_main, hit_main, extra=xk or None)
                 continue
             if pol in SA_POLICIES:
-                out = sa_rollout(pol, env, groups, sd, cfg, fam=fam, weights=weights)
+                out = sa_rollout(pol, env, groups, sd, cfg, fam=fam, weights=weights, ckpt=_run_ckpt(od, cfg, arm, seed, pol, ti, None))
+                if getattr(cfg, "witness", False):
+                    _save_witness(od, arm, seed, pol, ti, t, fam, out, getattr(cfg, "stop_band", None) or SAVE_BAND,
+                                  oracle={k: getattr(cfg, k, d) for k, d in (("oracle_lam", "eigsh"), ("oracle_q", "cnm"), ("oracle_apl", "nx"), ("nodes", 200))})
             else:
+                P.path_stats_reset()
                 out = rollout(pol, model, env, groups, sd, cfg, fam=fam, weights=weights, ckpt=_run_ckpt(od, cfg, arm, seed, pol, ti, None))
+                out["_pstats"] = dict(P.PATH_STATS)
             if cfg.save_graphs:
                 _save_graph(od, arm, seed, pol, ti, out.get("g_hit"), out.get("g_final"), extra=out.get("g_extra"))
             if getattr(cfg, "save_traj", False) and pol not in SA_POLICIES:
@@ -1885,12 +2280,15 @@ def run_job(arm, seed, policies, tag, cfg):
                              **{k: v for k, v in out.items() if k.startswith("bind_frac_")},
                              **{k: v for k, v in out.items() if k.startswith("use_") or k.startswith("grp_")}, **info,
                              **{k: v for k, v in out.items() if k.startswith("sa_")},
+                             **({"edits_to_hit": out["edit_depth"][hit] if hit is not None else np.nan} if "edit_depth" in out else {}),
                              **{k: v for k, v in out.items() if k.startswith("uct_d")},
                              **{k: v for k, v in out.items() if k.startswith("ext_")},
                              **({k: v for k, v in out.items() if k.startswith("mixb_")} if (pol in MIXB_POLICIES or fixm_of(pol) is not None) else {}),
                              **({"mixb_train_oracle": model["train_oracle"]} if pol in MIXB_POLICIES else {}),
                              **({"stop_reason": out.get("stop_reason", ""), "ckpt_resumes": out.get("ckpt_resumes", 0)}
-                                if getattr(cfg, "stop_reason", False) else {})})
+                                if getattr(cfg, "stop_reason", False) else {}),
+                             **prop_cols(cfg, out.get("_pstats", {})),
+                             **(resid_cols(cfg, min(out["traj"], key=worst) if out.get("traj") else None) if getattr(cfg, "report_resid", False) else {})})
         _to_csv_atomic(pd.DataFrame(rows), od / f"{arm}_seed{seed}_{pol}.csv", fingerprint=result_fingerprint(cfg, arm, seed, pol))
         if getattr(cfg, "ckpt_every_s", None) is not None:
             for f_ in (od / "ckpt").glob(f"{arm}_seed{seed}_{pol}_t*.pkl"):
@@ -1925,7 +2323,82 @@ def _new_cfg_kw(a):
         kw["ckpt_every_s"] = float(a.ckpt_every_s)
     if getattr(a, "proposal_metrics", "mask") != "mask":
         kw["proposal_metrics"] = a.proposal_metrics
+    if getattr(a, "tol_profile", None):
+        parse_tol_profile(a.tol_profile); kw["tol_profile"] = str(a.tol_profile)
+    if getattr(a, "degree", None) is not None and float(a.degree) != 6.0:
+        kw["mean_degree"] = float(a.degree)
+    if getattr(a, "target_override", None):
+        if not _resolve(a.target_override).exists():
+            raise FileNotFoundError(f"--target-override {a.target_override} missing")
+        kw["target_override"] = str(a.target_override)
+    if getattr(a, "expect_start_from", None):
+        kw["expect_start"] = str(a.expect_start_from)
+    if getattr(a, "beam_verify", None) is not None:
+        if a.beam_verify < 1:
+            raise ValueError("--beam-verify must be ≥ 1")
+        kw["beam_verify"] = int(a.beam_verify)
+    if getattr(a, "sa_restarts", 1) not in (None, 1):
+        kw["sa_restarts"] = int(a.sa_restarts)
+    if getattr(a, "witness", False):
+        kw["witness"] = True
+    if getattr(a, "sa_stall_restart", False):
+        kw["sa_stall_restart"] = True
+    if getattr(a, "tswap_path", None):
+        mode, roots = resolve_tswap_path(a.tswap_path)
+        if a.tswap_path == "auto" and int(a.tswap_path_roots) != 8:
+            raise ValueError("--tswap-path auto takes the root count from the A1 selection; do not pass --tswap-path-roots")
+        roots = roots if a.tswap_path == "auto" else int(a.tswap_path_roots)
+        kw["tswap_path"] = mode
+        if roots != 8:
+            kw["tswap_path_roots"] = int(roots)
+        if a.tswap_path_replace:
+            kw["tswap_path_replace"] = str(a.tswap_path_replace)
+    elif int(getattr(a, "tswap_path_roots", 8)) != 8 or getattr(a, "tswap_path_replace", None):
+        raise ValueError("--tswap-path-roots / --tswap-path-replace need --tswap-path")
+    if getattr(a, "prop_stats", False):
+        kw["prop_stats"] = True
+    if getattr(a, "report_resid", False):
+        kw["report_resid"] = True
+    if getattr(a, "warm_strict", False):
+        kw["warm_strict"] = True; kw["target_strict"] = True
     return kw
+
+
+A1_SELECTION = "results/path_type_pools/selection.json"
+
+
+def resolve_tswap_path(v):
+    if v != "auto":
+        return str(v), 8
+    f = _resolve(A1_SELECTION)
+    if not f.exists():
+        raise FileNotFoundError(f"--tswap-path auto: {f} missing (run the A1 selection first)")
+    js = json.loads(f.read_text()); x = js["x"]; roots = int(js.get("roots", 8))
+    if x not in ("P", "G", "C") or roots not in (8, 32, 0) or (x == "C" and roots == 8):
+        raise ValueError(f"A1 selection must be P8 | G8 | C32 | C-all, got {x!r} roots {roots}")
+    return x, roots
+
+
+def install_tswap_path(cfg):
+    m = getattr(cfg, "tswap_path", None)
+    P.PATH_CFG = (dict(mode=m, roots=int(getattr(cfg, "tswap_path_roots", 8)), replace=getattr(cfg, "tswap_path_replace", None), only=False)
+                  if m else None)
+    P.STATS_ON = bool(getattr(cfg, "prop_stats", False)); P.path_stats_reset()
+
+
+def prop_cols(cfg, snap=None):
+    if not getattr(cfg, "prop_stats", False):
+        return {}
+    st = P.PATH_STATS if snap is None else snap
+    return {k: (round(float(st.get(k, 0.0)), 4) if k.startswith("t_") else int(st.get(k, 0))) for k in P._PSTAT_KEYS}
+
+
+def resid_cols(cfg, rb):
+    if not getattr(cfg, "report_resid", False):
+        return {}
+    if rb is None:
+        return {f"rb_{k}": np.nan for k in base.KEYS}
+    return {f"rb_{k}": round(float(v), 5) for k, v in zip(base.KEYS, np.asarray(rb, np.float64))}
 
 
 def main():
@@ -1977,7 +2450,29 @@ def main():
     ap.add_argument("--beam-multiband", action="store_true")
     ap.add_argument("--proposal-metrics", type=str, default="mask", choices=["mask", "full5"])
     ap.add_argument("--max-wall-s", type=float, default=None)
+    ap.add_argument("--target-override", type=str, default=None)
+    ap.add_argument("--expect-start-from", type=str, default=None)
+    ap.add_argument("--tol-profile", type=str, default=None)
+    ap.add_argument("--degree", type=float, default=6.0)
+    ap.add_argument("--beam-k-expand", type=int, default=6)
+    ap.add_argument("--beam-width", type=int, default=4)
+    ap.add_argument("--beam-verify", type=int, default=None)
+    ap.add_argument("--sa-restarts", type=int, default=1)
+    ap.add_argument("--sa-sched", type=str, default=None)
+    ap.add_argument("--sa-stall-restart", action="store_true")
+    ap.add_argument("--witness", action="store_true")
+    ap.add_argument("--tswap-path", type=str, default=None, choices=list(P.PATH_MODES) + ["auto"])
+    ap.add_argument("--tswap-path-roots", type=int, default=8)
+    ap.add_argument("--warm-strict", action="store_true")
+    ap.add_argument("--tswap-path-replace", type=str, default=None, choices=["spec"])
+    ap.add_argument("--louvain-max-passes", type=int, default=None)
+    ap.add_argument("--prop-stats", action="store_true")
+    ap.add_argument("--report-resid", action="store_true")
     a = ap.parse_args()
+    if a.louvain_max_passes is not None:
+        install_louvain_cap(a.louvain_max_passes)
+    if a.sa_sched:
+        a.sa_tau0, a.sa_tau1, a.sa_restarts = resolve_sa_sched(a.sa_sched)
     warm, noise_k = parse_warm(a.warm)
     _uw = resolve_uct_widen(a.uct_widen, a.uct_widen_c)
     lofo_tag = str(a.sketch_lam_scale).split(":", 2)[2] if str(a.sketch_lam_scale).lower().startswith("auto:lofo:") else None
@@ -1991,7 +2486,7 @@ def main():
               uct_expand=a.uct_expand, uct_depth=a.uct_depth, uct_c=a.uct_c, uct_widen=_uw[0], uct_widen_c=_uw[1], pred_dir=a.pred_dir, metrics=a.metrics,
               sa_budget=a.sa_budget, sa_tau0=a.sa_tau0, sa_tau1=a.sa_tau1, sa_tau_fixed=a.sa_tau_fixed, save_graphs=a.save_graphs,
               oracle_apl=a.oracle_apl, stop_band=a.stop_band, ext_calib=a.ext_calib, ext_model=a.ext_model,
-              max_oracle=a.max_oracle,
+              max_oracle=a.max_oracle, k_expand=a.beam_k_expand, b=a.beam_width,
               **_new_cfg_kw(a))
     for A in a.arms:
         P.arm_groups(A)
@@ -2006,7 +2501,13 @@ def main():
             log.info(f"[sketch] LOFO κ {A}: " + ", ".join(f"{f}={v:.3f}" for f, v in cfg.lam_lofo.items()))
         else:
             cfg.sketch_lam_scale = resolve_lam_scale(a.sketch_lam_scale, arm=A, nodes=a.nodes)
+        h0 = LOUVAIN_CAP["hits"]
         run_job(A, s, a.policies, a.tag, cfg)
+        if LOUVAIN_CAP["max_passes"] is not None:
+            hits = LOUVAIN_CAP["hits"] - h0
+            log.info(f"[louvain-cap] {A} seed{s}: max_passes={LOUVAIN_CAP['max_passes']} hits={hits}")
+            od = io_utils.RES / f"{EXP}_{a.tag}"; od.mkdir(parents=True, exist_ok=True)
+            (od / f"louvain_cap_{A}_seed{s}.json").write_text(json.dumps({"max_passes": LOUVAIN_CAP["max_passes"], "hits": int(hits)}))
     log.info("done")
 
 

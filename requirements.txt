@@ -5,4 +5,4 @@ networkx==3.6.1
 scipy==1.17.1
 torch==2.11.0
 scikit-learn==1.9.0
-python-igraph==1.0.0   # exact all-pairs path lengths for the real-network and size-ladder runs (--oracle-apl igraph)
+python-igraph==1.0.0   # exact all-pairs path lengths (--oracle-apl igraph); Leiden partitions in experiments/remeasure_modularity.py
