@@ -293,7 +293,7 @@ class CachedSwapEnv(base.SwapEnv):
             return self._cache[seed].copy()
         f = self.cache_dir / f"{self.key}_s{seed}.json"
         if not f.exists() and self.strict:
-            raise FileNotFoundError(f"warm-start cache miss {f} (strict: E1/E3 runs must reuse the archived start)")
+            raise FileNotFoundError(f"warm-start cache miss {f}; strict mode requires the archived start graph")
         if not f.exists():
             G = super()._start(seed)
             self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -2346,7 +2346,7 @@ def _new_cfg_kw(a):
     if getattr(a, "tswap_path", None):
         mode, roots = resolve_tswap_path(a.tswap_path)
         if a.tswap_path == "auto" and int(a.tswap_path_roots) != 8:
-            raise ValueError("--tswap-path auto takes the root count from the A1 selection; do not pass --tswap-path-roots")
+            raise ValueError("--tswap-path auto uses the root count saved in results/path_type_pools/selection.json; omit --tswap-path-roots")
         roots = roots if a.tswap_path == "auto" else int(a.tswap_path_roots)
         kw["tswap_path"] = mode
         if roots != 8:
@@ -2372,10 +2372,10 @@ def resolve_tswap_path(v):
         return str(v), 8
     f = _resolve(A1_SELECTION)
     if not f.exists():
-        raise FileNotFoundError(f"--tswap-path auto: {f} missing (run the A1 selection first)")
+        raise FileNotFoundError(f"--tswap-path auto: {f} missing; restore it from the results archive or rebuild it with experiments/path_type_pools.py (--seed for each seed, then --select)")
     js = json.loads(f.read_text()); x = js["x"]; roots = int(js.get("roots", 8))
     if x not in ("P", "G", "C") or roots not in (8, 32, 0) or (x == "C" and roots == 8):
-        raise ValueError(f"A1 selection must be P8 | G8 | C32 | C-all, got {x!r} roots {roots}")
+        raise ValueError(f"Path-type selection must be P8 | G8 | C32 | C-all, got {x!r} roots {roots}")
     return x, roots
 
 

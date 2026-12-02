@@ -27,7 +27,12 @@ def rebuild_canonical(rec):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--tag", required=True); a = ap.parse_args()
     wd = M.io_utils.RES / f"run_{a.tag}" / "witness"; rows = []
-    for f in sorted(wd.glob("*.json")):
+    if not wd.is_dir():
+        ap.error(f"witness directory does not exist: {wd}")
+    witness_files = sorted(wd.glob("*.json"))
+    if not witness_files:
+        ap.error(f"no witness JSON files found in: {wd}")
+    for f in witness_files:
         rec = json.loads(f.read_text()); orc = rec.get("oracle") or {}
         M.set_oracle_lam(orc.get("oracle_lam", "exact")); M.set_oracle_q(orc.get("oracle_q", "cnm")); M.set_oracle_apl(orc.get("oracle_apl", "nx"))
         row = dict(oracle_lam=orc.get("oracle_lam", "exact"), stop_reason=rec.get("stop_reason"), sa_stall_restarts=rec.get("sa_stall_restarts"), file=f.name, **{k: rec[k] for k in ("arm", "seed", "policy", "target", "orig_target", "family", "hit", "best_worst")})
