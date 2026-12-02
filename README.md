@@ -66,7 +66,7 @@ the downloaded files.
 | `experiments/start_diagnostics.py` | start graphs of the real-network runs at four randomization strengths (start score, distance to the network, typed support of the reversing swaps) |
 | `experiments/spreading_outcomes.py` | conditional modularity shifts: SIR calibration and threshold choice on the real network, spreading outcomes of the edited graphs (`outcomes --kind main`, `randomized_start` for the runs from degree-preserving randomized starts, `hill_climber` for the hill-climber runs) |
 | `experiments/shifted_targets.py` | evaluation targets moved off the main correlation axis of the Mixed targets (two least-variance directions, both signs); writes `results/shifted_targets/` |
-| `experiments/remeasure_modularity.py` | modularity of targets, starts and first-hit graphs of the partition check under CNM, Louvain, Leiden and the higher-precision oracle |
+| `experiments/remeasure_modularity.py` | modularity of targets, starts and first-hit graphs of the partition check under CNM, Louvain, Leiden and the multi-partition oracle |
 | `experiments/path_type_pools.py` | fixed-state diagnostic of the path-length proposal type; `--select` writes `results/path_type_pools/selection.json` |
 | `experiments/unreached_targets.py` | the evaluation targets that no selector of the frontier runs satisfies at u = 0.4 with any of the four operators; writes `results/unreached_targets/population.json` and `.csv` |
 | `experiments/chain_schedule.py` | cooling schedule of the annealed chains on calibration seeds 20–22: `--build` picks the calibration targets, `--select` the schedule (`results/run_unreached_targets__calibration_sel.json`) |
@@ -93,11 +93,11 @@ verifications per step), `--beam-multiband` (all `--beam-bands` recorded in one 
 `Q=0.5`, `lam=0.5`, `r=0.5`: one tolerance unit halved; `iqr:0.22`: every unit 0.22 of the interquartile range over
 `data/networks.csv`); `--degree d` with `--kband` (mean degree of targets and warm starts); `--target-override <file>`
 (shifted targets on the original starts); `--expect-start-from <run>` (asserts the start hashes of an earlier run);
-`--oracle-q best` (modularity as the maximum over the CNM and five Louvain partitions, the higher-precision oracle);
+`--oracle-q best` (modularity as the maximum over the CNM and five Louvain partitions, the multi-partition oracle);
 `--warm-strict` (a start or target missing from the cache is an error); `--tswap-path C|P|G|fake|auto` (a path-length
 type for typed swap; `fake` is the control) with `--tswap-path-roots`, `--tswap-path-replace`; `--prop-stats` and
 `--report-resid` (record-only columns); `--louvain-max-passes n` (record-only cap on the passes of one Louvain level,
-used for one higher-precision run whose Louvain level did not terminate; results are identical whenever a level ends);
+used for one multi-partition run whose Louvain level did not terminate; results are identical whenever a level ends);
 for the chains (`sa_free` and the other chain selectors) `--sa-budget` (proposals, one exact evaluation each),
 `--sa-tau0`, `--sa-tau1` (geometric temperature schedule), `--sa-restarts`, `--sa-sched auto:<name>` (schedule read from
 `results/run_<name>_sel.json`), `--sa-stall-restart` (restart from the start graph after three consecutive empty
@@ -172,7 +172,7 @@ It adds `results/runs/` and `results/start_cache/`:
   probabilities and threshold chosen on each real network;
 - `results/runs/partition_check/remeasured_targets_starts.csv.gz`, `remeasured_first_hits.csv.gz`: modularity of the
   targets, starts and first-hit graphs of the partition check under CNM, Louvain (20 seeds), Leiden (20 seeds) and the
-  higher-precision oracle (`remeasure_modularity.py`);
+  multi-partition oracle (`remeasure_modularity.py`);
 - `results/runs/path_type/fixed_state_candidates.csv.gz`, `fixed_state_pools.csv.gz`: the fixed-state path-type
   diagnostic, one row per candidate and per (state, pool) (`path_type_pools.py`);
 - `results/runs/unreached_targets/annealed_chain_witness/`: the `--witness` record of each of the 230 annealed chains

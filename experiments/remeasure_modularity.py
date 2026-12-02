@@ -1,4 +1,4 @@
-"""Modularity of the same graphs (targets, starts, first-hit graphs of the partition check) under other partition heuristics: CNM, Louvain and Leiden (20 seeds each) and the higher-precision oracle."""
+"""Modularity of the same graphs (targets, starts, first-hit graphs of the partition check) under other partition heuristics: CNM, Louvain and Leiden (20 seeds each) and the multi-partition oracle."""
 import argparse
 import json
 import random
