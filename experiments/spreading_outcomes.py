@@ -17,6 +17,8 @@ NETS = ["polbooks", "football", "game_thrones", "fresh_webs__Martins", "webkb__w
 CELLS = ["m10", "m05", "p00", "p05", "p10"]; DQ = {"m10": -0.10, "m05": -0.05, "p00": 0.0, "p05": 0.05, "p10": 0.10}
 ARMS = {"H": "full5", "Q": "q1"}
 ARM_NAME = {"H": "held", "Q": "modularity_only"}
+KINDS = ("main", "randomized_start", "hill_climber")
+MS_NETS = ("polbooks", "football"); MS_K = {"polbooks": 4410, "football": 6130}
 PHI_GRID = (0.18, 0.25, 0.30, 0.35, 0.40, 0.50)
 SIR_TARGETS = (0.10, 0.30, 0.60)
 RUNS54 = dict(sir=500, cc=200, phi_real=2000)
@@ -58,12 +60,14 @@ def atomic_write(path, text):
     tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp"); tmp.write_text(text); os.replace(tmp, path)
 
 
-def tag_of(net, arm, cell):
-    return f"modularity_shift__{net}_{ARM_NAME[arm]}_dQ{DQ[cell]:+.2f}"
+def tag_of(net, arm, cell, kind="main"):
+    if kind == "hill_climber":
+        return f"modularity_shift__{net}_hill_climber_dQ{DQ[cell]:+.2f}"
+    return f"modularity_shift__{net}_{'randomized_start_' if kind == 'randomized_start' else ''}{ARM_NAME[arm]}_dQ{DQ[cell]:+.2f}"
 
 
-def run_dir(net, arm, cell):
-    return RES / f"run_{tag_of(net, arm, cell)}"
+def run_dir(net, arm, cell, kind="main"):
+    return RES / f"run_{tag_of(net, arm, cell, kind)}"
 
 
 def _npz(d, seed, pol="beam_sketch", arm="S_tswap"):
@@ -71,16 +75,21 @@ def _npz(d, seed, pol="beam_sketch", arm="S_tswap"):
         return {k: z[k] for k in z.files}
 
 
-def run_record(net, arm, cell, seed):
-    d = run_dir(net, arm, cell); an = "S_tswap"; pol = "beam_sketch"
+def run_record(net, arm, cell, seed, kind="main"):
+    d = run_dir(net, arm, cell, kind)
+    an, pol = ("S_swap", "hill_free") if kind == "hill_climber" else ("S_tswap", "beam_sketch")
     f = d / f"{an}_seed{seed}_{pol}.csv"
     if not f.exists():
         return None
     df = pd.read_csv(f); r = df[df.band == "u0.4"].iloc[0]
     z = _npz(d, seed, pol, an); hit = z["hit"]
     rec = dict(reached=int(len(hit) > 0), t_wall=float(r.t_wall), start_hash=str(r.start_hash), oracle=int(r.oracle_calls))
-    rec.update(stop=str(r.stop_reason), depth=float(r.get("beam_depth_hit", np.nan)) if len(hit) else np.nan)
-    rec.update(graph="hit" if len(hit) else "best", edges=hit if len(hit) else z.get("best", np.zeros((0, 2), np.int32)))
+    if kind == "hill_climber":
+        rec.update(stop=str(r.get("sa_stop", "")), depth=float(r.t_hit) if len(hit) else np.nan)
+        rec.update(graph="hit" if len(hit) else "final", edges=hit if len(hit) else z["final"])
+    else:
+        rec.update(stop=str(r.stop_reason), depth=float(r.get("beam_depth_hit", np.nan)) if len(hit) else np.nan)
+        rec.update(graph="hit" if len(hit) else "best", edges=hit if len(hit) else z.get("best", np.zeros((0, 2), np.int32)))
     if rec["reached"]:
         rec["stop"] = "hit"
     return rec
@@ -134,36 +143,58 @@ def outcomes54(G, t, cal, runs, ghash, phis=PHI_GRID):
     return out
 
 
-def cmd_outcomes(net, seed):
+def randomized_start_graph(net, seed):
+    X_ = oracle(); t, n, e0 = real_graph(net)
+    env = X_.NoisedEnv(X_.spec_of(t), t["_graph_edges"], t["_n"], MS_K[net])
+    return env._start(7000 + seed)
+
+
+def cmd_outcomes(net, seed, kind="main"):
     runs = dict(sir=RUNS54["sir"], cc=RUNS54["cc"])
     t, n, e0 = real_graph(net); dd = OUT_DIR / net; dd.mkdir(parents=True, exist_ok=True)
     cal = json.loads((dd / "calib.json").read_text())
-    rows = []
-    for arm in ARMS:
+    if kind == "randomized_start" and net not in MS_NETS:
+        raise SystemExit(f"--kind randomized_start: {net} has no randomized-start runs (only {', '.join(MS_NETS)})")
+    items = []
+    for arm in (["Q"] if kind == "hill_climber" else list(ARMS)):
         for c in CELLS:
-            r = run_record(net, arm, c, seed)
+            if kind == "hill_climber" and c == "p00":
+                continue
+            r = run_record(net, arm, c, seed, kind)
             if r is None or not len(r["edges"]):
                 continue
-            G = nx_of(n, r["edges"].tolist()); gh = oracle().graph_hash(G)
-            o = outcomes54(G, t, cal, runs, gh)
-            rows.append(dict(net=net, seed=seed, arm=ARM_NAME[arm], dq=DQ[c], graph=r["graph"], reached=r["reached"], stop=r["stop"],
-                             depth=r["depth"], oracle=r["oracle"], t_wall_edit=r["t_wall"], start_hash=r["start_hash"],
-                             **drift({k: o[k] for k in o if k.startswith("m_")}, t), **{k: v for k, v in o.items() if not isinstance(v, dict)}))
-    pd.DataFrame(rows).to_csv(dd / f".seed{seed}.{os.getpid()}.csv", index=False); os.replace(dd / f".seed{seed}.{os.getpid()}.csv", dd / f"seed{seed}.csv")
-    print(f"[outcomes] {net} seed {seed}: {len(rows)} graphs", flush=True)
+            items.append((ARM_NAME[arm], DQ[c], r))
+    if kind == "randomized_start" and items:
+        G = randomized_start_graph(net, seed); gh = oracle().graph_hash(G)
+        bad = [(a_, c_, r_["start_hash"]) for a_, c_, r_ in items if r_["start_hash"] != gh]
+        assert not bad, f"rebuilt randomized start {gh} differs from the editing runs' start_hash: {bad}"
+        items.append(("start", np.nan, dict(reached=0, stop="", depth=0, oracle=0, t_wall=0.0, start_hash=gh, graph="start",
+                                             edges=np.asarray(sorted(G.edges()), np.int32))))
+    rows = []
+    for arm_, dq_, r in items:
+        G = nx_of(n, r["edges"].tolist()); gh = oracle().graph_hash(G)
+        o = outcomes54(G, t, cal, runs, gh)
+        rows.append(dict(net=net, seed=seed, arm=arm_, dq=dq_, graph=r["graph"], reached=r["reached"], stop=r["stop"],
+                         depth=r["depth"], oracle=r["oracle"], t_wall_edit=r["t_wall"], start_hash=r["start_hash"],
+                         **drift({k: o[k] for k in o if k.startswith("m_")}, t), **{k: v for k, v in o.items() if not isinstance(v, dict)}))
+    name = f"seed{seed}.csv" if kind == "main" else f"{kind}_seed{seed}.csv"
+    tmp = dd / f".{name}.{os.getpid()}.tmp"
+    pd.DataFrame(rows).to_csv(tmp, index=False); os.replace(tmp, dd / name)
+    print(f"[outcomes] {net} seed {seed} ({kind}): {len(rows)} graphs", flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["calibrate", "threshold", "outcomes"])
     ap.add_argument("--net", required=True, choices=NETS); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--kind", default="main", choices=KINDS)
     a = ap.parse_args()
     if a.cmd == "calibrate":
         cmd_calibrate(a.net)
     elif a.cmd == "threshold":
         cmd_threshold(a.net)
     else:
-        cmd_outcomes(a.net, a.seed)
+        cmd_outcomes(a.net, a.seed, a.kind)
 
 
 if __name__ == "__main__":

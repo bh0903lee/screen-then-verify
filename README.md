@@ -64,7 +64,7 @@ the downloaded files.
 | `experiments/conformal_thresholds.py` | split-conformal thresholds for adaptive verification |
 | `experiments/action_gap.py`, `label_saturation.py`, `value_replay.py` | diagnostics of the value learners |
 | `experiments/start_diagnostics.py` | start graphs of the real-network runs at four randomization strengths (start score, distance to the network, typed support of the reversing swaps) |
-| `experiments/spreading_outcomes.py` | conditional modularity shifts: SIR calibration and threshold choice on the real network, spreading outcomes of the edited graphs |
+| `experiments/spreading_outcomes.py` | conditional modularity shifts: SIR calibration and threshold choice on the real network, spreading outcomes of the edited graphs (`outcomes --kind main`, `randomized_start` for the runs from degree-preserving randomized starts, `hill_climber` for the hill-climber runs) |
 | `experiments/shifted_targets.py` | evaluation targets moved off the main correlation axis of the Mixed targets (two least-variance directions, both signs); writes `results/shifted_targets/` |
 | `experiments/remeasure_modularity.py` | modularity of targets, starts and first-hit graphs of the partition check under CNM, Louvain, Leiden and the higher-precision oracle |
 | `experiments/path_type_pools.py` | fixed-state diagnostic of the path-length proposal type; `--select` writes `results/path_type_pools/selection.json` |
@@ -117,14 +117,17 @@ otherwise; run the files in this order, since later steps read what earlier ones
 4. All other files except `generative.txt`, in any order. Within `operators.txt` and `value_learners.txt`, run the
    `value_replay.py` lines only after the runs that train the value networks they read (they come earlier in the file).
    `modularity_shift.txt` runs in file order: calibration and threshold choice on each real network, the editing runs,
-   then the outcome lines, which read the graphs the editing runs save. The `start_diagnostics.py` lines of
-   `real_strengths.txt` compare the strongest-randomization starts with the starts of `real_networks.txt` when those
-   runs exist. Run `frontier.txt` before `robustness.txt`, `tolerance_profiles.txt`, `shifted_targets.txt`,
+   then the outcome lines, which read the graphs the editing runs save; the runs from randomized starts and with the hill
+   climber, and their outcome lines (`--kind randomized_start`, `--kind hill_climber`), follow at the end of the file.
+   The `start_diagnostics.py` lines of `real_strengths.txt` compare the strongest-randomization starts with the starts
+   of `real_networks.txt` when those runs exist. Run `frontier.txt` before `robustness.txt`, `tolerance_profiles.txt`, `shifted_targets.txt`,
    `partition_check.txt` and `path_type.txt`: their runs assert that they start from the same graphs
    (`--expect-start-from`), and `shifted_targets.py` reads the start hashes of the frontier runs.
    Run `frontier.txt` also before `unreached_targets.txt`, which runs in file order: the greedy screen on the
    calibration seeds, `chain_schedule.py --build`, the three calibration schedules, `--select`, `unreached_targets.py`
-   (reads the frontier runs), the chains, and `replay_witness.py`.
+   (reads the frontier runs), the chains, the Sketch-Beam runs with horizon T = 240 on seeds 5–9 (seeds 0–4 are in
+   `horizon_T240.txt`), and `replay_witness.py`. `one_time_costs.txt` builds the warm starts of seed 0 into the empty
+   folder `results/start_cache/warm_start_build` and records the build time (`t_setup`); run it on an otherwise idle core.
    `shifted_targets.txt`, `partition_check.txt` and `path_type.txt` run in file order (targets before runs; the
    `remeasure_modularity.py --part hits` lines after the runs whose graphs they read; the path-type pools, which read the
    candidate pools of `candidate_pool.txt`, and `--select` before the runs). The two GCN-predictor lines for
@@ -173,6 +176,19 @@ It adds `results/runs/` and `results/start_cache/`:
   (operator, seed, target); the 51 with `hit` true hold the graph found inside the bands (node order and adjacency as
   in the run), and `annealed_chain_replay.csv.gz` is their fresh-process recheck (`replay_witness.py`). To rerun the
   recheck on these records, copy the folder to `results/run_unreached_targets__annealed_chain/witness/`;
+- `results/runs/modularity_shift/outcomes_randomized_start.csv.gz`, `outcomes_hill_climber.csv.gz`: the same columns as
+  `outcomes.csv.gz` for the runs from degree-preserving randomized starts (political books and football; the rows with
+  `arm` = `start` are the randomized starts themselves) and for the hill-climber runs (its last graph where no graph
+  reached the band, `graph` = `final`);
+- `results/runs/unreached_targets/sketch_K64_q5_T240.csv.gz`: Sketch-Beam with horizon T = 240 on the targets no
+  selector satisfies, seeds 5–9 (`orig_target` is the target number; seeds 0–4 are rows of
+  `horizon_T240/sketch_K64_q5.csv.gz`);
+- `results/runs/one_time_costs/warm_start_build_seed0.csv.gz`: warm-start build time per target from an empty cache;
+- summary tables of four analyses, one row per reported quantity: `unreached_targets/sketch_K64_q5_T240_summary_*.csv`
+  (Sketch-Beam with T = 240 against the annealed chain), `frontier/degree_preserving_*.csv` (Sketch-Beam against greedy
+  K = 64 on the degree-preserving and degree-changing operators), `modularity_shift/sensitivity_summary.csv` (SIR slope
+  differences from randomized starts and with the hill climber, with the shifts and seeds used) and
+  `one_time_costs/*_summary.csv`, `warm_start_build_*.csv` (exact evaluations of the kappa fit, warm-start build time);
 - `results/start_cache/<name>/`: start graphs and targets of the synthetic runs.
 
 Trained models, candidate pools used as training data and value-network checkpoints are not distributed; `jobs/`
