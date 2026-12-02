@@ -71,6 +71,7 @@ the downloaded files.
 | `experiments/unreached_targets.py` | the evaluation targets that no selector of the frontier runs satisfies at u = 0.4 with any of the four operators; writes `results/unreached_targets/population.json` and `.csv` |
 | `experiments/chain_schedule.py` | cooling schedule of the annealed chains on calibration seeds 20–22: `--build` picks the calibration targets, `--select` the schedule (`results/run_unreached_targets__calibration_sel.json`) |
 | `experiments/replay_witness.py` | recomputes every graph an annealed chain found (`--witness`) in a fresh process with the exact oracle; writes `results/run_<tag>_replay.csv` |
+| `experiments/finite_size_spread.py` | what a tolerance band means: redraws graphs from the generator of each Mixed evaluation target with the same parameters (only the graph seed changes) and compares the spread of the five statistics with the band half-widths and the real-network interquartile ranges; writes `results/finite_size_spread/` |
 
 Outputs go to `results/run_<tag>/<operator>_seed<seed>_<selector>.csv`.
 
@@ -128,6 +129,8 @@ otherwise; run the files in this order, since later steps read what earlier ones
    (reads the frontier runs), the chains, the Sketch-Beam runs with horizon T = 240 on seeds 5–9 (seeds 0–4 are in
    `horizon_T240.txt`), and `replay_witness.py`. `one_time_costs.txt` builds the warm starts of seed 0 into the empty
    folder `results/start_cache/warm_start_build` and records the build time (`t_setup`); run it on an otherwise idle core.
+   `finite_size_spread.txt` needs only `results/start_cache/mixed_shared` (it asserts that its replay of the target
+   sampler gives the cached targets) and `data/networks.csv`.
    `shifted_targets.txt`, `partition_check.txt` and `path_type.txt` run in file order (targets before runs; the
    `remeasure_modularity.py --part hits` lines after the runs whose graphs they read; the path-type pools, which read the
    candidate pools of `candidate_pool.txt`, and `--select` before the runs). The two GCN-predictor lines for
@@ -184,11 +187,19 @@ It adds `results/runs/` and `results/start_cache/`:
   selector satisfies, seeds 5–9 (`orig_target` is the target number; seeds 0–4 are rows of
   `horizon_T240/sketch_K64_q5.csv.gz`);
 - `results/runs/one_time_costs/warm_start_build_seed0.csv.gz`: warm-start build time per target from an empty cache;
-- summary tables of four analyses, one row per reported quantity: `unreached_targets/sketch_K64_q5_T240_summary_*.csv`
+- `results/runs/finite_size_spread/`: the output of `finite_size_spread.py --reps 20` (`graphs.csv`, one row per redrawn
+  graph with its five statistics and those of its target; `accept.csv`, draws and kept graphs per target; `family.csv` and
+  `summary.csv`, the spread against the band half-widths per family and pooled);
+- summary tables of the analyses, one row per reported quantity: `unreached_targets/sketch_K64_q5_T240_summary_*.csv`
   (Sketch-Beam with T = 240 against the annealed chain), `frontier/degree_preserving_*.csv` (Sketch-Beam against greedy
   K = 64 on the degree-preserving and degree-changing operators), `modularity_shift/sensitivity_summary.csv` (SIR slope
   differences from randomized starts and with the hill climber, with the shifts and seeds used) and
   `one_time_costs/*_summary.csv`, `warm_start_build_*.csv` (exact evaluations of the kappa fit, warm-start build time);
+  `robustness/band0.6_*.csv` and `band0.1_*.csv` (Sketch-Beam against greedy K = 64 and K = 32 at u = 0.6 and 0.1, per operator
+  at u = 0.1, and the row-by-row agreement of `base_sketch_K64_q5_u0.1` with `base_sketch_K64_q5` at the shared bands) and
+  `frontier/reachable_*.csv` (the same comparison at u = 0.4 restricted to the targets some tested run satisfies; per
+  operator, seed and target, the subset flags and the evidence: `T60` runs on the shared starts, `annealed_chain`,
+  `sketch_T240`);
 - `results/start_cache/<name>/`: start graphs and targets of the synthetic runs.
 
 Trained models, candidate pools used as training data and value-network checkpoints are not distributed; `jobs/`
