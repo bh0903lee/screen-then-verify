@@ -251,7 +251,9 @@ It adds `results/runs/` and `results/start_cache/`:
 - `results/start_cache/<name>/`: start graphs and targets of the synthetic runs.
 
 Trained models, candidate pools used as training data and value-network checkpoints are not distributed; `jobs/`
-regenerates them. Common columns of the run tables:
+regenerates them. Load only checkpoints and pickle files generated locally or obtained from a trusted source.
+A run table can contain several policies; apply the policy and band filters given for a claim in `results/claims.csv`
+before aggregating. Common columns of the run tables:
 
 | Column | Meaning |
 |---|---|
