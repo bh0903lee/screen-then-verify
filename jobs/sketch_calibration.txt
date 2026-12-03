@@ -62,6 +62,22 @@ python experiments/calibrate_sketch.py --arm S_tadddel --seed 22 --split train -
 python experiments/calibrate_sketch.py --arm S_rewire --seed 20 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
 python experiments/calibrate_sketch.py --arm S_rewire --seed 21 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
 python experiments/calibrate_sketch.py --arm S_rewire --seed 22 --split train --tag sketch_calibration__degree10 --oracle-lam exact --degree 10 --kband 9.5 10.5
+python experiments/calibrate_sketch.py --arm S_swap --seed 0 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_tswap --seed 0 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_rewire --seed 0 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_adddel --seed 0 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_tadddel --seed 0 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_swap --seed 1 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_tswap --seed 1 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_rewire --seed 1 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_adddel --seed 1 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_tadddel --seed 1 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_swap --seed 2 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_tswap --seed 2 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_rewire --seed 2 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_adddel --seed 2 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --arm S_tadddel --seed 2 --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
+python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N200_partition_check --oracle-lam eigsh
 python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N200_seeds20-22
 python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N400 --nodes 400
 python experiments/calibrate_sketch.py --summary --tag sketch_calibration__N800 --nodes 800

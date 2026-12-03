@@ -173,7 +173,7 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 | Sketch accuracy (Table 10) and spectral slopes of the partition check (S12) | 0–2 |
 | Held-out spectral slopes kappa at N = 200 (Appendix A, Held-out calibration) | 20–22 (`results/run_sketch_calibration__N200_seeds20-22_sketch_acc_metrics.csv`) |
 | Mean degree 4 and 10: kappa refitted per degree (S4) | 20–22 |
-| Full-protocol partition check: kappa of the sketch pairs (S2) | 0–2 of that check (fitted slopes included as `results/run_sketch_calibration__N200_partition_check_sketch_acc_metrics.csv`) |
+| Full-protocol partition check: kappa of the sketch pairs (S2) | 0–2 of that check (`jobs/sketch_calibration.txt`, tag `sketch_calibration__N200_partition_check`; used by `jobs/partition_sensitivity.txt`; fitted slopes included as `results/run_sketch_calibration__N200_partition_check_sketch_acc_metrics.csv`) |
 | Multi-partition oracle: Louvain partitions (S2) | Louvain seeds 0–4 (code constant in the oracle) |
 | Start-graph difficulty, Fig. S2 (S9) | 0–4 |
 | Learned predictors at N = 200 (S16, Learned predictors) | training 20–25, model selection 26–27; evaluation 0–9 |
