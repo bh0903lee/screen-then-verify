@@ -72,6 +72,7 @@ the downloaded files.
 | `experiments/chain_schedule.py` | cooling schedule of the annealed chains on calibration seeds 20–22: `--build` picks the calibration targets, `--select` the schedule (`results/run_unreached_targets__calibration_sel.json`) |
 | `experiments/replay_witness.py` | recomputes every graph an annealed chain found (`--witness`) in a fresh process with the exact oracle; writes `results/run_<tag>_replay.csv` |
 | `experiments/finite_size_spread.py` | what a tolerance band means: redraws graphs from the generator of each Mixed evaluation target with the same parameters (only the graph seed changes) and compares the spread of the five statistics with the band half-widths and the real-network interquartile ranges; writes `results/finite_size_spread/` |
+| `experiments/replay_extended_ba.py` | replays the frontier runs on extended BA with a record per step (Sketch-Beam and its settings b = 4, v = 8 and b = 1, v = 4, Sketch-V8, greedy K = 32); writes `results/run_extended_ba_replay/` |
 
 Outputs go to `results/run_<tag>/<operator>_seed<seed>_<selector>.csv`.
 
@@ -135,6 +136,11 @@ otherwise; run the files in this order, since later steps read what earlier ones
    `remeasure_modularity.py --part hits` lines after the runs whose graphs they read; the path-type pools, which read the
    candidate pools of `candidate_pool.txt`, and `--select` before the runs). The two GCN-predictor lines for
    `N400` in `model_training.txt` use `--device cuda`; `--device cpu` gives the same procedure without a GPU.
+   `extended_ba_replay.txt` replays the extended BA runs of `frontier.txt` from the same shared starts
+   (`results/start_cache/mixed_shared`) and kappa file, one record per verified child or per step; it needs no other
+   output, but checks its configuration against the frontier runs when they exist. Run its lines in file order: one line per
+   selector (greedy K = 32 only on the 15 runs it satisfies), then `--collect`, which writes tables in the layout of
+   `results/runs/extended_ba_replay/` and compares the runs with the released frontier rows.
 5. `jobs/generative.txt` — generative baselines, in file order (see "Generative baselines").
 
 The synthetic runs read their start graphs and targets from `results/start_cache/` (`--warm-cache`, `--target-cache`).
@@ -248,6 +254,12 @@ It adds `results/runs/` and `results/start_cache/`:
   `frontier/reachable_*.csv` (the same comparison at u = 0.4 restricted to the targets some tested run satisfies; per
   operator, seed and target, the subset flags and the evidence: `T60` runs on the shared starts, `annealed_chain`,
   `sketch_T240`);
+- `results/runs/extended_ba_replay/<selector>_runs.csv.gz`, `<selector>_steps.csv.gz`: the extended BA runs of the frontier
+  comparison replayed with a record per step (`replay_extended_ba.py`; selectors `sketch_beam`, `sketch_beam_b4_v8`,
+  `sketch_beam_b1_v4`, `sketch_v8`, `greedy_K32`); runs: one row per operator, seed and target; steps: for the Sketch-Beam
+  settings one row per verified child (depth, sketch rank, parent in the frontier, W and binding statistic of the parent, W of
+  the child, the sketch estimate `w_hat`, the child's path-length residual and its sketch estimate), for the rollouts one row
+  per state;
 - `results/start_cache/<name>/`: start graphs and targets of the synthetic runs.
 
 Trained models, candidate pools used as training data and value-network checkpoints are not distributed; `jobs/`

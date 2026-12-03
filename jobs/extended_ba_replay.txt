@@ -1,0 +1,6 @@
+python experiments/replay_extended_ba.py --selector sketch_beam --workers 8
+python experiments/replay_extended_ba.py --selector sketch_beam_b4_v8 --workers 8
+python experiments/replay_extended_ba.py --selector sketch_beam_b1_v4 --workers 8
+python experiments/replay_extended_ba.py --selector sketch_v8 --workers 8
+python experiments/replay_extended_ba.py --selector greedy_K32 --runs S_tadddel:6:27,S_tswap:8:27,S_swap:1:13,S_swap:8:27,S_tadddel:3:13,S_tadddel:8:27,S_tadddel:0:6,S_swap:2:6,S_tadddel:1:6,S_tadddel:1:13,S_tadddel:4:13,S_rewire:1:13,S_tswap:1:13,S_tadddel:9:20,S_tswap:2:6 --workers 8
+python experiments/replay_extended_ba.py --collect
