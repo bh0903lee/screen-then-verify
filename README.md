@@ -142,6 +142,54 @@ Start construction is not deterministic across processes, so the cache is what m
 identical graphs; with the cache, a run reproduces the reported per-target results up to timing columns.
 One run (one operator, one seed) takes minutes to hours on one core.
 
+## Seeds used in the paper
+
+The manuscript states seeds by count and role; this section lists the seed IDs. Table and section numbers refer to the
+main text (no prefix) and the supplementary material (prefix S). Unless noted, seeds are the `--seed`/`--seeds` values of
+the command lines in `jobs/`, and every run not listed below uses the evaluation seeds 0–9.
+
+Generator rules (`experiments/run_experiment.py`, per seed `s` and target index `t`):
+
+- training targets: target sampler seed `1000 + s` (Mixed: 14 per seed, two per family; WS-only: 12 per seed);
+- evaluation targets: target sampler seed `7000 + s` (Mixed: 28 per seed, four per family; WS-only: 20 per seed);
+- evaluation start and rollout of target `t`: seed `7000 + s + t`;
+- training rollouts of the value networks (`train_value_td`, `collect_value_data`): seed `1000 + 100 s + t`;
+  training rollouts of the typed-share bandit (`train_mixb`): seed `5000 + 100 s + t`.
+
+| Paper item | Seeds |
+|---|---|
+| Evaluation seeds (Table 2; Tables 3, 5, 8, 9; Fig. 2; Section 5 selection grid, Table S19; Table S4; S13.3) | 0–9 |
+| Replication 1, the comparison grid (Table S2; Section 5); both replications use the kappa and settings of the evaluation seeds | 10–19 (`jobs/replication_seeds10-19.txt`) |
+| Replication 2, the cost comparison of Table 3 (Table S3; Section 5) | 40–49 (`jobs/replication_seeds40-49.txt`) |
+| Longer horizons T = 120, 240 (Section 5; S17 Horizon and candidate-count sensitivity) | 0–4 |
+| Targets no selector satisfies, Sketch-Beam at T = 240 (Section S9) | 0–4 (`jobs/horizon_T240.txt`), 5–9 (`jobs/unreached_targets.txt`) |
+| Runtime by graph size (Table 6), larger graphs and size ladder (S17) | 0–9 |
+| Real networks, randomization strengths (Section 8, Table 7; S7, Tables S10–S13) | 0–9; reversing-swap support share in Table S10 sampled on seeds 0–1 |
+| Real networks, fixed-horizon variant (S6, Tables S8–S9) | 0–9; shifted targets from the start of seed 0 |
+| Four further real networks (S8, Tables S14–S15) | 0–9; routing source–target pairs of the downstream measurements use seed 0 |
+| Oracle prefilter versus typed proposal (Section 9.2; S11) | 0–4 |
+| Path-length type, typed-swap trajectories (S11) | 30–34 |
+| Candidate-pool ranking (S12, Table S18) | 30–34 |
+| Sketch accuracy (Table 10) and spectral slopes of the partition check (S12) | 0–2 |
+| Held-out spectral slopes kappa at N = 200 (Appendix A, Held-out calibration) | 20–22 (`results/run_sketch_calibration__N200_seeds20-22_sketch_acc_metrics.csv`) |
+| Mean degree 4 and 10: kappa refitted per degree (S4) | 20–22 |
+| Full-protocol partition check: kappa of the sketch pairs (S2) | 0–2 of that check (fitted slopes included as `results/run_sketch_calibration__N200_partition_check_sketch_acc_metrics.csv`) |
+| Multi-partition oracle: Louvain partitions (S2) | Louvain seeds 0–4 (code constant in the oracle) |
+| Start-graph difficulty, Fig. S2 (S9) | 0–4 |
+| Learned predictors at N = 200 (S16, Learned predictors) | training 20–25, model selection 26–27; evaluation 0–9 |
+| Learned and search selectors at N = 400 (S13.2, Table S21) | training 20–25, selection 26–27, refit 20–27; evaluation 0–9 |
+| Learned-predictor scaling, 6 / 24 / 96 training seeds (S13.3, Table S22) | training 100–105 / 100–123 / 100–195; validation 90–93 |
+| Learned predictor fitted on the evaluation distribution (S13.3) | trained on 0–7, validated on 8–9, refitted on 0–9 |
+| UCT setting selection (S16, Search) | validation 20–21; evaluation 0–9 |
+| Ranking quality at larger N (S17) | training seeds 20–21 |
+| Timing measurement with oracle time (S17, Cost components in Table 3) | 0–4 |
+| Warm-start build time (S17) | the 28 targets of seed 0 (`jobs/one_time_costs.txt`) |
+| Best-of-n sampling against editing (S14, Table S24) | evaluation targets of seeds 0–9; guidance strength validated on 20–22 (`jobs/generative.txt`) |
+| Annealed-chain schedule selection for targets no selector satisfies (S9) | 20–22 (`jobs/unreached_targets.txt`) |
+| Conformal calibration of adaptive verification (S13.3) | 23–25 (`jobs/sketch_calibration.txt`) |
+| Modularity shifts (Section 10, Fig. 3; S18, Table S27) | 0–39 |
+| Randomized starts and hill climber (Table S28; S18) | 0–19 |
+
 ## Results
 
 The result data are distributed as a separate archive (`screen-then-verify-data.zip`, submitted with the manuscript as
