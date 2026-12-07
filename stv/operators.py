@@ -561,6 +561,13 @@ def swap_canon(op):
     return (f(rem), f(add))
 
 
+def swap_gain(op, E0):
+    """g = |added edges in E0| - |removed edges in E0| (E0 = edge_set of the unrandomized graph); g > 0: the swap restores edges."""
+    rem, add = edge_lists(op)
+    key = lambda e: (e[0], e[1]) if e[0] < e[1] else (e[1], e[0])
+    return sum(key(e) in E0 for e in add) - sum(key(e) in E0 for e in rem)
+
+
 def _pair_stats(G, u, v):
     Nu = set(G[u]); Nv = set(G[v]); cn = Nu & Nv; un = (Nu | Nv) - {u, v}
     return len(cn), (len(cn) / len(un) if un else 0.0), float(sum(1.0 / np.log(G.degree(w)) for w in cn))
@@ -643,7 +650,7 @@ def gen_ops(G, groups, K, rng, res=None, kband=KBAND, abl=None, mask_connected=T
                     got.append(op); st["kinds"][op[2]] = st["kinds"].get(op[2], 0) + 1
         elif gr == "pswap":
             if pswap_model is None:
-                raise ValueError("group 'pswap' is not part of this release")
+                raise ValueError("group 'pswap' needs pswap_model (run_experiment.py --pswap-model)")
             pool = []; seen_p = set()
             for _ in range(PSWAP_POOL_MULT * cnt):
                 op = _sample_swap(G, edges, rng)

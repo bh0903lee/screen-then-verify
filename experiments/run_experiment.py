@@ -149,7 +149,7 @@ def candidates(G, groups, res, rng, cfg, with_fied=False, acc=None, env=None, we
         weights = cfg.arm_weights
     screen = is_screen(groups)
     K = cfg.K * cfg.screen_mult if screen else cfg.K
-    pm = None
+    pm = _pswap_model(cfg, fam) if "pswap" in groups else None
     res_prop = unmasked_res(env, G, res) if proposal_full(cfg) else res
     ops, fied, st = P.gen_ops(G, groups, K, rng, res=res_prop, kband=cfg.kband, mask_connected=cfg.mask_connected, weights=weights,
                               pswap_model=pm)
@@ -582,6 +582,33 @@ STEP1_POOL = {}
 
 _PSWAP_CACHE = {}
 UCT_STATS = {"depth": __import__("collections").Counter()}
+
+
+_PSWAP_CACHE = {}
+
+
+def _pswap_model(cfg, fam):
+    """Swap-proposal model of operator S_pswap for this target family (cached). cfg.pswap_model is a pickle written by
+    train_swap_proposal.py, a path containing '{fam}' (the model trained without the target's family), or 'heuristic:dtri'
+    (rank the same swaps by their exact change in triangle count)."""
+    path = getattr(cfg, "pswap_model", None)
+    if not path:
+        raise ValueError("arm uses group 'pswap' but --pswap-model is not set")
+    if path == "heuristic:dtri":
+        return P.DtriScorer()
+    if "{fam}" in path:
+        if fam is None:
+            raise ValueError(f"swap-proposal model template {path!r} needs the target family")
+        path = path.format(fam=fam)
+    if path not in _PSWAP_CACHE:
+        import pickle
+        fp = Path(path) if Path(path).is_absolute() else _REPO / path
+        with open(fp, "rb") as f:
+            obj = pickle.load(f)
+        if obj.get("feat_version") != P.PSWAP_FEAT_VERSION:
+            raise ValueError(f"{fp}: feature version {obj.get('feat_version')} != {P.PSWAP_FEAT_VERSION}")
+        _PSWAP_CACHE[path] = obj["model"]; log.info(f"  [swap proposal] loaded {fp.name} (families {obj.get('families')})")
+    return _PSWAP_CACHE[path]
 
 
 def eval_op(env, G, op):
@@ -2468,6 +2495,7 @@ def main():
     ap.add_argument("--louvain-max-passes", type=int, default=None)
     ap.add_argument("--prop-stats", action="store_true")
     ap.add_argument("--report-resid", action="store_true")
+    ap.add_argument("--pswap-model", type=str, default=None)
     a = ap.parse_args()
     if a.louvain_max_passes is not None:
         install_louvain_cap(a.louvain_max_passes)
@@ -2480,7 +2508,7 @@ def main():
               train_targets=a.train_targets, eval_targets=a.eval_targets, value_epochs=a.value_epochs,
               value_batch=a.value_batch, kband=tuple(a.kband),
               value_label=a.value_label, value_fam=a.value_fam, rollouts=a.value_rollouts, rollout_len=a.value_rollout_len,
-              screen_mult=a.screen_mult, beam_bands=a.beam_bands, warm=warm, noise_k=noise_k, no_signal=True,
+              screen_mult=a.screen_mult, beam_bands=a.beam_bands, warm=warm, noise_k=noise_k, no_signal=True, pswap_model=a.pswap_model,
               oracle_lam=a.oracle_lam, oracle_q=a.oracle_q, warm_cache=a.warm_cache, target_cache=a.target_cache, families=a.families, ckpt_tag=a.ckpt_tag,
               sketch_k=a.sketch_k, sketch_q_refresh=a.sketch_q_refresh, sketch_lam_scale=(1.0 if lofo_tag else resolve_lam_scale(a.sketch_lam_scale, nodes=a.nodes)), nodes=a.nodes,
               uct_expand=a.uct_expand, uct_depth=a.uct_depth, uct_c=a.uct_c, uct_widen=_uw[0], uct_widen_c=_uw[1], pred_dir=a.pred_dir, metrics=a.metrics,

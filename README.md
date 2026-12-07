@@ -61,6 +61,7 @@ the downloaded files.
 | `experiments/calibrate_sketch.py` | per-candidate sketch accuracy on training-sampler seeds; `--summary` fits the spectral slope kappa |
 | `experiments/candidate_pool.py` | fixed candidate pools labelled by the oracle (ranking analysis; training data of the predictors) |
 | `experiments/train_direct_predictor.py`, `train_gnn_predictor.py`, `train_ranker.py` | learned predictors and rankers |
+| `experiments/train_swap_proposal.py` | the learned swap proposal of operator `S_pswap`: a classifier of local swap features trained on graphs randomized from the target families (no exact evaluation); writes `results/models/swap_proposal/` |
 | `experiments/conformal_thresholds.py` | split-conformal thresholds for adaptive verification |
 | `experiments/action_gap.py`, `label_saturation.py`, `value_replay.py` | diagnostics of the value learners |
 | `experiments/start_diagnostics.py` | start graphs of the real-network runs at four randomization strengths (start score, distance to the network, typed support of the reversing swaps) |
@@ -77,7 +78,9 @@ the downloaded files.
 Outputs go to `results/run_<tag>/<operator>_seed<seed>_<selector>.csv`.
 
 **Operators** (`--arms`): `S_swap` (degree-preserving swap), `S_swap3` (3-swap), `S_rewire`, `S_adddel` (add/delete),
-`S_jdm` (joint-degree swap); a `t` prefix (`S_tswap`, ...) is the typed proposal of the same operator, an `o` prefix the
+`S_jdm` (joint-degree swap), `S_pswap` (swaps ranked by a learned swap proposal, `--pswap-model <model file>`; a
+`{fam}` in the path selects the model trained without the target's family, `heuristic:dtri` ranks by the exact change in
+triangle count); a `t` prefix (`S_tswap`, ...) is the typed proposal of the same operator, an `o` prefix the
 oracle screen; `a+b` mixes operators, `a@m+b@n` fixes the candidate share, `L1`–`L4` is the operator ladder.
 
 **Selectors** (`--policies`): `random`; `greedy` (oracle-scores `--greedy-k` candidates, applies the best); `beam`;
@@ -136,6 +139,10 @@ otherwise; run the files in this order, since later steps read what earlier ones
    `remeasure_modularity.py --part hits` lines after the runs whose graphs they read; the path-type pools, which read the
    candidate pools of `candidate_pool.txt`, and `--select` before the runs). The two GCN-predictor lines for
    `N400` in `model_training.txt` use `--device cuda`; `--device cpu` gives the same procedure without a GPU.
+   `learned_swap_proposal.txt` runs in file order: its first line trains the swap-proposal models into
+   `results/models/swap_proposal/`, which the runs read. `kappa_sensitivity.txt` repeats the Sketch-Beam runs of
+   `frontier.txt` with the uncalibrated spectral slope (`--sketch-lam-scale 1.0`) from the same shared starts and needs no
+   calibration output.
    `extended_ba_replay.txt` replays the extended BA runs of `frontier.txt` from the same shared starts
    (`results/start_cache/mixed_shared`) and kappa file, one record per verified child or per step; it needs no other
    output, but checks its configuration against the frontier runs when they exist. Run its lines in file order: one line per
@@ -165,16 +172,18 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 | Paper item | Seeds |
 |---|---|
 | Evaluation seeds (Table 2; Tables 3, 5, 8, 9; Fig. 2; Section 5 selection grid, Table S9; Table S3; S17.3) | 0–9 |
-| Replication 1, the comparison grid (Table S12; Section 5); both replications use the kappa and settings of the evaluation seeds | 10–19 (`jobs/replication_seeds10-19.txt`) |
-| Replication 2, the cost comparison of Table 3 (Table S13; Section 5) | 40–49 (`jobs/replication_seeds40-49.txt`) |
+| Replication 1, the comparison grid (Table S13; Section 5); both replications use the kappa and settings of the evaluation seeds | 10–19 (`jobs/replication_seeds10-19.txt`) |
+| Replication 2, the cost comparison of Table 3 (Table S14; Section 5) | 40–49 (`jobs/replication_seeds40-49.txt`) |
 | Longer horizons T = 120, 240 (Section 5; S9 Horizon and candidate-count sensitivity) | 0–4 |
 | Targets no selector satisfies, Sketch-Beam at T = 240 (Section S5) | 0–4 (`jobs/horizon_T240.txt`), 5–9 (`jobs/unreached_targets.txt`) |
-| Runtime by graph size (Table 6), larger graphs and size ladder (S9) | 0–9 |
-| Real networks, randomization strengths (Section 8, Table 7; S14, Tables S17–S20) | 0–9; reversing-swap support share in Table S17 sampled on seeds 0–1 |
-| Real networks, fixed-horizon variant (S13, Tables S15–S16) | 0–9; shifted targets from the start of seed 0 |
-| Four further real networks (S15, Tables S21–S22) | 0–9; routing source–target pairs of the downstream measurements use seed 0 |
+| Runtime by graph size (Table 6), larger graphs and size ladder (S9, Table S11) | 0–9 |
+| Sensitivity to kappa, kappa = 1 (S9) | 0–9 (`jobs/kappa_sensitivity.txt`) |
+| Real networks, randomization strengths (Section 8, Table 7; S14, Tables S18–S21) | 0–9; reversing-swap support share in Table S18 sampled on seeds 0–1 |
+| Real networks, fixed-horizon variant (S13, Tables S16–S17) | 0–9; shifted targets from the start of seed 0 |
+| Four further real networks (S15, Tables S22–S23) | 0–9; routing source–target pairs of the downstream measurements use seed 0 |
 | Oracle prefilter versus typed proposal (Section 9.2; S16) | 0–4 |
 | Path-length type, typed-swap trajectories (S16) | 30–34 |
+| Learned swap proposal (S16) | evaluation 0–9; training graphs drawn with generator seeds 500000 + 1000 i + j (validation 600000 + 1000 i + j; i = family index, j = graph) |
 | Candidate-pool ranking (S8, Table S8) | 30–34 |
 | Sketch accuracy (Table 10) and spectral slopes of the partition check (S8) | 0–2 |
 | Held-out spectral slopes kappa at N = 200 (Appendix A, Held-out calibration) | 20–22 (`results/run_sketch_calibration__N200_seeds20-22_sketch_acc_metrics.csv`) |
@@ -183,8 +192,8 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 | Multi-partition oracle: Louvain partitions (S1) | Louvain seeds 0–4 (code constant in the oracle) |
 | Start-graph difficulty, Fig. S2 (S5) | 0–4 |
 | Learned predictors at N = 200 (S4, Learned predictors) | training 20–25, model selection 26–27; evaluation 0–9 |
-| Learned and search selectors at N = 400 (S17.2, Table S24) | training 20–25, selection 26–27, refit 20–27; evaluation 0–9 |
-| Learned-predictor scaling, 6 / 24 / 96 training seeds (S17.3, Table S25) | training 100–105 / 100–123 / 100–195; validation 90–93 |
+| Learned and search selectors at N = 400 (S17.2, Table S25) | training 20–25, selection 26–27, refit 20–27; evaluation 0–9 |
+| Learned-predictor scaling, 6 / 24 / 96 training seeds (S17.3, Table S26) | training 100–105 / 100–123 / 100–195; validation 90–93 |
 | Learned predictor fitted on the evaluation distribution (S17.3) | trained on 0–7, validated on 8–9, refitted on 0–9 |
 | UCT setting selection (S4, Search) | validation 20–21; evaluation 0–9 |
 | Ranking quality at larger N (S9) | training seeds 20–21 |
@@ -193,8 +202,8 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 | Best-of-n sampling against editing (S2, Table S2) | evaluation targets of seeds 0–9; guidance strength validated on 20–22 (`jobs/generative.txt`) |
 | Annealed-chain schedule selection for targets no selector satisfies (S5) | 20–22 (`jobs/unreached_targets.txt`) |
 | Conformal calibration of adaptive verification (S17.3) | 23–25 (`jobs/sketch_calibration.txt`) |
-| Modularity shifts (Section 10, Fig. 3; S18, Table S27) | 0–39 |
-| Randomized starts and hill climber (Table S28; S18) | 0–19 |
+| Modularity shifts (Section 10, Fig. 3; S18, Table S28) | 0–39 |
+| Randomized starts and hill climber (Table S29; S18) | 0–19 |
 
 ## Results
 
@@ -260,6 +269,12 @@ It adds `results/runs/` and `results/start_cache/`:
   settings one row per verified child (depth, sketch rank, parent in the frontier, W and binding statistic of the parent, W of
   the child, the sketch estimate `w_hat`, the child's path-length residual and its sketch estimate), for the rollouts one row
   per state;
+- `results/runs/kappa_sensitivity/sketch_K64_q5_kappa1.csv.gz`: the Sketch-Beam runs of Table 3 with kappa = 1 (pair them
+  with the `beam_sketch` rows of `frontier/sketch_K64_q5.csv.gz`, which start from the same graphs);
+- `results/runs/learned_swap_proposal/<variant>.csv.gz`: operator `S_pswap` on the starts of `operators/shared_starts`
+  (`learned`: model trained on all seven families; `learned_held_out_family`: trained without the target's family;
+  `triangle_rule`: ranking by the change in triangle count); the plain and typed swap runs they are compared with are
+  rows of `operators/shared_starts.csv.gz`;
 - `results/start_cache/<name>/`: start graphs and targets of the synthetic runs.
 
 Trained models, candidate pools used as training data and value-network checkpoints are not distributed; `jobs/`
