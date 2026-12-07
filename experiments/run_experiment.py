@@ -584,9 +584,6 @@ _PSWAP_CACHE = {}
 UCT_STATS = {"depth": __import__("collections").Counter()}
 
 
-_PSWAP_CACHE = {}
-
-
 def _pswap_model(cfg, fam):
     """Swap-proposal model of operator S_pswap for this target family (cached). cfg.pswap_model is a pickle written by
     train_swap_proposal.py, a path containing '{fam}' (the model trained without the target's family), or 'heuristic:dtri'
