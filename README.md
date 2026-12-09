@@ -21,6 +21,7 @@ recomputed with any data tool.
 | `results/runs/`, `results/start_cache/` | per-run result tables and shared start graphs: **in the separate data archive** (see "Results") |
 | `results/*_sketch_acc_metrics.csv`, `results/models/conformal/` | calibration outputs that later runs read (spectral slope kappa, conformal thresholds) |
 | `results/shifted_targets/`, `results/path_type_pools/selection.json` | inputs of later runs: the shifted evaluation targets (`--target-override`) and the chosen path-type variant (`--tswap-path auto`) |
+| `results/evolutionary_baselines/selection.json` | settings of the evolutionary and surrogate-assisted searches chosen on the calibration seeds (`--hp auto`; written by `experiments/evolutionary_baselines.py --select`) |
 | `results/unreached_targets/`, `results/run_unreached_targets__calibration_sel.json` | inputs of the annealed chains: the targets no selector satisfies and the calibration targets (`--target-override`), and the chosen cooling schedule (`--sa-sched auto:unreached_targets__calibration`) |
 | `results/claims.csv` | every reported number: paper location, value, result files, computation |
 
@@ -74,6 +75,8 @@ the downloaded files.
 | `experiments/replay_witness.py` | recomputes every graph an annealed chain found (`--witness`) in a fresh process with the exact oracle; writes `results/run_<tag>_replay.csv` |
 | `experiments/finite_size_spread.py` | what a tolerance band means: redraws graphs from the generator of each Mixed evaluation target with the same parameters (only the graph seed changes) and compares the spread of the five statistics with the band half-widths and the real-network interquartile ranges; writes `results/finite_size_spread/` |
 | `experiments/replay_extended_ba.py` | replays the frontier runs on extended BA with a record per step (Sketch-Beam and its settings b = 4, v = 8 and b = 1, v = 4, Sketch-V8, greedy K = 32); writes `results/run_extended_ba_replay/` |
+| `experiments/evolutionary_baselines.py` | evolutionary and surrogate-assisted searches at equal exact-evaluation budget on the shared starts (`--method`: `ga` mutation-only (mu+lambda) EA, `crossover_ga` GA with lineage uniform crossover, `saea_gp` and `saea_rbf` surrogate-assisted EAs with a Gaussian-process or radial-basis-function surrogate, `saea_gp5` and `saea_rbf5` their variants that learn all five statistics); `--calib --grid-id g` runs a calibration setting, `--select` chooses the settings (`results/evolutionary_baselines/selection.json`), `--edit-cap 0` removes the 60-edit horizon |
+| `experiments/no_horizon_references.py` | Sketch-Beam, greedy K = 64 and greedy K = 32 without the 60-edit horizon and with a budget of 5,000 evaluations, on the same starts (the references of the runs with `--edit-cap 0`) |
 
 Outputs go to `results/run_<tag>/<operator>_seed<seed>_<selector>.csv`.
 
@@ -148,6 +151,13 @@ otherwise; run the files in this order, since later steps read what earlier ones
    output, but checks its configuration against the frontier runs when they exist. Run its lines in file order: one line per
    selector (greedy K = 32 only on the 15 runs it satisfies), then `--collect`, which writes tables in the layout of
    `results/runs/extended_ba_replay/` and compares the runs with the released frontier rows.
+   `evolutionary_baselines.txt` runs in file order: the calibration runs on seeds 100–101 (starts and targets in
+   `results/start_cache/evolutionary_calibration`), `--select` (rewrites `results/evolutionary_baselines/selection.json`; the
+   evaluation lines pin its sha256, so a changed selection is refused), the runs with horizon T = 60 and without a horizon on seeds
+   0–19, and the references without a horizon, which compare their configuration and start graphs with the runs of `frontier.txt`
+   (seeds 0–9) and `replication_seeds10-19.txt` (seeds 10–19) when those exist; `--finalize` writes their per-seed tables. The
+   Sketch-Beam and greedy K = 64 runs with horizon T = 60 that these methods are compared with are the `S_swap` runs of
+   `frontier.txt` (seeds 0–9) and `replication_seeds10-19.txt` (seeds 10–19).
 5. `jobs/generative.txt` — generative baselines, in file order (see "Generative baselines").
 
 The synthetic runs read their start graphs and targets from `results/start_cache/` (`--warm-cache`, `--target-cache`).
@@ -171,39 +181,40 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 
 | Paper item | Seeds |
 |---|---|
-| Evaluation seeds (Table 2; Tables 3, 5, 8, 9; Fig. 2; Section 5 selection grid, Table S9; Table S3; S17.3) | 0–9 |
-| Replication 1, the comparison grid (Table S13; Section 5); both replications use the kappa and settings of the evaluation seeds | 10–19 (`jobs/replication_seeds10-19.txt`) |
-| Replication 2, the cost comparison of Table 3 (Table S14; Section 5) | 40–49 (`jobs/replication_seeds40-49.txt`) |
-| Longer horizons T = 120, 240 (Section 5; S9 Horizon and candidate-count sensitivity) | 0–4 |
+| Evaluation seeds (Table 2; Tables 3, 5; Table 9 except the rows below; Fig. 2; selection grid, S10, Table S10; Table S3; S14.4) | 0–9 |
+| Independent seeds, pooled (Section 5; S10, Table S11); they use the kappa and settings of the evaluation seeds | 10–19 and 40–49 (`jobs/replication_seeds10-19.txt`, `jobs/replication_seeds40-49.txt`); beam on 40–49 only |
+| Operator and typed-proposal comparisons (Table 8, Sections 9.1–9.2; S13.1; Fig. S4; the RelValue and ClipValue rows of Table 9, Table S21 and S14.2) | 0–19 (`jobs/operators.txt`: 0–9 tag `operators__shared_starts`, 10–19 tag `operators__seeds10-19`) |
+| Evolutionary and surrogate-assisted searches (Section 9.3, Table 9; S14.1, Table S23) | evaluation 0–19; settings chosen on calibration seeds 100–101 (`jobs/evolutionary_baselines.txt`) |
+| Longer horizons T = 120, 240 (Section 5; S4 Horizon and candidate-count sensitivity) | 0–4 |
 | Targets no selector satisfies, Sketch-Beam at T = 240 (Section S5) | 0–4 (`jobs/horizon_T240.txt`), 5–9 (`jobs/unreached_targets.txt`) |
-| Runtime by graph size (Table 6), larger graphs and size ladder (S9, Table S11) | 0–9 |
-| Sensitivity to kappa, kappa = 1 (S9) | 0–9 (`jobs/kappa_sensitivity.txt`) |
-| Real networks, randomization strengths (Section 8, Table 7; S14, Tables S18–S21) | 0–9; reversing-swap support share in Table S18 sampled on seeds 0–1 |
-| Real networks, fixed-horizon variant (S13, Tables S16–S17) | 0–9; shifted targets from the start of seed 0 |
-| Four further real networks (S15, Tables S22–S23) | 0–9; routing source–target pairs of the downstream measurements use seed 0 |
-| Oracle prefilter versus typed proposal (Section 9.2; S16) | 0–4 |
-| Path-length type, typed-swap trajectories (S16) | 30–34 |
-| Learned swap proposal (S16) | evaluation 0–9; training graphs drawn with generator seeds 500000 + 1000 i + j (validation 600000 + 1000 i + j; i = family index, j = graph) |
-| Candidate-pool ranking (S8, Table S8) | 30–34 |
-| Sketch accuracy (Table 10) and spectral slopes of the partition check (S8) | 0–2 |
+| Runtime by graph size (Table 6), larger graphs and size ladder (S8, Table S8) | 0–9 |
+| Sensitivity to kappa, kappa = 1 (S6) | 0–9 (`jobs/kappa_sensitivity.txt`) |
+| Real networks, randomization strengths (Section 8, Table 7; S12.2, Tables S13–S16) | 0–9; reversing-swap support share in Table S13 sampled on seeds 0–1 |
+| Real networks, fixed-horizon variant (S12.3, Tables S17–S18) | 0–9; shifted targets from the start of seed 0 |
+| Four further real networks (S12.4–S12.5, Tables S19–S20) | 0–9; routing source–target pairs of the downstream measurements use seed 0 |
+| Oracle prefilter versus typed proposal (Section 9.2; S13.2) | 0–4 |
+| Path-length type, typed-swap trajectories (S13.2) | 30–34 |
+| Learned swap proposal (S13.2) | evaluation 0–9; training graphs drawn with generator seeds 500000 + 1000 i + j (validation 600000 + 1000 i + j; i = family index, j = graph) |
+| Candidate-pool ranking (S6, Table S7) | 30–34 |
+| Sketch accuracy (Table 10) and spectral slopes of the partition check (S6) | 0–2 |
 | Held-out spectral slopes kappa at N = 200 (Appendix A, Held-out calibration) | 20–22 (`results/run_sketch_calibration__N200_seeds20-22_sketch_acc_metrics.csv`) |
-| Mean degree 4 and 10: kappa refitted per degree (S3) | 20–22 |
-| Full-protocol partition check: kappa of the sketch pairs (S1) | 0–2 of that check (`jobs/sketch_calibration.txt`, tag `sketch_calibration__N200_partition_check`; used by `jobs/partition_sensitivity.txt`; fitted slopes included as `results/run_sketch_calibration__N200_partition_check_sketch_acc_metrics.csv`) |
-| Multi-partition oracle: Louvain partitions (S1) | Louvain seeds 0–4 (code constant in the oracle) |
+| Mean degree 4 and 10: kappa refitted per degree (S4) | 20–22 |
+| Full-protocol partition check: kappa of the sketch pairs (S2) | 0–2 of that check (`jobs/sketch_calibration.txt`, tag `sketch_calibration__N200_partition_check`; used by `jobs/partition_sensitivity.txt`; fitted slopes included as `results/run_sketch_calibration__N200_partition_check_sketch_acc_metrics.csv`) |
+| Multi-partition oracle: Louvain partitions (S2) | Louvain seeds 0–4 (code constant in the oracle) |
 | Start-graph difficulty, Fig. S2 (S5) | 0–4 |
-| Learned predictors at N = 200 (S4, Learned predictors) | training 20–25, model selection 26–27; evaluation 0–9 |
-| Learned and search selectors at N = 400 (S17.2, Table S25) | training 20–25, selection 26–27, refit 20–27; evaluation 0–9 |
-| Learned-predictor scaling, 6 / 24 / 96 training seeds (S17.3, Table S26) | training 100–105 / 100–123 / 100–195; validation 90–93 |
-| Learned predictor fitted on the evaluation distribution (S17.3) | trained on 0–7, validated on 8–9, refitted on 0–9 |
-| UCT setting selection (S4, Search) | validation 20–21; evaluation 0–9 |
-| Ranking quality at larger N (S9) | training seeds 20–21 |
-| Timing measurement with oracle time (S9, Cost components in Table 3) | 0–4 |
-| Warm-start build time (S9) | the 28 targets of seed 0 (`jobs/one_time_costs.txt`) |
-| Best-of-n sampling against editing (S2, Table S2) | evaluation targets of seeds 0–9; guidance strength validated on 20–22 (`jobs/generative.txt`) |
+| Learned predictors at N = 200 (S14.1, Learned predictors) | training 20–25, model selection 26–27; evaluation 0–9 |
+| Learned and search selectors at N = 400 (S14.3, Table S25) | training 20–25, selection 26–27, refit 20–27; evaluation 0–9 |
+| Learned-predictor scaling, 6 / 24 / 96 training seeds (S14.4, Table S26) | training 100–105 / 100–123 / 100–195; validation 90–93 |
+| Learned predictor fitted on the evaluation distribution (S14.4) | trained on 0–7, validated on 8–9, refitted on 0–9 |
+| UCT setting selection (S14.1, Search) | validation 20–21; evaluation 0–9 |
+| Ranking quality at larger N (S8) | training seeds 20–21 |
+| Timing measurement with oracle time (S7, Cost components in Table 3) | 0–4 |
+| Warm-start build time (S7) | the 28 targets of seed 0 (`jobs/one_time_costs.txt`) |
+| Best-of-n sampling against editing (S3, Table S2) | evaluation targets of seeds 0–9; guidance strength validated on 20–22 (`jobs/generative.txt`) |
 | Annealed-chain schedule selection for targets no selector satisfies (S5) | 20–22 (`jobs/unreached_targets.txt`) |
-| Conformal calibration of adaptive verification (S17.3) | 23–25 (`jobs/sketch_calibration.txt`) |
-| Modularity shifts (Section 10, Fig. 3; S18, Table S28) | 0–39 |
-| Randomized starts and hill climber (Table S29; S18) | 0–19 |
+| Conformal calibration of adaptive verification (S14.4) | 23–25 (`jobs/sketch_calibration.txt`) |
+| Modularity shifts (Section 10, Fig. 3; S15, Table S28) | 0–39 |
+| Randomized starts and hill climber (Table S29; S15) | 0–19 |
 
 ## Results
 
@@ -275,7 +286,17 @@ It adds `results/runs/` and `results/start_cache/`:
   (`learned`: model trained on all seven families; `learned_held_out_family`: trained without the target's family;
   `triangle_rule`: ranking by the change in triangle count); the plain and typed swap runs they are compared with are
   rows of `operators/shared_starts.csv.gz`;
-- `results/start_cache/<name>/`: start graphs and targets of the synthetic runs.
+- `results/runs/evolutionary_baselines/`: the evolutionary and surrogate-assisted searches, one row per (method, seed, target,
+  band); `calibration.csv.gz` (seeds 100–101, budget 1,000, policies `<method>_c<grid cell>`), `T60.csv.gz` (horizon T = 60) and
+  `no_horizon.csv.gz` (`--edit-cap 0`) on seeds 0–19 with budget 5,000, and `no_horizon_references.csv.gz` (Sketch-Beam, greedy
+  K = 64 and K = 32 without a horizon, column `selector`). Analyses use band `u0.4`. `oracle_total_to_hit` is the number of
+  evaluations at the end of the batch (generation, verification step or greedy step) in which the first graph inside the band was
+  evaluated, and a run counts as satisfied within budget B if `sat` is 1 and `oracle_total_to_hit` <= B; `oracle_eval_at_hit` is
+  the index of that evaluation, `edits_to_hit` the swaps of the returned graph from its start, `hp` the method's setting, `sur_*`
+  the surrogate's fits and rank correlations, `x_*` the crossover counts of `crossover_ga`. `summary_table_S23.csv` lists every
+  value of Table S23 (and the GA minus EA differences), one row per (condition, method, budget);
+- `results/start_cache/<name>/`: start graphs and targets of the synthetic runs (`evolutionary_calibration`: the calibration seeds
+  of the evolutionary and surrogate-assisted searches).
 
 Trained models, candidate pools used as training data and value-network checkpoints are not distributed; `jobs/`
 regenerates them. Load only checkpoints and pickle files generated locally or obtained from a trusted source.
