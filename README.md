@@ -158,6 +158,9 @@ otherwise; run the files in this order, since later steps read what earlier ones
    (seeds 0–9) and `replication_seeds10-19.txt` (seeds 10–19) when those exist; `--finalize` writes their per-seed tables. The
    Sketch-Beam and greedy K = 64 runs with horizon T = 60 that these methods are compared with are the `S_swap` runs of
    `frontier.txt` (seeds 0–9) and `replication_seeds10-19.txt` (seeds 10–19).
+   `mean_degree_timing.txt` repeats seeds 0–4 of `mean_degree.txt` and, at degree 6, of `frontier.txt` for the search-phase times. The
+   paper ran these lines in random order on one server, at most 30 at a time, each pinned to its own physical core; the times
+   depend on the machine, the other columns do not.
 5. `jobs/generative.txt` — generative baselines, in file order (see "Generative baselines").
 
 The synthetic runs read their start graphs and targets from `results/start_cache/` (`--warm-cache`, `--target-cache`).
@@ -200,6 +203,7 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 | Candidate-pool ranking (S6, Table S7) | 30–34 |
 | Sketch accuracy (Table 10) and spectral slopes of the partition check (S6) | 0–2 |
 | Held-out spectral slopes kappa at N = 200 (Appendix A, Held-out calibration) | 20–22 (`results/run_sketch_calibration__N200_seeds20-22_sketch_acc_metrics.csv`) |
+| Search-phase time by mean degree (S7; Table S3, time column) | 0–4 (`jobs/mean_degree_timing.txt`) |
 | Mean degree 4, 8, 10 and 12: kappa fitted for each degree (S4) | 20–22 (the fitted per-operator slopes are supplied: `results/run_sketch_calibration__degree<d>_sketch_acc_metrics.csv`; to refit them, first run the per-seed calibration jobs of `jobs/sketch_calibration.txt`, then the `--summary` command at the end of that file) |
 | Full-protocol partition check: kappa of the sketch pairs (S2) | 0–2 of that check (`jobs/sketch_calibration.txt`, tag `sketch_calibration__N200_partition_check`; used by `jobs/partition_sensitivity.txt`; fitted slopes included as `results/run_sketch_calibration__N200_partition_check_sketch_acc_metrics.csv`) |
 | Multi-partition oracle: Louvain partitions (S2) | Louvain seeds 0–4 (code constant in the oracle) |
