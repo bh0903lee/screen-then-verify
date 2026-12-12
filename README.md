@@ -162,7 +162,9 @@ otherwise; run the files in this order, since later steps read what earlier ones
 
 The synthetic runs read their start graphs and targets from `results/start_cache/` (`--warm-cache`, `--target-cache`).
 Start construction is not deterministic across processes, so the cache is what makes paired comparisons start from
-identical graphs; with the cache, a run reproduces the reported per-target results up to timing columns.
+identical graphs; with the cache, a run reproduces the reported per-target results up to timing columns. For the reported
+mean-degree comparisons, extract the data archive and use the supplied target and start caches with `--warm-strict`. When
+generating new target sets, check the count for each family separately.
 One run (one operator, one seed) takes minutes to hours on one core.
 
 ## Seeds used in the paper
@@ -198,7 +200,7 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 | Candidate-pool ranking (S6, Table S7) | 30–34 |
 | Sketch accuracy (Table 10) and spectral slopes of the partition check (S6) | 0–2 |
 | Held-out spectral slopes kappa at N = 200 (Appendix A, Held-out calibration) | 20–22 (`results/run_sketch_calibration__N200_seeds20-22_sketch_acc_metrics.csv`) |
-| Mean degree 4, 8, 10 and 12: kappa refitted per degree (S4) | 20–22 |
+| Mean degree 4, 8, 10 and 12: kappa fitted for each degree (S4) | 20–22 (the fitted per-operator slopes are supplied: `results/run_sketch_calibration__degree<d>_sketch_acc_metrics.csv`; to refit them, first run the per-seed calibration jobs of `jobs/sketch_calibration.txt`, then the `--summary` command at the end of that file) |
 | Full-protocol partition check: kappa of the sketch pairs (S2) | 0–2 of that check (`jobs/sketch_calibration.txt`, tag `sketch_calibration__N200_partition_check`; used by `jobs/partition_sensitivity.txt`; fitted slopes included as `results/run_sketch_calibration__N200_partition_check_sketch_acc_metrics.csv`) |
 | Multi-partition oracle: Louvain partitions (S2) | Louvain seeds 0–4 (code constant in the oracle) |
 | Start-graph difficulty, Fig. S2 (S5) | 0–4 |
