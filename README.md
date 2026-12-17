@@ -186,22 +186,22 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 
 | Paper item | Seeds |
 |---|---|
-| Evaluation seeds (Table 2; Tables 3, 5; Table 9 except the rows below; Fig. 2; selection grid, S10, Table S10; Table S3; S14.4) | 0–9 |
-| Independent seeds, pooled (Section 5; S10, Table S11); they use the kappa and settings of the evaluation seeds | 10–19 and 40–49 (`jobs/replication_seeds10-19.txt`, `jobs/replication_seeds40-49.txt`); beam on 40–49 only |
-| Operator and typed-proposal comparisons (Table 8, Sections 9.1–9.2; S13.1; Fig. S4; the RelValue and ClipValue rows of Table 9, Table S21 and S14.2) | 0–19 (`jobs/operators.txt`: 0–9 tag `operators__shared_starts`, 10–19 tag `operators__seeds10-19`) |
-| Evolutionary and surrogate-assisted searches (Section 9.3, Table 9; S14.1, Table S23) | evaluation 0–19; settings chosen on calibration seeds 100–101 (`jobs/evolutionary_baselines.txt`) |
+| Evaluation seeds (Table 2; Tables 4–6; Table 10 except the rows below; Fig. 2; selection grid, S10, Table S10; Table S3; S14.4) | 0–9 |
+| Additional target seeds, pooled (Section 5; S10, Table S11); they use the kappa and settings of the evaluation seeds; start and search seeds are a constant plus the target seed and target index, so some recur across targets | 10–19 and 40–49 (`jobs/replication_seeds10-19.txt`, `jobs/replication_seeds40-49.txt`); beam on 40–49 only |
+| Operator and typed-proposal comparisons (Table 9, Sections 9.1–9.2; S13.1; Fig. S4; the RelValue row of Table 10, Table S21 and S14.2) | 0–19 (`jobs/operators.txt`: 0–9 tag `operators__shared_starts`, 10–19 tag `operators__seeds10-19`) |
+| Evolutionary and surrogate-assisted searches (Section 9.3, Table 10; S14.1, Table S23) | evaluation 0–19; settings chosen on calibration seeds 100–101 (`jobs/evolutionary_baselines.txt`) |
 | Longer horizons T = 120, 240 (Section 5; S4 Horizon and candidate-count sensitivity) | 0–4 |
 | Targets no selector satisfies, Sketch-Beam at T = 240 (Section S5) | 0–4 (`jobs/horizon_T240.txt`), 5–9 (`jobs/unreached_targets.txt`) |
-| Runtime by graph size (Table 6), larger graphs and size ladder (S8, Table S8) | 0–9 |
+| Runtime by graph size (Table 7), larger graphs and size ladder (S8, Table S8) | 0–9 |
 | Sensitivity to kappa, kappa = 1 (S6) | 0–9 (`jobs/kappa_sensitivity.txt`) |
-| Real networks, randomization strengths (Section 8, Table 7; S12.2, Tables S13–S16) | 0–9; reversing-swap support share in Table S13 sampled on seeds 0–1 |
+| Real networks, randomization strengths (Section 8, Table 8; S12.2, Tables S13–S16) | 0–9; reversing-swap support share in Table S13 sampled on seeds 0–1 |
 | Real networks, fixed-horizon variant (S12.3, Tables S17–S18) | 0–9; shifted targets from the start of seed 0 |
 | Four further real networks (S12.4–S12.5, Tables S19–S20) | 0–9; routing source–target pairs of the downstream measurements use seed 0 |
 | Oracle prefilter versus typed proposal (Section 9.2; S13.2) | 0–4 |
 | Path-length type, typed-swap trajectories (S13.2) | 30–34 |
 | Learned swap proposal (S13.2) | evaluation 0–9; training graphs drawn with generator seeds 500000 + 1000 i + j (validation 600000 + 1000 i + j; i = family index, j = graph) |
 | Candidate-pool ranking (S6, Table S7) | 30–34 |
-| Sketch accuracy (Table 10) and spectral slopes of the partition check (S6) | 0–2 |
+| Sketch accuracy (Table 11) and spectral slopes of the partition check (S6) | 0–2 |
 | Held-out spectral slopes kappa at N = 200 (Appendix A, Held-out calibration) | 20–22 (`results/run_sketch_calibration__N200_seeds20-22_sketch_acc_metrics.csv`) |
 | Search-phase time by mean degree (S7; Table S3, time column) | 0–4 (`jobs/mean_degree_timing.txt`) |
 | Mean degree 4, 8, 10 and 12: kappa fitted for each degree (S4) | 20–22 (the fitted per-operator slopes are supplied: `results/run_sketch_calibration__degree<d>_sketch_acc_metrics.csv`; to refit them, first run the per-seed calibration jobs of `jobs/sketch_calibration.txt`, then the `--summary` command at the end of that file) |
@@ -214,7 +214,7 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 | Learned predictor fitted on the evaluation distribution (S14.4) | trained on 0–7, validated on 8–9, refitted on 0–9 |
 | UCT setting selection (S14.1, Search) | validation 20–21; evaluation 0–9 |
 | Ranking quality at larger N (S8) | training seeds 20–21 |
-| Timing measurement with oracle time (S7, Cost components in Table 3) | 0–4 |
+| Timing measurement with oracle time (S7, Cost components in Table 4) | 0–4 |
 | Warm-start build time (S7) | the 28 targets of seed 0 (`jobs/one_time_costs.txt`) |
 | Best-of-n sampling against editing (S3, Table S2) | evaluation targets of seeds 0–9; guidance strength validated on 20–22 (`jobs/generative.txt`) |
 | Annealed-chain schedule selection for targets no selector satisfies (S5) | 20–22 (`jobs/unreached_targets.txt`) |
@@ -274,7 +274,7 @@ It adds `results/runs/` and `results/start_cache/`:
   (Sketch-Beam with T = 240 against the annealed chain), `frontier/degree_preserving_*.csv` (Sketch-Beam against greedy
   K = 64 on the degree-preserving and degree-changing operators), `modularity_shift/sensitivity_summary.csv` (SIR slope
   differences from randomized starts and with the hill climber, with the shifts and seeds used) and
-  `one_time_costs/*_summary.csv`, `warm_start_build_*.csv` (exact evaluations of the kappa fit, warm-start build time);
+  `one_time_costs/*_summary.csv`, `warm_start_build_*.csv` (candidate labels used to fit kappa, excluding the evaluations of calibration states and trajectory steps; the column `oracle_evals` counts labeled candidates only; warm-start build time);
   `robustness/band0.6_*.csv` and `band0.1_*.csv` (Sketch-Beam against greedy K = 64 and K = 32 at u = 0.6 and 0.1, per operator
   at u = 0.1, and the row-by-row agreement of `base_sketch_K64_q5_u0.1` with `base_sketch_K64_q5` at the shared bands) and
   `frontier/reachable_*.csv` (the same comparison at u = 0.4 restricted to the targets some tested run satisfies; per
@@ -286,7 +286,7 @@ It adds `results/runs/` and `results/start_cache/`:
   settings one row per verified child (depth, sketch rank, parent in the frontier, W and binding statistic of the parent, W of
   the child, the sketch estimate `w_hat`, the child's path-length residual and its sketch estimate), for the rollouts one row
   per state;
-- `results/runs/kappa_sensitivity/sketch_K64_q5_kappa1.csv.gz`: the Sketch-Beam runs of Table 3 with kappa = 1 (pair them
+- `results/runs/kappa_sensitivity/sketch_K64_q5_kappa1.csv.gz`: the Sketch-Beam runs of Table 4 with kappa = 1 (pair them
   with the `beam_sketch` rows of `frontier/sketch_K64_q5.csv.gz`, which start from the same graphs);
 - `results/runs/learned_swap_proposal/<variant>.csv.gz`: operator `S_pswap` on the starts of `operators/shared_starts`
   (`learned`: model trained on all seven families; `learned_held_out_family`: trained without the target's family;
