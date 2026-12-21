@@ -1,3 +1,16 @@
+"""Score best-of-k samples of a graph generator against the evaluation targets (Supplementary S3, Table S2).
+
+Input: the pickle written by `ngg.py sample` or `digress/run.py sample`: per target, the drawn samples in order (n, m,
+metrics, edges). Both generators keep the largest connected component of every generated graph.
+For each target and each k in KS, k counts draws (the first k samples), not oracle evaluations. A draw is invalid when its
+statistics could not be computed (metrics is None: fewer than MIN_N = 150 nodes, fewer than 2 edges, or a failed metric
+computation) or its largest connected component has fewer than MIN_N nodes; an invalid draw gets W = inf, is not evaluated
+against the target and counts as a miss. Output columns: W_best = lowest W over the valid draws among the first k (inf if
+there is none), valid_frac = share of valid draws among the first k, sat_u<u> = 1 if W_best <= u.
+The latent-diffusion model (`ngg.py`) is conditioned on the five target statistics together with N = 200 and m = 600 (the
+condition vector is the five statistics followed by [200, 600]); the condition does not fix the size of the generated graph.
+The reported discrete-diffusion runs (`digress/run.py sample --lam 0`) are unguided.
+"""
 import argparse, pickle, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(REPO / "stv"))

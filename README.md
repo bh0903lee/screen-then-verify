@@ -2,12 +2,14 @@
 
 Code and per-run results for the manuscript
 **"Generating Networks with Multiple Prescribed Global Statistics by Screen-then-Verify Edge Editing"**
-(B. Lee, S. Kang, I. Hong; submitted to IEEE Transactions on Network Science and Engineering).
+(B. Lee, S. Kang, I. Hong; prepared for submission to IEEE Transactions on Network Science and Engineering).
 
-The repository contains the code and the exact commands of the editing experiments and of the generative baselines, and
-the result tables behind every reported number. It contains no table- or figure-rendering code: each number in the
-paper is listed in `results/claims.csv` together with the result files and the computation that give it, so it can be
-recomputed with any data tool.
+The repository contains the code and the exact commands of the editing experiments and of the generative baselines. It
+contains no table- or figure-rendering code. The archive contains per-run results for the indexed experiments, together
+with cached synthetic starts and selected calibration outputs. `results/claims.csv` identifies the files used for each
+listed comparison. Reconstructing graph-level illustrations and some downstream summaries requires additional graph
+outputs or regeneration from the source networks. Each listed value can be recomputed from those files with any data
+tool by the computation given in the same row.
 
 ## Layout
 
@@ -23,7 +25,7 @@ recomputed with any data tool.
 | `results/shifted_targets/`, `results/path_type_pools/selection.json` | inputs of later runs: the shifted evaluation targets (`--target-override`) and the chosen path-type variant (`--tswap-path auto`) |
 | `results/evolutionary_baselines/selection.json` | settings of the evolutionary and surrogate-assisted searches chosen on the calibration seeds (`--hp auto`; written by `experiments/evolutionary_baselines.py --select`) |
 | `results/unreached_targets/`, `results/run_unreached_targets__calibration_sel.json` | inputs of the annealed chains: the targets no selector satisfies and the calibration targets (`--target-override`), and the chosen cooling schedule (`--sa-sched auto:unreached_targets__calibration`) |
-| `results/claims.csv` | every reported number: paper location, value, result files, computation |
+| `results/claims.csv` | the indexed comparisons: paper location, value as printed, result files, computation |
 
 ## Installation
 
@@ -224,7 +226,7 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 
 ## Results
 
-The result data are distributed as a separate archive (`screen-then-verify-data.zip`, submitted with the manuscript as
+The result data are distributed as a separate archive (`screen-then-verify-data.zip`, provided with the manuscript as
 supplementary material). Its files sit under a top folder `screen-then-verify/`, so unpack it in the directory that
 contains the repository folder, for example from the repository root:
 
@@ -327,8 +329,10 @@ Failed targets count with their full consumption. Every contrast in the paper is
 (satisfaction averaged over targets, and over operators within a seed where stated) with a percentile bootstrap over
 seeds (10^4 resamples) unless `results/claims.csv` states otherwise.
 
-`results/claims.csv` lists, for every number in the paper, its location (section, table or figure of the submitted
-manuscript), the value as printed, the result files, and how it is computed.
+`results/claims.csv` lists, for each indexed comparison, its location (section, table or figure of the manuscript), the
+value as printed, the result files, and how it is computed. The archive contains per-run results for the indexed
+experiments, together with cached synthetic starts and selected calibration outputs; reconstructing graph-level
+illustrations and some downstream summaries requires additional graph outputs or regeneration from the source networks.
 
 ## Generative baselines
 
@@ -345,8 +349,11 @@ Each keeps its own license and needs its own environment (for example PyTorch Ge
 Generator; see each repository). `jobs/generative.txt` lists the commands of the reported runs in order: training
 data, the discrete-diffusion denoiser and guidance regressor, the guidance-strength selection on validation seeds
 20–22, best-of-k sampling on the evaluation targets (k = 256) and scoring; then the same for the latent-diffusion
-model. Generator training does not fix the random seed, so retrained checkpoints
-reproduce the reported generator results statistically, not bit for bit.
+model. In both, n (k in the result tables) counts draws. A draw whose statistics cannot be computed or whose largest
+connected component has fewer than 150 nodes is invalid: it is not evaluated and counts as a miss (`eval_gen.py`). The
+latent-diffusion model is conditioned on the five target statistics together with N = 200 and m = 600 (`ngg.py sample`);
+the reported discrete-diffusion runs are unguided (`--lam 0`). Generator training does not fix the random seed, so
+retrained checkpoints reproduce the reported generator results statistically, not bit for bit.
 
 ## Rights
 
