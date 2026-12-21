@@ -1,5 +1,5 @@
 """Sketch-Beam, greedy K=64 and greedy K=32 without the 60-edit horizon, budget 5,000: the references of the evolutionary and
-surrogate-assisted searches run with --edit-cap 0 (Supplementary S14.1, "Evolutionary and surrogate-assisted search", Table S23,
+surrogate-assisted searches run with --edit-cap 0 (Supplementary S14.1, "Evolutionary and surrogate-assisted search", Table S19,
 "no horizon" columns).
 
 Same 560 units as those runs (seeds 0-19 x 28 Mixed targets, N = 200, operator S_swap): the same cached starts and targets

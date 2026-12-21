@@ -1,5 +1,5 @@
 """Evolutionary and surrogate-assisted searches at an equal budget of exact evaluations (Section 9.3, Table 9; Supplementary S14.1,
-"Evolutionary and surrogate-assisted search", Table S23).
+"Evolutionary and surrogate-assisted search", Table S19).
 
 Methods (--method):
   ga            mutation-only elitist (mu+lambda) evolutionary algorithm over graphs (one or two swaps per mutation)
@@ -59,7 +59,7 @@ COST_DEF = "return_after_batch;budget_checked_at_batch_start"   # recorded in ev
 SEL_BUDGETS = [200, 1000]                              # budgets the calibration selection averages
 EXP = "run"
 ARM = "S_swap"
-EVAL_SEEDS = list(range(20))                           # evaluation seeds of Table S23 (28 targets each)
+EVAL_SEEDS = list(range(20))                           # evaluation seeds of Table S19 (28 targets each)
 CALIB_SEEDS = [100, 101]                               # calibration only; disjoint targets (sampler 7100+) and starts (seed 7100+)
 CALIB_CACHE = "results/start_cache/evolutionary_calibration"
 MAIN_CACHE = "results/start_cache/mixed_shared"
