@@ -39,7 +39,7 @@ export OMP_NUM_THREADS=1        # every run of the paper used one thread
 
 Warm-start construction uses `python-louvain` for one community step when it is installed and networkx greedy
 modularity otherwise. Runs that read `results/start_cache/` do not depend on this. Of the runs that build their own
-starts, those in `jobs/real_networks*.txt`, `size_ladder.txt`, `ranking_large_N.txt`, `learner_scaling.txt`,
+starts, those in `jobs/real_networks*.txt`, `size_ladder.txt`, `learner_scaling.txt`,
 `required_ranking_quality.txt`, `adaptive_verification.txt` and `generic_surrogates.txt` were made without
 `python-louvain`, all others with `python-louvain==0.16` installed.
 
@@ -240,7 +240,7 @@ If your copy of the repository has another folder name, unpack the archive anywh
 It adds `results/runs/` and `results/start_cache/`:
 
 - `results/runs/<experiment>/<variant>.csv.gz`: the per-run files of one experiment arm, concatenated (one row per target
-  and band; per candidate for `sketch_accuracy` and `ranking_large_N`; per state for `candidate_pool`);
+  and band; per candidate for `sketch_accuracy`; per state for `candidate_pool`);
 - `results/runs/generative/`: best-of-k evaluations of the generative baselines (per target);
 - `results/runs/model_validation/`: validation curves of every trained predictor and ranker (model selection);
 - `results/runs/learner_analysis/`: per-state values behind the distillation and ranker-mechanism analyses;
