@@ -1,4 +1,4 @@
-"""Conditional modularity shifts: SIR calibration and threshold choice on the real network, and spreading outcomes of the edited graphs."""
+"""Conditional modularity shifts: SIR and SIS calibration and threshold choice on the real network, and spreading outcomes of the edited graphs."""
 import argparse
 import hashlib
 import json
@@ -23,6 +23,8 @@ PHI_GRID = (0.18, 0.25, 0.30, 0.35, 0.40, 0.50)
 SIR_TARGETS = (0.10, 0.30, 0.60)
 RUNS54 = dict(sir=500, cc=200, phi_real=2000)
 SIR_REAL_RUNS = 5000
+SIS_TARGET = 0.30
+SIS_STREAM = "r7_sis"                     # label of the SIS random streams (fixed: the released values depend on it)
 X = None
 
 
@@ -183,9 +185,35 @@ def cmd_outcomes(net, seed, kind="main"):
     print(f"[outcomes] {net} seed {seed} ({kind}): {len(rows)} graphs", flush=True)
 
 
+def cmd_calibrate_sis(net):
+    t, n, e0 = real_graph(net); csr = DY.csr_of(nx_of(n, e0)); dd = OUT_DIR / net; dd.mkdir(parents=True, exist_ok=True)
+    cal = DY.calibrate_beta(csr, SIS_TARGET, seed_of(SIS_STREAM + "_calib", net))
+    if not cal["converged"]:
+        raise SystemExit(f"[calibrate_sis] {net}: no beta within tolerance ({cal})")
+    cal.update(net=net, real_prev=DY.sis_summary(csr, cal["beta"], np.random.default_rng(seed_of(SIS_STREAM, net, "real")))["sis_prev"])
+    atomic_write(dd / "sis_calib.json", json.dumps(cal, indent=1, default=float))
+    print(f"[calibrate_sis] {net}: beta {cal['beta']} (prevalence {cal['prev']:.4f}, check {cal['real_prev']:.4f})", flush=True)
+
+
+def cmd_sis(net, seed):
+    t, n, e0 = real_graph(net); dd = OUT_DIR / net
+    beta = json.loads((dd / "sis_calib.json").read_text())["beta"]
+    rows = []
+    for arm in ARMS:
+        for c in CELLS:
+            r = run_record(net, arm, c, seed)
+            if r is None or not len(r["edges"]):
+                continue
+            G = nx_of(n, r["edges"].tolist()); gh = oracle().graph_hash(G)
+            s = DY.sis_summary(DY.csr_of(G), beta, np.random.default_rng(seed_of(SIS_STREAM, net, gh)))
+            rows.append(dict(net=net, seed=seed, arm=ARM_NAME[arm], dq=DQ[c], graph=r["graph"], reached=r["reached"], graph_hash=gh, **s))
+    atomic_write(dd / f"sis_seed{seed}.csv", pd.DataFrame(rows).to_csv(index=False))
+    print(f"[sis] {net} seed {seed}: {len(rows)} graphs", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["calibrate", "threshold", "outcomes"])
+    ap.add_argument("cmd", choices=["calibrate", "threshold", "outcomes", "calibrate_sis", "sis"])
     ap.add_argument("--net", required=True, choices=NETS); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--kind", default="main", choices=KINDS)
     a = ap.parse_args()
@@ -193,6 +221,10 @@ def main():
         cmd_calibrate(a.net)
     elif a.cmd == "threshold":
         cmd_threshold(a.net)
+    elif a.cmd == "calibrate_sis":
+        cmd_calibrate_sis(a.net)
+    elif a.cmd == "sis":
+        cmd_sis(a.net, a.seed)
     else:
         cmd_outcomes(a.net, a.seed, a.kind)
 

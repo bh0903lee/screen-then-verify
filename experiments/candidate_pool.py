@@ -88,6 +88,7 @@ def collect(arm, seed, n_targets, steps, kmax, tag, split="eval", lam_scale="aut
             rules = {"oracle": w, "sketch": x.What.values, "random": rr.random(K)}
             if x.ridge_dW.notna().all():
                 rules["ridge"] = x.ridge_dW.values
+            rules["local_exact"] = np.maximum(x.rh_clustering.abs().values, x.rh_assortativity.abs().values)   # the two exactly updated residuals alone
             srt = np.sort(w)
             for rule, sc in rules.items():
                 rec = dict(arm=arm, seed=seed, target=ti, family=d.family.iloc[0], step=step, K=K, rule=rule, bind0=d.bind0.iloc[0], W0=float(d.W0.iloc[0]), gap=float(d.gap.iloc[0]),

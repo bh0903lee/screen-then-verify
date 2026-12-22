@@ -1,4 +1,5 @@
-"""Spreading dynamics on one graph: Reed-Frost SIR (with calibration of the transmission probability) and the fractional-threshold model."""
+"""Spreading dynamics on one graph: Reed-Frost SIR (with calibration of the transmission probability), the fractional-threshold model
+and discrete-time SIS (with calibration of the infection probability)."""
 import math
 import numpy as np
 import scipy.sparse as sp
@@ -121,3 +122,43 @@ def threshold_summary(csr, phi, seeding, draws, rng):
     return dict(adopt=float(x.mean()), adopt_sd=float(x.std(ddof=1)) if draws > 1 else 0.0, pcascade=float((x > CASCADE_FRAC).mean()))
 
 
+
+
+def sis_runs(csr, beta, rng, runs=100, mu=0.5, burn=500, measure=500, init=0.20):
+    """Synchronous SIS, `runs` runs in parallel from ceil(init N) random infected nodes: per step an infected node recovers with
+    probability mu and a susceptible node with m infected neighbours is infected with probability 1 - (1 - beta)^m. Returns the mean
+    prevalence of each run over the `measure` steps after `burn` (a run that died out counts 0 from then on) and its died-out flag."""
+    ip, ix = csr; n = len(ip) - 1
+    A = sp.csr_matrix((np.ones(len(ix), np.float32), ix, ip), shape=(n, n))
+    X = np.zeros((n, runs), bool); k0 = max(1, int(np.ceil(init * n)))
+    for r in range(runs):
+        X[rng.choice(n, k0, replace=False), r] = True
+    lq = np.log1p(-min(beta, 1 - 1e-12)); acc = np.zeros(runs)
+    for t in range(burn + measure):
+        m = A @ X.astype(np.float32)
+        p_inf = 1.0 - np.exp(m * lq)
+        u = rng.random((n, runs))
+        new_inf = (~X) & (u < p_inf)
+        rec = X & (rng.random((n, runs)) < mu)
+        X = (X & ~rec) | new_inf
+        if t >= burn:
+            acc += X.mean(0)
+    return acc / measure, ~X.any(0)
+
+
+def sis_summary(csr, beta, rng, runs=100):
+    prev, ext = sis_runs(csr, beta, rng, runs=runs)
+    return dict(sis_prev=float(prev.mean()), sis_prev_sd=float(prev.std(ddof=1)) if runs > 1 else 0.0, sis_extinct_end=float(ext.mean()),
+                sis_runs=int(runs))
+
+
+def calibrate_beta(csr, target, rng_seed, runs=200, tol=0.005, max_iter=30):
+    lo, hi = 0.0, 1.0; best = None
+    for it in range(1, max_iter + 1):
+        b = 0.5 * (lo + hi); f = float(sis_runs(csr, b, np.random.default_rng(rng_seed), runs=runs)[0].mean())
+        if best is None or abs(f - target) < abs(best[1] - target):
+            best = (b, f, it)
+        if abs(f - target) <= tol:
+            return dict(beta=b, prev=f, iterations=it, converged=True)
+        lo, hi = (b, hi) if f < target else (lo, b)
+    return dict(beta=best[0], prev=best[1], iterations=best[2], converged=False)
