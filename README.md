@@ -225,8 +225,9 @@ Generator rules (`experiments/run_experiment.py`, per seed `s` and target index 
 
 ## Results
 
-The result data are distributed as a separate archive (`screen-then-verify-data.zip`, provided with the manuscript as
-supplementary material). Its files sit under a top folder `screen-then-verify/`, so unpack it in the directory that
+The result data are distributed as a separate archive, `screen-then-verify-data.zip`, attached to the release
+`data-v1` of this repository
+(https://github.com/bh0903lee/screen-then-verify/releases/tag/data-v1). Its files sit under a top folder `screen-then-verify/`, so unpack it in the directory that
 contains the repository folder, for example from the repository root:
 
 ```
