@@ -1,4 +1,4 @@
-"""Replay the frontier runs on extended BA with per-step records (Supplementary S10, "Why extended BA trails").
+"""Replay the frontier runs on extended BA with per-step records (Supplementary S9, "Why extended BA trails").
 
 Each run repeats one (operator, seed, target) run of the frontier comparison at u = 0.4 from the same cached start graph and
 random seeds, and records the path:

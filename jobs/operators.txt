@@ -668,20 +668,6 @@ python experiments/run_experiment.py --arms swap@28+tswap@4 --seeds 19 --tag ope
 python experiments/run_experiment.py --arms swap@24+tswap@8 --seeds 19 --tag operators__seeds10-19 --policies random greedy value value_rel --warm-cache results/start_cache/operators_shared --oracle-lam exact
 python experiments/run_experiment.py --arms swap@8+tswap@24 --seeds 19 --tag operators__seeds10-19 --policies random greedy value value_rel --warm-cache results/start_cache/operators_shared --oracle-lam exact
 python experiments/run_experiment.py --arms swap@4+tswap@28 --seeds 19 --tag operators__seeds10-19 --policies random greedy value value_rel --warm-cache results/start_cache/operators_shared --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_swap --seed 0 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_swap --seed 1 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_tswap --seed 0 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_tswap --seed 1 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_jdm --seed 0 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_jdm --seed 1 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_swap3 --seed 0 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_swap3 --seed 1 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_rewire --seed 0 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_rewire --seed 1 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_adddel --seed 0 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_adddel --seed 1 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_tadddel --seed 0 --oracle-lam exact
-python experiments/label_saturation.py --tag operators__mixed --arm S_tadddel --seed 1 --oracle-lam exact
 python experiments/value_replay.py --tag operators__mixed --arm S_tswap --seeds 0 1 2 3 4 --targets 12 --steps 30 --oracle-lam exact
 python experiments/value_replay.py --tag operators__mixed --arm S_swap --seeds 0 1 2 3 4 --targets 12 --steps 30 --oracle-lam exact
 python experiments/value_replay.py --tag operators__mixed --arm S_rewire --kind value_rel --oracle-lam exact

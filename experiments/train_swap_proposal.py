@@ -1,4 +1,4 @@
-"""Train the learned swap proposal of operator S_pswap (Supplementary S16, A learned swap proposal).
+"""Train the learned swap proposal of operator S_pswap (Supplementary S13.2, A learned swap proposal).
 
 Data: for each of the seven Mixed families, source graphs G0 (targets.sample_one with random streams 500000 + 1000 i_family + j,
 disjoint from the target streams) are randomized by k connected uniform swaps, k in KS. At each randomized graph a candidate
