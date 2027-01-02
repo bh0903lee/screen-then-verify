@@ -1,0 +1,140 @@
+{
+ "kind": "calibration",
+ "rule": "experiments/chain_schedule.py",
+ "seeds": {
+  "20": [
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.53246,
+     "avg_path_length": 3.061206,
+     "modularity": 0.570468,
+     "spectral_gap": 0.080268,
+     "assortativity": -0.150444
+    },
+    "start_hash": "159e7396bf92",
+    "shift_id": "calibration"
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.076744,
+     "avg_path_length": 3.335262,
+     "modularity": 0.562631,
+     "spectral_gap": 0.139025,
+     "assortativity": 0.023613
+    },
+    "start_hash": "4190fe4d7680",
+    "shift_id": "calibration"
+   },
+   {
+    "orig_target": 3,
+    "family": "soft_rgg",
+    "orig": {
+     "clustering": 0.565452,
+     "avg_path_length": 8.196724,
+     "modularity": 0.770908,
+     "spectral_gap": 0.00311,
+     "assortativity": 0.467968
+    },
+    "start_hash": "0afc43387a13",
+    "shift_id": "calibration"
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.083496,
+     "avg_path_length": 3.367789,
+     "modularity": 0.557067,
+     "spectral_gap": 0.145201,
+     "assortativity": -0.069945
+    },
+    "start_hash": "ee6df032f741",
+    "shift_id": "calibration"
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.577203,
+     "avg_path_length": 4.296494,
+     "modularity": 0.793788,
+     "spectral_gap": 0.026639,
+     "assortativity": -0.011123
+    },
+    "start_hash": "b046b19cba51",
+    "shift_id": "calibration"
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.101819,
+     "avg_path_length": 2.838643,
+     "modularity": 0.34479,
+     "spectral_gap": 0.308827,
+     "assortativity": -0.072447
+    },
+    "start_hash": "59844cff0a30",
+    "shift_id": "calibration"
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.084543,
+     "avg_path_length": 2.876784,
+     "modularity": 0.361815,
+     "spectral_gap": 0.29892,
+     "assortativity": -0.122975
+    },
+    "start_hash": "4c7d23bcaebe",
+    "shift_id": "calibration"
+   },
+   {
+    "orig_target": 10,
+    "family": "soft_rgg",
+    "orig": {
+     "clustering": 0.600306,
+     "avg_path_length": 7.996722,
+     "modularity": 0.796657,
+     "spectral_gap": 0.005617,
+     "assortativity": 0.479343
+    },
+    "start_hash": "b7f9fb72b60d",
+    "shift_id": "calibration"
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.439727,
+     "avg_path_length": 3.837101,
+     "modularity": 0.723775,
+     "spectral_gap": 0.073219,
+     "assortativity": 0.040766
+    },
+    "start_hash": "b88e1526af94",
+    "shift_id": "calibration"
+   }
+  ],
+  "22": [
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.057876,
+     "avg_path_length": 3.230344,
+     "modularity": 0.51488,
+     "spectral_gap": 0.16089,
+     "assortativity": -0.04489
+    },
+    "start_hash": "9e8ab87ddbd0",
+    "shift_id": "calibration"
+   }
+  ]
+ }
+}

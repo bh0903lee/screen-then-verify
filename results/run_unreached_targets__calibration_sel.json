@@ -1,0 +1,27 @@
+{
+ "schedule": "S1",
+ "sa_tau0": 0.3,
+ "sa_tau1": 0.01,
+ "sa_restarts": 1,
+ "table": [
+  {
+   "schedule": "S1",
+   "hits": 8.0,
+   "n": 20.0,
+   "med_evals_hit": 21100.5
+  },
+  {
+   "schedule": "S2",
+   "hits": 6.0,
+   "n": 20.0,
+   "med_evals_hit": 3057.5
+  },
+  {
+   "schedule": "S3",
+   "hits": 7.0,
+   "n": 20.0,
+   "med_evals_hit": 11544.0
+  }
+ ],
+ "rule": "experiments/chain_schedule.py"
+}

@@ -1,0 +1,1 @@
+python experiments/run_experiment.py --arms S_swap --seeds 0 --tag one_time_costs__warm_start_build_seed0 --T 1 --greedy-k 1 --policies greedy --oracle-lam exact --warm-cache results/start_cache/warm_start_build --target-cache results/start_cache/mixed_shared

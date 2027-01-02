@@ -1,0 +1,78 @@
+{
+ "ga": {
+  "grid_id": 0,
+  "hp": {
+   "mu": 1,
+   "lam": 8,
+   "mut_k": 1
+  },
+  "n": 56,
+  "sat_mean": 27.68,
+  "sat200": 23.21,
+  "sat1000": 32.14,
+  "cal_budget": 1000,
+  "budgets_averaged": [
+   200,
+   1000
+  ],
+  "cost_def": "return_after_batch;budget_checked_at_batch_start",
+  "complete": true
+ },
+ "crossover_ga": {
+  "grid_id": 0,
+  "hp": {
+   "mu": 2,
+   "lam": 8,
+   "pc": 0.5
+  },
+  "n": 56,
+  "sat_mean": 27.68,
+  "sat200": 23.21,
+  "sat1000": 32.14,
+  "cal_budget": 1000,
+  "budgets_averaged": [
+   200,
+   1000
+  ],
+  "cost_def": "return_after_batch;budget_checked_at_batch_start",
+  "complete": true
+ },
+ "saea_gp": {
+  "grid_id": 5,
+  "hp": {
+   "mu": 8,
+   "v": 8,
+   "infill": "lcb"
+  },
+  "n": 56,
+  "sat_mean": 34.82,
+  "sat200": 28.57,
+  "sat1000": 41.07,
+  "cal_budget": 1000,
+  "budgets_averaged": [
+   200,
+   1000
+  ],
+  "cost_def": "return_after_batch;budget_checked_at_batch_start",
+  "complete": true
+ },
+ "saea_rbf": {
+  "grid_id": 3,
+  "hp": {
+   "mu": 4,
+   "v": 4,
+   "infill": "eps"
+  },
+  "n": 56,
+  "sat_mean": 33.93,
+  "sat200": 32.14,
+  "sat1000": 35.71,
+  "cal_budget": 1000,
+  "budgets_averaged": [
+   200,
+   1000
+  ],
+  "cost_def": "return_after_batch;budget_checked_at_batch_start",
+  "complete": true
+ }
+}

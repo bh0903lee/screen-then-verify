@@ -1,0 +1,1 @@
+python experiments/finite_size_spread.py --reps 20 --workers 4

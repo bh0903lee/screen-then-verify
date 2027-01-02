@@ -1,0 +1,4934 @@
+{
+ "kind": "shifted",
+ "direction": "pc4+",
+ "rule": "experiments/shifted_targets.py",
+ "D95": 3.5339104085732997,
+ "seeds": {
+  "0": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.099674,
+     "avg_path_length": 3.25593,
+     "modularity": 0.429972,
+     "spectral_gap": 0.207981,
+     "assortativity": -0.082471
+    },
+    "values": {
+     "clustering": 0.068793,
+     "avg_path_length": 4.106523,
+     "modularity": 0.419713,
+     "spectral_gap": 0.194222,
+     "assortativity": -0.162077
+    },
+    "start_hash": "6c8f9cfdf15e",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.1881
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.367396,
+     "avg_path_length": 2.984472,
+     "modularity": 0.48978,
+     "spectral_gap": 0.171692,
+     "assortativity": -0.124167
+    },
+    "values": {
+     "clustering": 0.329322,
+     "avg_path_length": 4.033199,
+     "modularity": 0.477131,
+     "spectral_gap": 0.154728,
+     "assortativity": -0.222316
+    },
+    "start_hash": "9421d34af00c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.784
+   },
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.04009,
+     "avg_path_length": 3.109296,
+     "modularity": 0.402115,
+     "spectral_gap": 0.209991,
+     "assortativity": -0.013455
+    },
+    "values": {
+     "clustering": 0.00314,
+     "avg_path_length": 4.127049,
+     "modularity": 0.38984,
+     "spectral_gap": 0.193528,
+     "assortativity": -0.108705
+    },
+    "start_hash": "7806f091d4c9",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4758
+   },
+   {
+    "orig_target": 5,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.172923,
+     "avg_path_length": 3.332391,
+     "modularity": 0.527737,
+     "spectral_gap": 0.183093,
+     "assortativity": 0.014171
+    },
+    "values": {
+     "clustering": 0.123948,
+     "avg_path_length": 4.681368,
+     "modularity": 0.511467,
+     "spectral_gap": 0.161272,
+     "assortativity": -0.112078
+    },
+    "start_hash": "077e7415d4b5",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.0585
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.082817,
+     "avg_path_length": 2.900905,
+     "modularity": 0.354139,
+     "spectral_gap": 0.31707,
+     "assortativity": -0.091172
+    },
+    "values": {
+     "clustering": 0.04473,
+     "avg_path_length": 3.949985,
+     "modularity": 0.341486,
+     "spectral_gap": 0.3001,
+     "assortativity": -0.189354
+    },
+    "start_hash": "4bcb5b4a69f7",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.085
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.564476,
+     "avg_path_length": 7.284774,
+     "modularity": 0.699026,
+     "spectral_gap": 0.007828,
+     "assortativity": -0.026499
+    },
+    "values": {
+     "clustering": 0.552433,
+     "avg_path_length": 7.616482,
+     "modularity": 0.695025,
+     "spectral_gap": 0.002462,
+     "assortativity": -0.057543
+    },
+    "start_hash": "4d571786b7c3",
+    "shift_id": "pc4+",
+    "mahal": 6.2716,
+    "mahal0": 5.3269
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.560853,
+     "avg_path_length": 2.923568,
+     "modularity": 0.555291,
+     "spectral_gap": 0.103687,
+     "assortativity": -0.138762
+    },
+    "values": {
+     "clustering": 0.537493,
+     "avg_path_length": 3.566993,
+     "modularity": 0.547531,
+     "spectral_gap": 0.093279,
+     "assortativity": -0.198979
+    },
+    "start_hash": "7fc6bba167cc",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.2522
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.043847,
+     "avg_path_length": 3.328593,
+     "modularity": 0.449016,
+     "spectral_gap": 0.107084,
+     "assortativity": 0.040629
+    },
+    "values": {
+     "clustering": 0.031804,
+     "avg_path_length": 3.660301,
+     "modularity": 0.445015,
+     "spectral_gap": 0.101718,
+     "assortativity": 0.009585
+    },
+    "start_hash": "a059be0eb3fd",
+    "shift_id": "pc4+",
+    "mahal": 3.842,
+    "mahal0": 3.5329
+   },
+   {
+    "orig_target": 11,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.061126,
+     "avg_path_length": 3.303668,
+     "modularity": 0.513149,
+     "spectral_gap": 0.158619,
+     "assortativity": 0.046813
+    },
+    "values": {
+     "clustering": 0.019576,
+     "avg_path_length": 4.448133,
+     "modularity": 0.499345,
+     "spectral_gap": 0.140106,
+     "assortativity": -0.060296
+    },
+    "start_hash": "cb6e612c0d82",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5521
+   },
+   {
+    "orig_target": 12,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.154478,
+     "avg_path_length": 3.305181,
+     "modularity": 0.502878,
+     "spectral_gap": 0.184515,
+     "assortativity": 0.042863
+    },
+    "values": {
+     "clustering": 0.10191,
+     "avg_path_length": 4.753119,
+     "modularity": 0.485414,
+     "spectral_gap": 0.161093,
+     "assortativity": -0.092648
+    },
+    "start_hash": "e07f93ac8a22",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.0814
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.11291,
+     "avg_path_length": 2.859648,
+     "modularity": 0.356,
+     "spectral_gap": 0.310087,
+     "assortativity": -0.10328
+    },
+    "values": {
+     "clustering": 0.074141,
+     "avg_path_length": 3.927517,
+     "modularity": 0.34312,
+     "spectral_gap": 0.292813,
+     "assortativity": -0.203221
+    },
+    "start_hash": "74c12b21116d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.9879
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.222413,
+     "avg_path_length": 3.472111,
+     "modularity": 0.572658,
+     "spectral_gap": 0.150189,
+     "assortativity": -0.071129
+    },
+    "values": {
+     "clustering": 0.189611,
+     "avg_path_length": 4.375629,
+     "modularity": 0.561761,
+     "spectral_gap": 0.135574,
+     "assortativity": -0.155688
+    },
+    "start_hash": "45753fe17ce7",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3581
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.26761,
+     "avg_path_length": 2.901156,
+     "modularity": 0.425417,
+     "spectral_gap": 0.240272,
+     "assortativity": -0.123474
+    },
+    "values": {
+     "clustering": 0.226742,
+     "avg_path_length": 4.026829,
+     "modularity": 0.41184,
+     "spectral_gap": 0.222063,
+     "assortativity": -0.228824
+    },
+    "start_hash": "6c2c86741f57",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6086
+   },
+   {
+    "orig_target": 16,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.043823,
+     "avg_path_length": 3.296784,
+     "modularity": 0.415514,
+     "spectral_gap": 0.183419,
+     "assortativity": -0.005664
+    },
+    "values": {
+     "clustering": 0.013613,
+     "avg_path_length": 4.128907,
+     "modularity": 0.405478,
+     "spectral_gap": 0.169958,
+     "assortativity": -0.083541
+    },
+    "start_hash": "f6799bd43b47",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8871
+   },
+   {
+    "orig_target": 18,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.082018,
+     "avg_path_length": 3.315678,
+     "modularity": 0.495587,
+     "spectral_gap": 0.18366,
+     "assortativity": -0.007237
+    },
+    "values": {
+     "clustering": 0.043262,
+     "avg_path_length": 4.383178,
+     "modularity": 0.482712,
+     "spectral_gap": 0.166392,
+     "assortativity": -0.107143
+    },
+    "start_hash": "9f409d3b1954",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.1076
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.350927,
+     "avg_path_length": 3.588383,
+     "modularity": 0.651533,
+     "spectral_gap": 0.103759,
+     "assortativity": 0.031042
+    },
+    "values": {
+     "clustering": 0.299891,
+     "avg_path_length": 4.994143,
+     "modularity": 0.634578,
+     "spectral_gap": 0.081019,
+     "assortativity": -0.100521
+    },
+    "start_hash": "e4f796ef7b62",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5491
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.091749,
+     "avg_path_length": 2.83,
+     "modularity": 0.353369,
+     "spectral_gap": 0.300328,
+     "assortativity": -0.088079
+    },
+    "values": {
+     "clustering": 0.050728,
+     "avg_path_length": 3.959885,
+     "modularity": 0.339741,
+     "spectral_gap": 0.282051,
+     "assortativity": -0.193824
+    },
+    "start_hash": "cbda3d3d391d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7361
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.516893,
+     "avg_path_length": 5.641357,
+     "modularity": 0.692256,
+     "spectral_gap": 0.015274,
+     "assortativity": 0.049361
+    },
+    "values": {
+     "clustering": 0.501907,
+     "avg_path_length": 6.054135,
+     "modularity": 0.687277,
+     "spectral_gap": 0.008597,
+     "assortativity": 0.01073
+    },
+    "start_hash": "09479828de86",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.5461
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.313732,
+     "avg_path_length": 2.890704,
+     "modularity": 0.463111,
+     "spectral_gap": 0.221219,
+     "assortativity": -0.14351
+    },
+    "values": {
+     "clustering": 0.274108,
+     "avg_path_length": 3.982109,
+     "modularity": 0.449947,
+     "spectral_gap": 0.203564,
+     "assortativity": -0.245653
+    },
+    "start_hash": "8cf2c15cb718",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6292
+   },
+   {
+    "orig_target": 23,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.073113,
+     "avg_path_length": 3.293568,
+     "modularity": 0.528169,
+     "spectral_gap": 0.168449,
+     "assortativity": 0.016846
+    },
+    "values": {
+     "clustering": 0.033412,
+     "avg_path_length": 4.387103,
+     "modularity": 0.51498,
+     "spectral_gap": 0.15076,
+     "assortativity": -0.085497
+    },
+    "start_hash": "299047805bab",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.515
+   },
+   {
+    "orig_target": 25,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.062165,
+     "avg_path_length": 3.158643,
+     "modularity": 0.475106,
+     "spectral_gap": 0.190687,
+     "assortativity": 0.057793
+    },
+    "values": {
+     "clustering": 0.012434,
+     "avg_path_length": 4.528445,
+     "modularity": 0.458585,
+     "spectral_gap": 0.168529,
+     "assortativity": -0.070405
+    },
+    "start_hash": "fc721c750ec6",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4846
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.185147,
+     "avg_path_length": 3.333961,
+     "modularity": 0.53593,
+     "spectral_gap": 0.173926,
+     "assortativity": 0.085216
+    },
+    "values": {
+     "clustering": 0.125038,
+     "avg_path_length": 4.989611,
+     "modularity": 0.515961,
+     "spectral_gap": 0.147144,
+     "assortativity": -0.069734
+    },
+    "start_hash": "4b776ad46be8",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6654
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.109483,
+     "avg_path_length": 2.878995,
+     "modularity": 0.350519,
+     "spectral_gap": 0.313241,
+     "assortativity": -0.060636
+    },
+    "values": {
+     "clustering": 0.064609,
+     "avg_path_length": 4.115008,
+     "modularity": 0.335611,
+     "spectral_gap": 0.293247,
+     "assortativity": -0.176313
+    },
+    "start_hash": "da12265f344f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.1205
+   }
+  ],
+  "1": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.204209,
+     "avg_path_length": 3.444121,
+     "modularity": 0.558679,
+     "spectral_gap": 0.138188,
+     "assortativity": -0.014242
+    },
+    "values": {
+     "clustering": 0.163893,
+     "avg_path_length": 4.554594,
+     "modularity": 0.545285,
+     "spectral_gap": 0.120225,
+     "assortativity": -0.11817
+    },
+    "start_hash": "d6334d23ab63",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.8511
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.151586,
+     "avg_path_length": 2.874573,
+     "modularity": 0.383646,
+     "spectral_gap": 0.272439,
+     "assortativity": -0.121543
+    },
+    "values": {
+     "clustering": 0.113742,
+     "avg_path_length": 3.916956,
+     "modularity": 0.371074,
+     "spectral_gap": 0.255577,
+     "assortativity": -0.219098
+    },
+    "start_hash": "a926c11f2a4d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4774
+   },
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.024516,
+     "avg_path_length": 3.176231,
+     "modularity": 0.373688,
+     "spectral_gap": 0.220864,
+     "assortativity": -0.086813
+    },
+    "values": {
+     "clustering": 0.000564,
+     "avg_path_length": 3.83598,
+     "modularity": 0.365731,
+     "spectral_gap": 0.210192,
+     "assortativity": -0.148558
+    },
+    "start_hash": "d13745bea673",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.9149
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.090084,
+     "avg_path_length": 3.41961,
+     "modularity": 0.526125,
+     "spectral_gap": 0.157992,
+     "assortativity": -0.01067
+    },
+    "values": {
+     "clustering": 0.056073,
+     "avg_path_length": 4.356424,
+     "modularity": 0.514826,
+     "spectral_gap": 0.142838,
+     "assortativity": -0.098345
+    },
+    "start_hash": "68b41b544163",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3907
+   },
+   {
+    "orig_target": 5,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.39278,
+     "avg_path_length": 3.723548,
+     "modularity": 0.69327,
+     "spectral_gap": 0.050917,
+     "assortativity": 0.003718
+    },
+    "values": {
+     "clustering": 0.353271,
+     "avg_path_length": 4.811795,
+     "modularity": 0.680144,
+     "spectral_gap": 0.033313,
+     "assortativity": -0.09813
+    },
+    "start_hash": "a553c1dc86c0",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7335
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.074835,
+     "avg_path_length": 2.931005,
+     "modularity": 0.35642,
+     "spectral_gap": 0.298966,
+     "assortativity": -0.033767
+    },
+    "values": {
+     "clustering": 0.028201,
+     "avg_path_length": 4.215508,
+     "modularity": 0.340927,
+     "spectral_gap": 0.278188,
+     "assortativity": -0.153982
+    },
+    "start_hash": "4ef1ee98be1b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8458
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.20004,
+     "avg_path_length": 3.424422,
+     "modularity": 0.5421,
+     "spectral_gap": 0.159811,
+     "assortativity": -0.128489
+    },
+    "values": {
+     "clustering": 0.175917,
+     "avg_path_length": 4.088872,
+     "modularity": 0.534086,
+     "spectral_gap": 0.149063,
+     "assortativity": -0.190674
+    },
+    "start_hash": "728e19b7d560",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7498
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.407964,
+     "avg_path_length": 2.861307,
+     "modularity": 0.477995,
+     "spectral_gap": 0.17374,
+     "assortativity": -0.195955
+    },
+    "values": {
+     "clustering": 0.381316,
+     "avg_path_length": 3.595308,
+     "modularity": 0.469142,
+     "spectral_gap": 0.161867,
+     "assortativity": -0.264649
+    },
+    "start_hash": "b3e2242968a2",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.3799
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.071169,
+     "avg_path_length": 3.217688,
+     "modularity": 0.523181,
+     "spectral_gap": 0.189761,
+     "assortativity": -8.1e-05
+    },
+    "values": {
+     "clustering": 0.03144,
+     "avg_path_length": 4.311985,
+     "modularity": 0.509982,
+     "spectral_gap": 0.17206,
+     "assortativity": -0.102495
+    },
+    "start_hash": "d902426b5e46",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6823
+   },
+   {
+    "orig_target": 11,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.084246,
+     "avg_path_length": 3.489975,
+     "modularity": 0.601205,
+     "spectral_gap": 0.110834,
+     "assortativity": 0.104713
+    },
+    "values": {
+     "clustering": 0.043876,
+     "avg_path_length": 4.601944,
+     "modularity": 0.587793,
+     "spectral_gap": 0.092847,
+     "assortativity": 0.000645
+    },
+    "start_hash": "e821fbc6f99b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.3426
+   },
+   {
+    "orig_target": 12,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.622315,
+     "avg_path_length": 4.493616,
+     "modularity": 0.815456,
+     "spectral_gap": 0.024148,
+     "assortativity": 0.007691
+    },
+    "values": {
+     "clustering": 0.592576,
+     "avg_path_length": 5.312753,
+     "modularity": 0.805576,
+     "spectral_gap": 0.010898,
+     "assortativity": -0.068971
+    },
+    "start_hash": "fd57cec097b3",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.8369
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.065306,
+     "avg_path_length": 2.971658,
+     "modularity": 0.375085,
+     "spectral_gap": 0.285645,
+     "assortativity": -0.068932
+    },
+    "values": {
+     "clustering": 0.025171,
+     "avg_path_length": 4.077147,
+     "modularity": 0.361751,
+     "spectral_gap": 0.267762,
+     "assortativity": -0.172393
+    },
+    "start_hash": "80ffa70a5307",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5233
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.124773,
+     "avg_path_length": 3.308191,
+     "modularity": 0.497118,
+     "spectral_gap": 0.176613,
+     "assortativity": -0.08884
+    },
+    "values": {
+     "clustering": 0.095667,
+     "avg_path_length": 4.109886,
+     "modularity": 0.487449,
+     "spectral_gap": 0.163645,
+     "assortativity": -0.16387
+    },
+    "start_hash": "c36d31ff4899",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3161
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.497555,
+     "avg_path_length": 2.875427,
+     "modularity": 0.508974,
+     "spectral_gap": 0.136728,
+     "assortativity": -0.146734
+    },
+    "values": {
+     "clustering": 0.470835,
+     "avg_path_length": 3.611422,
+     "modularity": 0.500097,
+     "spectral_gap": 0.124822,
+     "assortativity": -0.215615
+    },
+    "start_hash": "0f12016df676",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.0018
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.350883,
+     "avg_path_length": 3.64134,
+     "modularity": 0.674174,
+     "spectral_gap": 0.092876,
+     "assortativity": 0.006918
+    },
+    "values": {
+     "clustering": 0.306975,
+     "avg_path_length": 4.850753,
+     "modularity": 0.659587,
+     "spectral_gap": 0.073312,
+     "assortativity": -0.106269
+    },
+    "start_hash": "42397fe5c389",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7051
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.096117,
+     "avg_path_length": 2.827839,
+     "modularity": 0.350971,
+     "spectral_gap": 0.291965,
+     "assortativity": -0.113746
+    },
+    "values": {
+     "clustering": 0.059124,
+     "avg_path_length": 3.846787,
+     "modularity": 0.338681,
+     "spectral_gap": 0.275482,
+     "assortativity": -0.209108
+    },
+    "start_hash": "e2f100208270",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6066
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.501048,
+     "avg_path_length": 4.946281,
+     "modularity": 0.691724,
+     "spectral_gap": 0.026672,
+     "assortativity": 0.014023
+    },
+    "values": {
+     "clustering": 0.478315,
+     "avg_path_length": 5.572439,
+     "modularity": 0.684172,
+     "spectral_gap": 0.016543,
+     "assortativity": -0.044578
+    },
+    "start_hash": "f32a709e95a2",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.1091
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.561937,
+     "avg_path_length": 3.006734,
+     "modularity": 0.561234,
+     "spectral_gap": 0.074505,
+     "assortativity": -0.125179
+    },
+    "values": {
+     "clustering": 0.549894,
+     "avg_path_length": 3.338442,
+     "modularity": 0.557233,
+     "spectral_gap": 0.069139,
+     "assortativity": -0.156223
+    },
+    "start_hash": "a4c42ace1d47",
+    "shift_id": "pc4+",
+    "mahal": 3.7238,
+    "mahal0": 3.6589
+   },
+   {
+    "orig_target": 23,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.048471,
+     "avg_path_length": 3.072915,
+     "modularity": 0.41771,
+     "spectral_gap": 0.237894,
+     "assortativity": -0.049019
+    },
+    "values": {
+     "clustering": 0.009967,
+     "avg_path_length": 4.13349,
+     "modularity": 0.404918,
+     "spectral_gap": 0.220738,
+     "assortativity": -0.148277
+    },
+    "start_hash": "52571abed99f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.0629
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.649129,
+     "avg_path_length": 4.614966,
+     "modularity": 0.831147,
+     "spectral_gap": 0.016233,
+     "assortativity": -0.012236
+    },
+    "values": {
+     "clustering": 0.627635,
+     "avg_path_length": 5.207004,
+     "modularity": 0.824006,
+     "spectral_gap": 0.006656,
+     "assortativity": -0.067644
+    },
+    "start_hash": "69c52f77dd54",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.0539
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.089155,
+     "avg_path_length": 2.889397,
+     "modularity": 0.362462,
+     "spectral_gap": 0.297093,
+     "assortativity": -0.122368
+    },
+    "values": {
+     "clustering": 0.054701,
+     "avg_path_length": 3.838404,
+     "modularity": 0.351016,
+     "spectral_gap": 0.281742,
+     "assortativity": -0.211184
+    },
+    "start_hash": "2da7ebf088a7",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7398
+   }
+  ],
+  "2": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.220311,
+     "avg_path_length": 3.48397,
+     "modularity": 0.547342,
+     "spectral_gap": 0.127335,
+     "assortativity": -0.055922
+    },
+    "values": {
+     "clustering": 0.188065,
+     "avg_path_length": 4.372173,
+     "modularity": 0.536629,
+     "spectral_gap": 0.112967,
+     "assortativity": -0.139048
+    },
+    "start_hash": "aa5f31cf06e9",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.185
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.386997,
+     "avg_path_length": 2.950905,
+     "modularity": 0.466563,
+     "spectral_gap": 0.168427,
+     "assortativity": -0.202876
+    },
+    "values": {
+     "clustering": 0.365805,
+     "avg_path_length": 3.534629,
+     "modularity": 0.459523,
+     "spectral_gap": 0.158985,
+     "assortativity": -0.257506
+    },
+    "start_hash": "90cad5853adf",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.5353
+   },
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.066706,
+     "avg_path_length": 3.47809,
+     "modularity": 0.583565,
+     "spectral_gap": 0.068383,
+     "assortativity": 0.0004
+    },
+    "values": {
+     "clustering": 0.054522,
+     "avg_path_length": 3.813698,
+     "modularity": 0.579517,
+     "spectral_gap": 0.062954,
+     "assortativity": -0.031009
+    },
+    "start_hash": "5d81f0a46267",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.9991
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.087762,
+     "avg_path_length": 3.257144,
+     "modularity": 0.586606,
+     "spectral_gap": 0.129378,
+     "assortativity": -0.00011
+    },
+    "values": {
+     "clustering": 0.055878,
+     "avg_path_length": 4.13537,
+     "modularity": 0.576014,
+     "spectral_gap": 0.115172,
+     "assortativity": -0.082302
+    },
+    "start_hash": "ee674d1e5d2a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.1106
+   },
+   {
+    "orig_target": 5,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.423469,
+     "avg_path_length": 3.758503,
+     "modularity": 0.709249,
+     "spectral_gap": 0.072963,
+     "assortativity": 0.065482
+    },
+    "values": {
+     "clustering": 0.369499,
+     "avg_path_length": 5.245066,
+     "modularity": 0.691319,
+     "spectral_gap": 0.048916,
+     "assortativity": -0.073644
+    },
+    "start_hash": "e2867ca6a075",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0941
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.071945,
+     "avg_path_length": 3.001256,
+     "modularity": 0.38951,
+     "spectral_gap": 0.278338,
+     "assortativity": -0.0259
+    },
+    "values": {
+     "clustering": 0.025312,
+     "avg_path_length": 4.285738,
+     "modularity": 0.374018,
+     "spectral_gap": 0.25756,
+     "assortativity": -0.146113
+    },
+    "start_hash": "1a9a15a51d4e",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5753
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.104853,
+     "avg_path_length": 3.273065,
+     "modularity": 0.44666,
+     "spectral_gap": 0.2217,
+     "assortativity": -0.02065
+    },
+    "values": {
+     "clustering": 0.062368,
+     "avg_path_length": 4.44329,
+     "modularity": 0.432546,
+     "spectral_gap": 0.20277,
+     "assortativity": -0.13017
+    },
+    "start_hash": "ec7a8bce574a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.8134
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.289817,
+     "avg_path_length": 2.942915,
+     "modularity": 0.439845,
+     "spectral_gap": 0.21501,
+     "assortativity": -0.113038
+    },
+    "values": {
+     "clustering": 0.249048,
+     "avg_path_length": 4.065868,
+     "modularity": 0.426301,
+     "spectral_gap": 0.196845,
+     "assortativity": -0.218134
+    },
+    "start_hash": "fd0e33f908d7",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5662
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.055934,
+     "avg_path_length": 3.447135,
+     "modularity": 0.46204,
+     "spectral_gap": 0.074304,
+     "assortativity": -0.007407
+    },
+    "values": {
+     "clustering": 0.043891,
+     "avg_path_length": 3.778843,
+     "modularity": 0.458039,
+     "spectral_gap": 0.068938,
+     "assortativity": -0.038451
+    },
+    "start_hash": "46c8471dad5e",
+    "shift_id": "pc4+",
+    "mahal": 4.7835,
+    "mahal0": 4.3121
+   },
+   {
+    "orig_target": 12,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.35558,
+     "avg_path_length": 3.616484,
+     "modularity": 0.668884,
+     "spectral_gap": 0.112978,
+     "assortativity": 0.059443
+    },
+    "values": {
+     "clustering": 0.300369,
+     "avg_path_length": 5.137243,
+     "modularity": 0.650542,
+     "spectral_gap": 0.088378,
+     "assortativity": -0.082883
+    },
+    "start_hash": "35b9722bc92f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.102
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.069261,
+     "avg_path_length": 2.949749,
+     "modularity": 0.360896,
+     "spectral_gap": 0.289823,
+     "assortativity": -0.061718
+    },
+    "values": {
+     "clustering": 0.027574,
+     "avg_path_length": 4.098,
+     "modularity": 0.347047,
+     "spectral_gap": 0.271249,
+     "assortativity": -0.169181
+    },
+    "start_hash": "3cc6e977d68e",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5646
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.306833,
+     "avg_path_length": 3.720352,
+     "modularity": 0.618582,
+     "spectral_gap": 0.100859,
+     "assortativity": -0.022756
+    },
+    "values": {
+     "clustering": 0.269754,
+     "avg_path_length": 4.741673,
+     "modularity": 0.606264,
+     "spectral_gap": 0.084338,
+     "assortativity": -0.11834
+    },
+    "start_hash": "b0478df0b707",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.1207
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.382988,
+     "avg_path_length": 2.936533,
+     "modularity": 0.464211,
+     "spectral_gap": 0.200686,
+     "assortativity": -0.15234
+    },
+    "values": {
+     "clustering": 0.347337,
+     "avg_path_length": 3.918523,
+     "modularity": 0.452367,
+     "spectral_gap": 0.184801,
+     "assortativity": -0.244243
+    },
+    "start_hash": "41a5d9b760f7",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0875
+   },
+   {
+    "orig_target": 16,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.062308,
+     "avg_path_length": 3.281206,
+     "modularity": 0.524883,
+     "spectral_gap": 0.121453,
+     "assortativity": -0.029872
+    },
+    "values": {
+     "clustering": 0.038691,
+     "avg_path_length": 3.93172,
+     "modularity": 0.517037,
+     "spectral_gap": 0.11093,
+     "assortativity": -0.090753
+    },
+    "start_hash": "7efcc4f458fc",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.1783
+   },
+   {
+    "orig_target": 18,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.073054,
+     "avg_path_length": 3.206231,
+     "modularity": 0.511412,
+     "spectral_gap": 0.197217,
+     "assortativity": 0.054843
+    },
+    "values": {
+     "clustering": 0.023155,
+     "avg_path_length": 4.580666,
+     "modularity": 0.494835,
+     "spectral_gap": 0.174984,
+     "assortativity": -0.073789
+    },
+    "start_hash": "033d2b169dd8",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7659
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.329446,
+     "avg_path_length": 3.589744,
+     "modularity": 0.652788,
+     "spectral_gap": 0.11921,
+     "assortativity": 0.050195
+    },
+    "values": {
+     "clustering": 0.275953,
+     "avg_path_length": 5.063168,
+     "modularity": 0.635017,
+     "spectral_gap": 0.095376,
+     "assortativity": -0.087701
+    },
+    "start_hash": "3dc9eb0abb7c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8984
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.087707,
+     "avg_path_length": 2.896834,
+     "modularity": 0.353858,
+     "spectral_gap": 0.288001,
+     "assortativity": -0.065466
+    },
+    "values": {
+     "clustering": 0.04507,
+     "avg_path_length": 4.071245,
+     "modularity": 0.339693,
+     "spectral_gap": 0.269004,
+     "assortativity": -0.175378
+    },
+    "start_hash": "257e67dc71d9",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.582
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.184328,
+     "avg_path_length": 3.370754,
+     "modularity": 0.536968,
+     "spectral_gap": 0.169628,
+     "assortativity": -0.073101
+    },
+    "values": {
+     "clustering": 0.150395,
+     "avg_path_length": 4.30542,
+     "modularity": 0.525695,
+     "spectral_gap": 0.154509,
+     "assortativity": -0.160575
+    },
+    "start_hash": "76c94ce97128",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.1566
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.17425,
+     "avg_path_length": 2.839497,
+     "modularity": 0.375274,
+     "spectral_gap": 0.284649,
+     "assortativity": -0.152546
+    },
+    "values": {
+     "clustering": 0.140096,
+     "avg_path_length": 3.780244,
+     "modularity": 0.363927,
+     "spectral_gap": 0.269431,
+     "assortativity": -0.240589
+    },
+    "start_hash": "c50743a61013",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8134
+   },
+   {
+    "orig_target": 23,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.063404,
+     "avg_path_length": 3.301005,
+     "modularity": 0.524649,
+     "spectral_gap": 0.162943,
+     "assortativity": 0.014147
+    },
+    "values": {
+     "clustering": 0.02575,
+     "avg_path_length": 4.338167,
+     "modularity": 0.51214,
+     "spectral_gap": 0.146166,
+     "assortativity": -0.08292
+    },
+    "start_hash": "5f0ce9b0e799",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.54
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.254512,
+     "avg_path_length": 3.431763,
+     "modularity": 0.583335,
+     "spectral_gap": 0.143213,
+     "assortativity": 0.003011
+    },
+    "values": {
+     "clustering": 0.207055,
+     "avg_path_length": 4.738942,
+     "modularity": 0.567569,
+     "spectral_gap": 0.122068,
+     "assortativity": -0.119326
+    },
+    "start_hash": "4fe10d0e332c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.028
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.091639,
+     "avg_path_length": 2.878291,
+     "modularity": 0.357273,
+     "spectral_gap": 0.29807,
+     "assortativity": -0.120706
+    },
+    "values": {
+     "clustering": 0.056639,
+     "avg_path_length": 3.842343,
+     "modularity": 0.345645,
+     "spectral_gap": 0.282475,
+     "assortativity": -0.210931
+    },
+    "start_hash": "75fec7fc2201",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7304
+   }
+  ],
+  "3": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.12107,
+     "avg_path_length": 3.282211,
+     "modularity": 0.488347,
+     "spectral_gap": 0.219113,
+     "assortativity": -0.090295
+    },
+    "values": {
+     "clustering": 0.089834,
+     "avg_path_length": 4.142581,
+     "modularity": 0.47797,
+     "spectral_gap": 0.205196,
+     "assortativity": -0.170816
+    },
+    "start_hash": "274cf819b4ab",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5909
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.550063,
+     "avg_path_length": 2.960352,
+     "modularity": 0.559489,
+     "spectral_gap": 0.092004,
+     "assortativity": -0.172743
+    },
+    "values": {
+     "clustering": 0.536077,
+     "avg_path_length": 3.345591,
+     "modularity": 0.554843,
+     "spectral_gap": 0.085772,
+     "assortativity": -0.208797
+    },
+    "start_hash": "37be45e4ca4e",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.2821
+   },
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.049652,
+     "avg_path_length": 3.105731,
+     "modularity": 0.411486,
+     "spectral_gap": 0.238968,
+     "assortativity": -0.023246
+    },
+    "values": {
+     "clustering": 0.007915,
+     "avg_path_length": 4.255352,
+     "modularity": 0.39762,
+     "spectral_gap": 0.220372,
+     "assortativity": -0.130838
+    },
+    "start_hash": "8b250f280531",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.0699
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.057031,
+     "avg_path_length": 3.201462,
+     "modularity": 0.424094,
+     "spectral_gap": 0.239088,
+     "assortativity": -0.024732
+    },
+    "values": {
+     "clustering": 0.016376,
+     "avg_path_length": 4.321285,
+     "modularity": 0.410588,
+     "spectral_gap": 0.220974,
+     "assortativity": -0.129535
+    },
+    "start_hash": "21e4f9dc5fff",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.0859
+   },
+   {
+    "orig_target": 5,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.229312,
+     "avg_path_length": 3.395395,
+     "modularity": 0.584891,
+     "spectral_gap": 0.145132,
+     "assortativity": 0.001814
+    },
+    "values": {
+     "clustering": 0.183303,
+     "avg_path_length": 4.662673,
+     "modularity": 0.569606,
+     "spectral_gap": 0.124632,
+     "assortativity": -0.116789
+    },
+    "start_hash": "84fefdcb3a36",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.1875
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.095146,
+     "avg_path_length": 2.838392,
+     "modularity": 0.361546,
+     "spectral_gap": 0.321625,
+     "assortativity": -0.121744
+    },
+    "values": {
+     "clustering": 0.061057,
+     "avg_path_length": 3.777345,
+     "modularity": 0.350221,
+     "spectral_gap": 0.306436,
+     "assortativity": -0.20962
+    },
+    "start_hash": "269daaa164d6",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.2799
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.143921,
+     "avg_path_length": 3.337538,
+     "modularity": 0.48276,
+     "spectral_gap": 0.188514,
+     "assortativity": -0.073842
+    },
+    "values": {
+     "clustering": 0.110467,
+     "avg_path_length": 4.25899,
+     "modularity": 0.471646,
+     "spectral_gap": 0.173608,
+     "assortativity": -0.16008
+    },
+    "start_hash": "01e2609a5faf",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.9238
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.550788,
+     "avg_path_length": 3.151106,
+     "modularity": 0.572842,
+     "spectral_gap": 0.080164,
+     "assortativity": -0.188355
+    },
+    "values": {
+     "clustering": 0.538745,
+     "avg_path_length": 3.482814,
+     "modularity": 0.568841,
+     "spectral_gap": 0.074798,
+     "assortativity": -0.219399
+    },
+    "start_hash": "0d83927de783",
+    "shift_id": "pc4+",
+    "mahal": 3.6657,
+    "mahal0": 3.3194
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.051083,
+     "avg_path_length": 3.22995,
+     "modularity": 0.458947,
+     "spectral_gap": 0.197989,
+     "assortativity": 0.018894
+    },
+    "values": {
+     "clustering": 0.008557,
+     "avg_path_length": 4.401288,
+     "modularity": 0.444819,
+     "spectral_gap": 0.179041,
+     "assortativity": -0.09073
+    },
+    "start_hash": "d6365d8ae746",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.1786
+   },
+   {
+    "orig_target": 11,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.067682,
+     "avg_path_length": 3.145373,
+     "modularity": 0.427275,
+     "spectral_gap": 0.207131,
+     "assortativity": -0.084328
+    },
+    "values": {
+     "clustering": 0.03756,
+     "avg_path_length": 3.975074,
+     "modularity": 0.417268,
+     "spectral_gap": 0.19371,
+     "assortativity": -0.161979
+    },
+    "start_hash": "1a1b6d15851a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.2958
+   },
+   {
+    "orig_target": 12,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.728276,
+     "avg_path_length": 5.294819,
+     "modularity": 0.862005,
+     "spectral_gap": 0.010788,
+     "assortativity": 0.013984
+    },
+    "values": {
+     "clustering": 0.716233,
+     "avg_path_length": 5.626527,
+     "modularity": 0.858004,
+     "spectral_gap": 0.005422,
+     "assortativity": -0.01706
+    },
+    "start_hash": "5cf2540210c1",
+    "shift_id": "pc4+",
+    "mahal": 3.6445,
+    "mahal0": 3.4363
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.063431,
+     "avg_path_length": 2.903065,
+     "modularity": 0.359367,
+     "spectral_gap": 0.288183,
+     "assortativity": -0.129773
+    },
+    "values": {
+     "clustering": 0.031772,
+     "avg_path_length": 3.775102,
+     "modularity": 0.348849,
+     "spectral_gap": 0.274077,
+     "assortativity": -0.211386
+    },
+    "start_hash": "7de593ef8f69",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6263
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.149933,
+     "avg_path_length": 3.349045,
+     "modularity": 0.501828,
+     "spectral_gap": 0.197886,
+     "assortativity": -0.071429
+    },
+    "values": {
+     "clustering": 0.115367,
+     "avg_path_length": 4.30115,
+     "modularity": 0.490344,
+     "spectral_gap": 0.182485,
+     "assortativity": -0.160535
+    },
+    "start_hash": "75f5e6fef05f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.1455
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.438162,
+     "avg_path_length": 2.915879,
+     "modularity": 0.500036,
+     "spectral_gap": 0.174554,
+     "assortativity": -0.12833
+    },
+    "values": {
+     "clustering": 0.398113,
+     "avg_path_length": 4.018987,
+     "modularity": 0.486731,
+     "spectral_gap": 0.15671,
+     "assortativity": -0.231569
+    },
+    "start_hash": "6fda94b9055c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.2668
+   },
+   {
+    "orig_target": 16,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.04441,
+     "avg_path_length": 3.272864,
+     "modularity": 0.413658,
+     "spectral_gap": 0.128971,
+     "assortativity": 0.015776
+    },
+    "values": {
+     "clustering": 0.032367,
+     "avg_path_length": 3.604572,
+     "modularity": 0.409657,
+     "spectral_gap": 0.123605,
+     "assortativity": -0.015268
+    },
+    "start_hash": "09a7fca0a38a",
+    "shift_id": "pc4+",
+    "mahal": 3.8582,
+    "mahal0": 3.5161
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.582285,
+     "avg_path_length": 4.288959,
+     "modularity": 0.797516,
+     "spectral_gap": 0.029847,
+     "assortativity": 0.060956
+    },
+    "values": {
+     "clustering": 0.537542,
+     "avg_path_length": 5.521374,
+     "modularity": 0.782652,
+     "spectral_gap": 0.009911,
+     "assortativity": -0.054384
+    },
+    "start_hash": "a88fb591343f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.6391
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.070737,
+     "avg_path_length": 2.905879,
+     "modularity": 0.355739,
+     "spectral_gap": 0.277061,
+     "assortativity": -0.053975
+    },
+    "values": {
+     "clustering": 0.028061,
+     "avg_path_length": 4.081345,
+     "modularity": 0.341561,
+     "spectral_gap": 0.258047,
+     "assortativity": -0.163985
+    },
+    "start_hash": "89f04e362c06",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4531
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.273595,
+     "avg_path_length": 3.623668,
+     "modularity": 0.605278,
+     "spectral_gap": 0.114795,
+     "assortativity": 0.008
+    },
+    "values": {
+     "clustering": 0.230454,
+     "avg_path_length": 4.811953,
+     "modularity": 0.590946,
+     "spectral_gap": 0.095573,
+     "assortativity": -0.10321
+    },
+    "start_hash": "7fb9a1855a8f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.9758
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.385864,
+     "avg_path_length": 2.922312,
+     "modularity": 0.479677,
+     "spectral_gap": 0.176329,
+     "assortativity": -0.164289
+    },
+    "values": {
+     "clustering": 0.353837,
+     "avg_path_length": 3.80446,
+     "modularity": 0.469037,
+     "spectral_gap": 0.162059,
+     "assortativity": -0.246848
+    },
+    "start_hash": "036683fb4a54",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0839
+   },
+   {
+    "orig_target": 23,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.082478,
+     "avg_path_length": 3.340512,
+     "modularity": 0.562659,
+     "spectral_gap": 0.094171,
+     "assortativity": -0.094452
+    },
+    "values": {
+     "clustering": 0.070435,
+     "avg_path_length": 3.67222,
+     "modularity": 0.558658,
+     "spectral_gap": 0.088805,
+     "assortativity": -0.125496
+    },
+    "start_hash": "40fb6b9335c8",
+    "shift_id": "pc4+",
+    "mahal": 3.6715,
+    "mahal0": 2.9283
+   },
+   {
+    "orig_target": 25,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.065457,
+     "avg_path_length": 3.345628,
+     "modularity": 0.454093,
+     "spectral_gap": 0.15659,
+     "assortativity": -0.002319
+    },
+    "values": {
+     "clustering": 0.036142,
+     "avg_path_length": 4.153074,
+     "modularity": 0.444354,
+     "spectral_gap": 0.143529,
+     "assortativity": -0.077887
+    },
+    "start_hash": "200f7e252024",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.913
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.354219,
+     "avg_path_length": 3.601256,
+     "modularity": 0.657861,
+     "spectral_gap": 0.086807,
+     "assortativity": 0.04168
+    },
+    "values": {
+     "clustering": 0.30342,
+     "avg_path_length": 5.000482,
+     "modularity": 0.640985,
+     "spectral_gap": 0.064173,
+     "assortativity": -0.089272
+    },
+    "start_hash": "4df6e6a8ffa4",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5455
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.059547,
+     "avg_path_length": 2.921759,
+     "modularity": 0.34371,
+     "spectral_gap": 0.315614,
+     "assortativity": -0.081116
+    },
+    "values": {
+     "clustering": 0.021268,
+     "avg_path_length": 3.976116,
+     "modularity": 0.330993,
+     "spectral_gap": 0.298559,
+     "assortativity": -0.179792
+    },
+    "start_hash": "9262ef2893d9",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.9647
+   }
+  ],
+  "4": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.413492,
+     "avg_path_length": 4.101407,
+     "modularity": 0.680178,
+     "spectral_gap": 0.056826,
+     "assortativity": -0.066607
+    },
+    "values": {
+     "clustering": 0.389519,
+     "avg_path_length": 4.761731,
+     "modularity": 0.672214,
+     "spectral_gap": 0.046145,
+     "assortativity": -0.128406
+    },
+    "start_hash": "f89a49c223db",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0108
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.33927,
+     "avg_path_length": 2.870653,
+     "modularity": 0.442243,
+     "spectral_gap": 0.202939,
+     "assortativity": -0.144614
+    },
+    "values": {
+     "clustering": 0.303668,
+     "avg_path_length": 3.851284,
+     "modularity": 0.430415,
+     "spectral_gap": 0.187076,
+     "assortativity": -0.23639
+    },
+    "start_hash": "a44b8e2cb874",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0035
+   },
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.049988,
+     "avg_path_length": 3.199296,
+     "modularity": 0.41966,
+     "spectral_gap": 0.241015,
+     "assortativity": -0.03452
+    },
+    "values": {
+     "clustering": 0.011217,
+     "avg_path_length": 4.267207,
+     "modularity": 0.40678,
+     "spectral_gap": 0.22374,
+     "assortativity": -0.134465
+    },
+    "start_hash": "c7fc876b0f9b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.118
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.058809,
+     "avg_path_length": 3.322207,
+     "modularity": 0.507697,
+     "spectral_gap": 0.140571,
+     "assortativity": 0.137883
+    },
+    "values": {
+     "clustering": 0.010273,
+     "avg_path_length": 4.659094,
+     "modularity": 0.491573,
+     "spectral_gap": 0.118945,
+     "assortativity": 0.012765
+    },
+    "start_hash": "0b63d9fbc06d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.398
+   },
+   {
+    "orig_target": 5,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.370064,
+     "avg_path_length": 3.617792,
+     "modularity": 0.672041,
+     "spectral_gap": 0.084436,
+     "assortativity": -0.007033
+    },
+    "values": {
+     "clustering": 0.327274,
+     "avg_path_length": 4.796408,
+     "modularity": 0.657825,
+     "spectral_gap": 0.065371,
+     "assortativity": -0.117338
+    },
+    "start_hash": "ca146d07bef7",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5795
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.073478,
+     "avg_path_length": 2.95804,
+     "modularity": 0.373142,
+     "spectral_gap": 0.294349,
+     "assortativity": -0.024283
+    },
+    "values": {
+     "clustering": 0.025685,
+     "avg_path_length": 4.274475,
+     "modularity": 0.357264,
+     "spectral_gap": 0.273054,
+     "assortativity": -0.147487
+    },
+    "start_hash": "1afba99b1003",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8514
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.396258,
+     "avg_path_length": 4.138492,
+     "modularity": 0.676751,
+     "spectral_gap": 0.051416,
+     "assortativity": 0.032311
+    },
+    "values": {
+     "clustering": 0.35844,
+     "avg_path_length": 5.180162,
+     "modularity": 0.664187,
+     "spectral_gap": 0.034566,
+     "assortativity": -0.065178
+    },
+    "start_hash": "faad3eb29e8a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4561
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.189189,
+     "avg_path_length": 2.933719,
+     "modularity": 0.402027,
+     "spectral_gap": 0.247735,
+     "assortativity": -0.106531
+    },
+    "values": {
+     "clustering": 0.149307,
+     "avg_path_length": 4.032235,
+     "modularity": 0.388778,
+     "spectral_gap": 0.229965,
+     "assortativity": -0.20934
+    },
+    "start_hash": "b43a499dcc1d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3063
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.052462,
+     "avg_path_length": 3.266281,
+     "modularity": 0.436379,
+     "spectral_gap": 0.211492,
+     "assortativity": 0.042198
+    },
+    "values": {
+     "clustering": 0.006301,
+     "avg_path_length": 4.537753,
+     "modularity": 0.421044,
+     "spectral_gap": 0.190925,
+     "assortativity": -0.076798
+    },
+    "start_hash": "c1aa4d63c0d0",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.2916
+   },
+   {
+    "orig_target": 12,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.743003,
+     "avg_path_length": 5.585767,
+     "modularity": 0.87132,
+     "spectral_gap": 0.010289,
+     "assortativity": -0.054969
+    },
+    "values": {
+     "clustering": 0.73096,
+     "avg_path_length": 5.917475,
+     "modularity": 0.867319,
+     "spectral_gap": 0.004923,
+     "assortativity": -0.086013
+    },
+    "start_hash": "eec4f825cc35",
+    "shift_id": "pc4+",
+    "mahal": 4.6073,
+    "mahal0": 4.1655
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.059756,
+     "avg_path_length": 2.94995,
+     "modularity": 0.372116,
+     "spectral_gap": 0.294159,
+     "assortativity": -0.063867
+    },
+    "values": {
+     "clustering": 0.018787,
+     "avg_path_length": 4.078422,
+     "modularity": 0.358505,
+     "spectral_gap": 0.275905,
+     "assortativity": -0.169479
+    },
+    "start_hash": "40f49affebb6",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6887
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.068762,
+     "avg_path_length": 3.194271,
+     "modularity": 0.423596,
+     "spectral_gap": 0.234453,
+     "assortativity": -0.101395
+    },
+    "values": {
+     "clustering": 0.039151,
+     "avg_path_length": 4.009897,
+     "modularity": 0.413759,
+     "spectral_gap": 0.221259,
+     "assortativity": -0.177728
+    },
+    "start_hash": "43a14a673f93",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3612
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.451481,
+     "avg_path_length": 2.946533,
+     "modularity": 0.505036,
+     "spectral_gap": 0.148928,
+     "assortativity": -0.166709
+    },
+    "values": {
+     "clustering": 0.423365,
+     "avg_path_length": 3.720972,
+     "modularity": 0.495695,
+     "spectral_gap": 0.136401,
+     "assortativity": -0.239188
+    },
+    "start_hash": "9432837743b2",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.523
+   },
+   {
+    "orig_target": 16,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.047638,
+     "avg_path_length": 3.269377,
+     "modularity": 0.474904,
+     "spectral_gap": 0.147408,
+     "assortativity": 0.040962
+    },
+    "values": {
+     "clustering": 0.013134,
+     "avg_path_length": 4.219777,
+     "modularity": 0.463441,
+     "spectral_gap": 0.132034,
+     "assortativity": -0.047985
+    },
+    "start_hash": "bb251dcd37f1",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.9953
+   },
+   {
+    "orig_target": 18,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.059918,
+     "avg_path_length": 3.43201,
+     "modularity": 0.526439,
+     "spectral_gap": 0.156287,
+     "assortativity": -0.004592
+    },
+    "values": {
+     "clustering": 0.028497,
+     "avg_path_length": 4.297469,
+     "modularity": 0.516001,
+     "spectral_gap": 0.142287,
+     "assortativity": -0.085589
+    },
+    "start_hash": "fb01b219e721",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6624
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.203903,
+     "avg_path_length": 3.371743,
+     "modularity": 0.568902,
+     "spectral_gap": 0.157557,
+     "assortativity": -0.00057
+    },
+    "values": {
+     "clustering": 0.158479,
+     "avg_path_length": 4.622923,
+     "modularity": 0.553811,
+     "spectral_gap": 0.137318,
+     "assortativity": -0.117666
+    },
+    "start_hash": "cd05fac81974",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.183
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.143903,
+     "avg_path_length": 2.849799,
+     "modularity": 0.366801,
+     "spectral_gap": 0.283864,
+     "assortativity": -0.094969
+    },
+    "values": {
+     "clustering": 0.102075,
+     "avg_path_length": 4.001919,
+     "modularity": 0.352905,
+     "spectral_gap": 0.265227,
+     "assortativity": -0.202795
+    },
+    "start_hash": "bc42fb6a0852",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6412
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.113205,
+     "avg_path_length": 3.250352,
+     "modularity": 0.466257,
+     "spectral_gap": 0.216261,
+     "assortativity": 0.002562
+    },
+    "values": {
+     "clustering": 0.06634,
+     "avg_path_length": 4.541208,
+     "modularity": 0.450688,
+     "spectral_gap": 0.19538,
+     "assortativity": -0.118248
+    },
+    "start_hash": "866e3a9862ff",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.9625
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.515102,
+     "avg_path_length": 2.923216,
+     "modularity": 0.532694,
+     "spectral_gap": 0.105848,
+     "assortativity": -0.148811
+    },
+    "values": {
+     "clustering": 0.496754,
+     "avg_path_length": 3.428585,
+     "modularity": 0.526599,
+     "spectral_gap": 0.097673,
+     "assortativity": -0.196108
+    },
+    "start_hash": "dd616ca254eb",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.228
+   },
+   {
+    "orig_target": 23,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.060193,
+     "avg_path_length": 3.402725,
+     "modularity": 0.586781,
+     "spectral_gap": 0.108037,
+     "assortativity": -0.061471
+    },
+    "values": {
+     "clustering": 0.046705,
+     "avg_path_length": 3.774234,
+     "modularity": 0.5823,
+     "spectral_gap": 0.102027,
+     "assortativity": -0.09624
+    },
+    "start_hash": "29fab2d5a796",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.7977
+   },
+   {
+    "orig_target": 25,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.063931,
+     "avg_path_length": 3.134774,
+     "modularity": 0.443135,
+     "spectral_gap": 0.204716,
+     "assortativity": 0.046519
+    },
+    "values": {
+     "clustering": 0.014687,
+     "avg_path_length": 4.491165,
+     "modularity": 0.426775,
+     "spectral_gap": 0.182775,
+     "assortativity": -0.080424
+    },
+    "start_hash": "333020a6fd1b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4115
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.454171,
+     "avg_path_length": 3.741601,
+     "modularity": 0.720335,
+     "spectral_gap": 0.083429,
+     "assortativity": 0.014545
+    },
+    "values": {
+     "clustering": 0.40755,
+     "avg_path_length": 5.025744,
+     "modularity": 0.704847,
+     "spectral_gap": 0.062657,
+     "assortativity": -0.105636
+    },
+    "start_hash": "ad89a5b1ee4b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.2979
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.06746,
+     "avg_path_length": 2.916985,
+     "modularity": 0.357922,
+     "spectral_gap": 0.302127,
+     "assortativity": -0.107719
+    },
+    "values": {
+     "clustering": 0.032445,
+     "avg_path_length": 3.881443,
+     "modularity": 0.346289,
+     "spectral_gap": 0.286526,
+     "assortativity": -0.197981
+    },
+    "start_hash": "5c8ae08825a0",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7822
+   }
+  ],
+  "5": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.319123,
+     "avg_path_length": 3.793568,
+     "modularity": 0.64119,
+     "spectral_gap": 0.070505,
+     "assortativity": -0.052078
+    },
+    "values": {
+     "clustering": 0.291808,
+     "avg_path_length": 4.545947,
+     "modularity": 0.632115,
+     "spectral_gap": 0.058334,
+     "assortativity": -0.122492
+    },
+    "start_hash": "f74efe54bc48",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7654
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.155143,
+     "avg_path_length": 2.870251,
+     "modularity": 0.382849,
+     "spectral_gap": 0.291802,
+     "assortativity": -0.145616
+    },
+    "values": {
+     "clustering": 0.12114,
+     "avg_path_length": 3.806835,
+     "modularity": 0.371553,
+     "spectral_gap": 0.276652,
+     "assortativity": -0.23327
+    },
+    "start_hash": "10d9fb6a9d09",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.901
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.045062,
+     "avg_path_length": 3.235829,
+     "modularity": 0.422802,
+     "spectral_gap": 0.237384,
+     "assortativity": -0.0101
+    },
+    "values": {
+     "clustering": 0.003919,
+     "avg_path_length": 4.369069,
+     "modularity": 0.409134,
+     "spectral_gap": 0.219053,
+     "assortativity": -0.116159
+    },
+    "start_hash": "a7996ae0ea9e",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.1341
+   },
+   {
+    "orig_target": 5,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.391497,
+     "avg_path_length": 3.700837,
+     "modularity": 0.687173,
+     "spectral_gap": 0.088311,
+     "assortativity": 0.075385
+    },
+    "values": {
+     "clustering": 0.334747,
+     "avg_path_length": 5.263979,
+     "modularity": 0.66832,
+     "spectral_gap": 0.063025,
+     "assortativity": -0.070908
+    },
+    "start_hash": "1dc50b0d315f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0465
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.109292,
+     "avg_path_length": 2.85598,
+     "modularity": 0.356057,
+     "spectral_gap": 0.304957,
+     "assortativity": -0.096872
+    },
+    "values": {
+     "clustering": 0.069383,
+     "avg_path_length": 3.955238,
+     "modularity": 0.342799,
+     "spectral_gap": 0.287175,
+     "assortativity": -0.19975
+    },
+    "start_hash": "e59b522069ee",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.873
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.105415,
+     "avg_path_length": 3.274221,
+     "modularity": 0.460461,
+     "spectral_gap": 0.210893,
+     "assortativity": -0.091412
+    },
+    "values": {
+     "clustering": 0.074537,
+     "avg_path_length": 4.124733,
+     "modularity": 0.450203,
+     "spectral_gap": 0.197135,
+     "assortativity": -0.17101
+    },
+    "start_hash": "895fc2933a68",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.2113
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.352539,
+     "avg_path_length": 2.936633,
+     "modularity": 0.471522,
+     "spectral_gap": 0.185351,
+     "assortativity": -0.128114
+    },
+    "values": {
+     "clustering": 0.314311,
+     "avg_path_length": 3.98959,
+     "modularity": 0.458822,
+     "spectral_gap": 0.168318,
+     "assortativity": -0.226659
+    },
+    "start_hash": "e54164a96d61",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8107
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.047537,
+     "avg_path_length": 3.216231,
+     "modularity": 0.421544,
+     "spectral_gap": 0.21471,
+     "assortativity": 0.000819
+    },
+    "values": {
+     "clustering": 0.007108,
+     "avg_path_length": 4.329821,
+     "modularity": 0.408113,
+     "spectral_gap": 0.196696,
+     "assortativity": -0.103401
+    },
+    "start_hash": "12474f98622a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.161
+   },
+   {
+    "orig_target": 12,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.342707,
+     "avg_path_length": 3.583203,
+     "modularity": 0.650342,
+     "spectral_gap": 0.11367,
+     "assortativity": 0.054344
+    },
+    "values": {
+     "clustering": 0.287446,
+     "avg_path_length": 5.105317,
+     "modularity": 0.631984,
+     "spectral_gap": 0.089048,
+     "assortativity": -0.088109
+    },
+    "start_hash": "b429b368f0cd",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7945
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.103775,
+     "avg_path_length": 2.845176,
+     "modularity": 0.357428,
+     "spectral_gap": 0.305034,
+     "assortativity": -0.101064
+    },
+    "values": {
+     "clustering": 0.064545,
+     "avg_path_length": 3.925733,
+     "modularity": 0.344395,
+     "spectral_gap": 0.287555,
+     "assortativity": -0.202192
+    },
+    "start_hash": "e59d234ed367",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8608
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.378012,
+     "avg_path_length": 3.999146,
+     "modularity": 0.674549,
+     "spectral_gap": 0.065495,
+     "assortativity": 0.003644
+    },
+    "values": {
+     "clustering": 0.341419,
+     "avg_path_length": 5.007077,
+     "modularity": 0.662392,
+     "spectral_gap": 0.049191,
+     "assortativity": -0.090687
+    },
+    "start_hash": "390d8b0e5a4b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4412
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.142959,
+     "avg_path_length": 2.894673,
+     "modularity": 0.380555,
+     "spectral_gap": 0.273775,
+     "assortativity": -0.112022
+    },
+    "values": {
+     "clustering": 0.104397,
+     "avg_path_length": 3.956841,
+     "modularity": 0.367744,
+     "spectral_gap": 0.256593,
+     "assortativity": -0.211429
+    },
+    "start_hash": "81c78ba36815",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4607
+   },
+   {
+    "orig_target": 16,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.069806,
+     "avg_path_length": 3.276331,
+     "modularity": 0.521508,
+     "spectral_gap": 0.15533,
+     "assortativity": 0.005145
+    },
+    "values": {
+     "clustering": 0.03342,
+     "avg_path_length": 4.278554,
+     "modularity": 0.50942,
+     "spectral_gap": 0.139118,
+     "assortativity": -0.088652
+    },
+    "start_hash": "6f37ff898119",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4959
+   },
+   {
+    "orig_target": 18,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.070203,
+     "avg_path_length": 3.42409,
+     "modularity": 0.516622,
+     "spectral_gap": 0.131072,
+     "assortativity": -0.06019
+    },
+    "values": {
+     "clustering": 0.050318,
+     "avg_path_length": 3.971798,
+     "modularity": 0.510016,
+     "spectral_gap": 0.122212,
+     "assortativity": -0.111449
+    },
+    "start_hash": "8c71accad17d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.2101
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.613484,
+     "avg_path_length": 4.425118,
+     "modularity": 0.814682,
+     "spectral_gap": 0.025307,
+     "assortativity": -0.02317
+    },
+    "values": {
+     "clustering": 0.589911,
+     "avg_path_length": 5.074422,
+     "modularity": 0.806851,
+     "spectral_gap": 0.014804,
+     "assortativity": -0.083938
+    },
+    "start_hash": "4b0a7be1d054",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.9513
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.108263,
+     "avg_path_length": 2.845226,
+     "modularity": 0.36071,
+     "spectral_gap": 0.305521,
+     "assortativity": -0.093648
+    },
+    "values": {
+     "clustering": 0.067631,
+     "avg_path_length": 3.964404,
+     "modularity": 0.347211,
+     "spectral_gap": 0.287417,
+     "assortativity": -0.198391
+    },
+    "start_hash": "7dc9877c460b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.9036
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.340786,
+     "avg_path_length": 3.859196,
+     "modularity": 0.646246,
+     "spectral_gap": 0.074024,
+     "assortativity": -0.003154
+    },
+    "values": {
+     "clustering": 0.304383,
+     "avg_path_length": 4.86188,
+     "modularity": 0.634152,
+     "spectral_gap": 0.057804,
+     "assortativity": -0.096994
+    },
+    "start_hash": "def3e5a0b1f1",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.341
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.37695,
+     "avg_path_length": 2.999548,
+     "modularity": 0.483749,
+     "spectral_gap": 0.174968,
+     "assortativity": -0.138303
+    },
+    "values": {
+     "clustering": 0.341604,
+     "avg_path_length": 3.973136,
+     "modularity": 0.472006,
+     "spectral_gap": 0.159219,
+     "assortativity": -0.22942
+    },
+    "start_hash": "20aa7e6be84b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.9211
+   },
+   {
+    "orig_target": 23,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.072243,
+     "avg_path_length": 3.136643,
+     "modularity": 0.439364,
+     "spectral_gap": 0.20806,
+     "assortativity": -0.026605
+    },
+    "values": {
+     "clustering": 0.032416,
+     "avg_path_length": 4.233651,
+     "modularity": 0.426133,
+     "spectral_gap": 0.190315,
+     "assortativity": -0.129273
+    },
+    "start_hash": "ff7558ad6131",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.9371
+   },
+   {
+    "orig_target": 25,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.096913,
+     "avg_path_length": 3.633623,
+     "modularity": 0.626661,
+     "spectral_gap": 0.086446,
+     "assortativity": -0.023443
+    },
+    "values": {
+     "clustering": 0.082445,
+     "avg_path_length": 4.032144,
+     "modularity": 0.621854,
+     "spectral_gap": 0.079999,
+     "assortativity": -0.06074
+    },
+    "start_hash": "f5f28e0645c2",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.8173
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.260183,
+     "avg_path_length": 3.443851,
+     "modularity": 0.587396,
+     "spectral_gap": 0.144899,
+     "assortativity": 0.078931
+    },
+    "values": {
+     "clustering": 0.200225,
+     "avg_path_length": 5.095346,
+     "modularity": 0.567477,
+     "spectral_gap": 0.118184,
+     "assortativity": -0.07563
+    },
+    "start_hash": "c5c91eb7337b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6708
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.131403,
+     "avg_path_length": 2.783116,
+     "modularity": 0.342789,
+     "spectral_gap": 0.296375,
+     "assortativity": -0.080955
+    },
+    "values": {
+     "clustering": 0.087652,
+     "avg_path_length": 3.988217,
+     "modularity": 0.328254,
+     "spectral_gap": 0.276881,
+     "assortativity": -0.193739
+    },
+    "start_hash": "90c44ff172f6",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8918
+   }
+  ],
+  "6": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.453786,
+     "avg_path_length": 4.546181,
+     "modularity": 0.688894,
+     "spectral_gap": 0.033765,
+     "assortativity": -0.054591
+    },
+    "values": {
+     "clustering": 0.43644,
+     "avg_path_length": 5.023951,
+     "modularity": 0.683132,
+     "spectral_gap": 0.026037,
+     "assortativity": -0.099305
+    },
+    "start_hash": "60ae25a7d86f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.3906
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.386843,
+     "avg_path_length": 3.03593,
+     "modularity": 0.510613,
+     "spectral_gap": 0.155798,
+     "assortativity": -0.151042
+    },
+    "values": {
+     "clustering": 0.354166,
+     "avg_path_length": 3.935989,
+     "modularity": 0.499757,
+     "spectral_gap": 0.141239,
+     "assortativity": -0.235277
+    },
+    "start_hash": "530b56db49f7",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8645
+   },
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.041849,
+     "avg_path_length": 3.218162,
+     "modularity": 0.408382,
+     "spectral_gap": 0.138994,
+     "assortativity": -0.012109
+    },
+    "values": {
+     "clustering": 0.029806,
+     "avg_path_length": 3.54987,
+     "modularity": 0.404381,
+     "spectral_gap": 0.133628,
+     "assortativity": -0.043153
+    },
+    "start_hash": "e41b6a4a650a",
+    "shift_id": "pc4+",
+    "mahal": 3.7213,
+    "mahal0": 3.305
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.098141,
+     "avg_path_length": 3.485377,
+     "modularity": 0.636404,
+     "spectral_gap": 0.074682,
+     "assortativity": 0.10073
+    },
+    "values": {
+     "clustering": 0.065402,
+     "avg_path_length": 4.387139,
+     "modularity": 0.625528,
+     "spectral_gap": 0.060095,
+     "assortativity": 0.016335
+    },
+    "start_hash": "513917309578",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.7039
+   },
+   {
+    "orig_target": 5,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.301547,
+     "avg_path_length": 3.510884,
+     "modularity": 0.63018,
+     "spectral_gap": 0.116937,
+     "assortativity": -0.020801
+    },
+    "values": {
+     "clustering": 0.259714,
+     "avg_path_length": 4.663144,
+     "modularity": 0.616282,
+     "spectral_gap": 0.098298,
+     "assortativity": -0.12864
+    },
+    "start_hash": "79fe9039b2c7",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3847
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.075596,
+     "avg_path_length": 2.956734,
+     "modularity": 0.362899,
+     "spectral_gap": 0.298763,
+     "assortativity": -0.086608
+    },
+    "values": {
+     "clustering": 0.037485,
+     "avg_path_length": 4.006472,
+     "modularity": 0.350238,
+     "spectral_gap": 0.281782,
+     "assortativity": -0.184852
+    },
+    "start_hash": "f144a3973e6d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7291
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.38402,
+     "avg_path_length": 4.009497,
+     "modularity": 0.673169,
+     "spectral_gap": 0.075373,
+     "assortativity": -0.032714
+    },
+    "values": {
+     "clustering": 0.352105,
+     "avg_path_length": 4.888566,
+     "modularity": 0.662566,
+     "spectral_gap": 0.061153,
+     "assortativity": -0.114985
+    },
+    "start_hash": "abc971046dfa",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6052
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.479601,
+     "avg_path_length": 3.09191,
+     "modularity": 0.544298,
+     "spectral_gap": 0.129348,
+     "assortativity": -0.108194
+    },
+    "values": {
+     "clustering": 0.442317,
+     "avg_path_length": 4.118876,
+     "modularity": 0.531912,
+     "spectral_gap": 0.112736,
+     "assortativity": -0.204307
+    },
+    "start_hash": "b7673de7ff63",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.3768
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.052655,
+     "avg_path_length": 3.226375,
+     "modularity": 0.485607,
+     "spectral_gap": 0.160074,
+     "assortativity": -0.007528
+    },
+    "values": {
+     "clustering": 0.019142,
+     "avg_path_length": 4.149472,
+     "modularity": 0.474473,
+     "spectral_gap": 0.145142,
+     "assortativity": -0.09392
+    },
+    "start_hash": "d6582f6988ff",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5544
+   },
+   {
+    "orig_target": 11,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.08105,
+     "avg_path_length": 3.184965,
+     "modularity": 0.451279,
+     "spectral_gap": 0.209768,
+     "assortativity": -0.008943
+    },
+    "values": {
+     "clustering": 0.038078,
+     "avg_path_length": 4.36861,
+     "modularity": 0.437003,
+     "spectral_gap": 0.190621,
+     "assortativity": -0.119719
+    },
+    "start_hash": "4a6d1d34485d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.8929
+   },
+   {
+    "orig_target": 12,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.403851,
+     "avg_path_length": 3.668341,
+     "modularity": 0.702218,
+     "spectral_gap": 0.094852,
+     "assortativity": 0.04692
+    },
+    "values": {
+     "clustering": 0.351564,
+     "avg_path_length": 5.108537,
+     "modularity": 0.684848,
+     "spectral_gap": 0.071555,
+     "assortativity": -0.087866
+    },
+    "start_hash": "afe6354c4091",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.2861
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.114597,
+     "avg_path_length": 2.847286,
+     "modularity": 0.365369,
+     "spectral_gap": 0.276583,
+     "assortativity": -0.139081
+    },
+    "values": {
+     "clustering": 0.081123,
+     "avg_path_length": 3.76929,
+     "modularity": 0.354249,
+     "spectral_gap": 0.261669,
+     "assortativity": -0.22537
+    },
+    "start_hash": "649a90e94003",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5165
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.093303,
+     "avg_path_length": 3.259447,
+     "modularity": 0.456008,
+     "spectral_gap": 0.211552,
+     "assortativity": -0.002991
+    },
+    "values": {
+     "clustering": 0.049498,
+     "avg_path_length": 4.466033,
+     "modularity": 0.441455,
+     "spectral_gap": 0.192034,
+     "assortativity": -0.115914
+    },
+    "start_hash": "94eb48dafd6a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.8574
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.334745,
+     "avg_path_length": 2.996834,
+     "modularity": 0.477124,
+     "spectral_gap": 0.19173,
+     "assortativity": -0.161212
+    },
+    "values": {
+     "clustering": 0.301408,
+     "avg_path_length": 3.915073,
+     "modularity": 0.466049,
+     "spectral_gap": 0.176876,
+     "assortativity": -0.247149
+    },
+    "start_hash": "01119a107821",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6593
+   },
+   {
+    "orig_target": 16,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.047873,
+     "avg_path_length": 3.39608,
+     "modularity": 0.484819,
+     "spectral_gap": 0.153294,
+     "assortativity": -0.053319
+    },
+    "values": {
+     "clustering": 0.025388,
+     "avg_path_length": 4.015409,
+     "modularity": 0.477349,
+     "spectral_gap": 0.143276,
+     "assortativity": -0.111281
+    },
+    "start_hash": "a0791497176f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0038
+   },
+   {
+    "orig_target": 18,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.098766,
+     "avg_path_length": 3.554594,
+     "modularity": 0.618792,
+     "spectral_gap": 0.099024,
+     "assortativity": 0.053749
+    },
+    "values": {
+     "clustering": 0.068062,
+     "avg_path_length": 4.400313,
+     "modularity": 0.608592,
+     "spectral_gap": 0.085344,
+     "assortativity": -0.025401
+    },
+    "start_hash": "cf723b777ed6",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.3435
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.173218,
+     "avg_path_length": 3.318001,
+     "modularity": 0.519731,
+     "spectral_gap": 0.179483,
+     "assortativity": 0.035715
+    },
+    "values": {
+     "clustering": 0.120831,
+     "avg_path_length": 4.760952,
+     "modularity": 0.502327,
+     "spectral_gap": 0.156142,
+     "assortativity": -0.099329
+    },
+    "start_hash": "5d967d54aa03",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.0632
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.083782,
+     "avg_path_length": 2.897186,
+     "modularity": 0.361129,
+     "spectral_gap": 0.298127,
+     "assortativity": -0.076998
+    },
+    "values": {
+     "clustering": 0.042558,
+     "avg_path_length": 4.032673,
+     "modularity": 0.347434,
+     "spectral_gap": 0.279759,
+     "assortativity": -0.183267
+    },
+    "start_hash": "c2c8942240eb",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7159
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.067599,
+     "avg_path_length": 3.201859,
+     "modularity": 0.416326,
+     "spectral_gap": 0.240007,
+     "assortativity": -0.09898
+    },
+    "values": {
+     "clustering": 0.037545,
+     "avg_path_length": 4.029676,
+     "modularity": 0.406342,
+     "spectral_gap": 0.226616,
+     "assortativity": -0.176454
+    },
+    "start_hash": "d0c3bd5b4c36",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3538
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.338807,
+     "avg_path_length": 2.996583,
+     "modularity": 0.452205,
+     "spectral_gap": 0.182162,
+     "assortativity": -0.13601
+    },
+    "values": {
+     "clustering": 0.30661,
+     "avg_path_length": 3.883427,
+     "modularity": 0.441509,
+     "spectral_gap": 0.167816,
+     "assortativity": -0.219009
+    },
+    "start_hash": "5e3095449d80",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0569
+   },
+   {
+    "orig_target": 23,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.048506,
+     "avg_path_length": 3.313618,
+     "modularity": 0.487812,
+     "spectral_gap": 0.138236,
+     "assortativity": -0.038641
+    },
+    "values": {
+     "clustering": 0.026159,
+     "avg_path_length": 3.929141,
+     "modularity": 0.480388,
+     "spectral_gap": 0.128279,
+     "assortativity": -0.096247
+    },
+    "start_hash": "80e75d8e5a4c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.1719
+   },
+   {
+    "orig_target": 25,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.044877,
+     "avg_path_length": 3.158418,
+     "modularity": 0.398202,
+     "spectral_gap": 0.208398,
+     "assortativity": -0.063333
+    },
+    "values": {
+     "clustering": 0.015908,
+     "avg_path_length": 3.956337,
+     "modularity": 0.388578,
+     "spectral_gap": 0.195491,
+     "assortativity": -0.138009
+    },
+    "start_hash": "b5175e7bcade",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6147
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.683649,
+     "avg_path_length": 4.813867,
+     "modularity": 0.841924,
+     "spectral_gap": 0.018312,
+     "assortativity": -0.004102
+    },
+    "values": {
+     "clustering": 0.666092,
+     "avg_path_length": 5.297453,
+     "modularity": 0.836091,
+     "spectral_gap": 0.010489,
+     "assortativity": -0.04936
+    },
+    "start_hash": "1694c6f41bcf",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.2366
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.063272,
+     "avg_path_length": 2.901859,
+     "modularity": 0.358225,
+     "spectral_gap": 0.310593,
+     "assortativity": -0.084512
+    },
+    "values": {
+     "clustering": 0.024834,
+     "avg_path_length": 3.960617,
+     "modularity": 0.345455,
+     "spectral_gap": 0.293466,
+     "assortativity": -0.1836
+    },
+    "start_hash": "605bde2e7463",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.9435
+   }
+  ],
+  "7": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.085881,
+     "avg_path_length": 3.242563,
+     "modularity": 0.438761,
+     "spectral_gap": 0.216187,
+     "assortativity": -0.068035
+    },
+    "values": {
+     "clustering": 0.052058,
+     "avg_path_length": 4.174179,
+     "modularity": 0.427525,
+     "spectral_gap": 0.201117,
+     "assortativity": -0.155224
+    },
+    "start_hash": "142284f1a7d1",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.0173
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.338957,
+     "avg_path_length": 2.907638,
+     "modularity": 0.45783,
+     "spectral_gap": 0.212698,
+     "assortativity": -0.132577
+    },
+    "values": {
+     "clustering": 0.29863,
+     "avg_path_length": 4.018417,
+     "modularity": 0.444433,
+     "spectral_gap": 0.19473,
+     "assortativity": -0.236533
+    },
+    "start_hash": "25c319b9790d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7842
+   },
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.077701,
+     "avg_path_length": 3.267839,
+     "modularity": 0.510022,
+     "spectral_gap": 0.156493,
+     "assortativity": 0.009648
+    },
+    "values": {
+     "clustering": 0.039724,
+     "avg_path_length": 4.313876,
+     "modularity": 0.497406,
+     "spectral_gap": 0.139572,
+     "assortativity": -0.088249
+    },
+    "start_hash": "8b9ddba3145c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.378
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.090618,
+     "avg_path_length": 3.664383,
+     "modularity": 0.653957,
+     "spectral_gap": 0.093626,
+     "assortativity": 0.100709
+    },
+    "values": {
+     "clustering": 0.0609,
+     "avg_path_length": 4.482939,
+     "modularity": 0.644084,
+     "spectral_gap": 0.080385,
+     "assortativity": 0.024101
+    },
+    "start_hash": "dd81d4c06545",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.8503
+   },
+   {
+    "orig_target": 5,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.633301,
+     "avg_path_length": 4.553061,
+     "modularity": 0.827884,
+     "spectral_gap": 0.02963,
+     "assortativity": 0.006954
+    },
+    "values": {
+     "clustering": 0.608094,
+     "avg_path_length": 5.247376,
+     "modularity": 0.81951,
+     "spectral_gap": 0.018399,
+     "assortativity": -0.058026
+    },
+    "start_hash": "27a34efc766a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.1174
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.083447,
+     "avg_path_length": 2.911407,
+     "modularity": 0.35574,
+     "spectral_gap": 0.300857,
+     "assortativity": -0.13864
+    },
+    "values": {
+     "clustering": 0.052447,
+     "avg_path_length": 3.76529,
+     "modularity": 0.345441,
+     "spectral_gap": 0.287044,
+     "assortativity": -0.218554
+    },
+    "start_hash": "8c8dc8dbb396",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8536
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.114155,
+     "avg_path_length": 3.286533,
+     "modularity": 0.481776,
+     "spectral_gap": 0.205538,
+     "assortativity": -0.01433
+    },
+    "values": {
+     "clustering": 0.071255,
+     "avg_path_length": 4.468194,
+     "modularity": 0.467524,
+     "spectral_gap": 0.186423,
+     "assortativity": -0.12492
+    },
+    "start_hash": "62f10d15d90c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.8953
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.551361,
+     "avg_path_length": 3.03598,
+     "modularity": 0.550063,
+     "spectral_gap": 0.098897,
+     "assortativity": -0.167621
+    },
+    "values": {
+     "clustering": 0.537955,
+     "avg_path_length": 3.405225,
+     "modularity": 0.545609,
+     "spectral_gap": 0.092924,
+     "assortativity": -0.202178
+    },
+    "start_hash": "1c645d24312c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.3009
+   },
+   {
+    "orig_target": 11,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.117729,
+     "avg_path_length": 3.468141,
+     "modularity": 0.629834,
+     "spectral_gap": 0.097621,
+     "assortativity": 0.142187
+    },
+    "values": {
+     "clustering": 0.070708,
+     "avg_path_length": 4.763303,
+     "modularity": 0.614213,
+     "spectral_gap": 0.07667,
+     "assortativity": 0.020974
+    },
+    "start_hash": "2e79c57d48f0",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.654
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.078427,
+     "avg_path_length": 2.896834,
+     "modularity": 0.364818,
+     "spectral_gap": 0.296747,
+     "assortativity": -0.116002
+    },
+    "values": {
+     "clustering": 0.043641,
+     "avg_path_length": 3.854992,
+     "modularity": 0.353261,
+     "spectral_gap": 0.281248,
+     "assortativity": -0.205675
+    },
+    "start_hash": "13d4c5a7b236",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7263
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.128417,
+     "avg_path_length": 3.289246,
+     "modularity": 0.477794,
+     "spectral_gap": 0.209085,
+     "assortativity": -0.030055
+    },
+    "values": {
+     "clustering": 0.086666,
+     "avg_path_length": 4.439256,
+     "modularity": 0.463924,
+     "spectral_gap": 0.190482,
+     "assortativity": -0.137683
+    },
+    "start_hash": "202f6d90363a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.8234
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.08145,
+     "avg_path_length": 2.917889,
+     "modularity": 0.36495,
+     "spectral_gap": 0.290789,
+     "assortativity": -0.090233
+    },
+    "values": {
+     "clustering": 0.042774,
+     "avg_path_length": 3.983192,
+     "modularity": 0.352101,
+     "spectral_gap": 0.273557,
+     "assortativity": -0.189933
+    },
+    "start_hash": "f9295d7bd3be",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5767
+   },
+   {
+    "orig_target": 16,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.043507,
+     "avg_path_length": 3.229749,
+     "modularity": 0.393514,
+     "spectral_gap": 0.2438,
+     "assortativity": -0.069373
+    },
+    "values": {
+     "clustering": 0.01145,
+     "avg_path_length": 4.112734,
+     "modularity": 0.382864,
+     "spectral_gap": 0.229517,
+     "assortativity": -0.152011
+    },
+    "start_hash": "6e076eb961e9",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.2875
+   },
+   {
+    "orig_target": 18,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.045543,
+     "avg_path_length": 3.232679,
+     "modularity": 0.42167,
+     "spectral_gap": 0.217078,
+     "assortativity": -0.074538
+    },
+    "values": {
+     "clustering": 0.015936,
+     "avg_path_length": 4.048183,
+     "modularity": 0.411834,
+     "spectral_gap": 0.203886,
+     "assortativity": -0.15086
+    },
+    "start_hash": "182c806a2774",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3496
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.095285,
+     "avg_path_length": 2.889749,
+     "modularity": 0.364985,
+     "spectral_gap": 0.295029,
+     "assortativity": -0.098508
+    },
+    "values": {
+     "clustering": 0.056663,
+     "avg_path_length": 3.953572,
+     "modularity": 0.352154,
+     "spectral_gap": 0.27782,
+     "assortativity": -0.19807
+    },
+    "start_hash": "deda6d4714c8",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.675
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.461786,
+     "avg_path_length": 4.467739,
+     "modularity": 0.689967,
+     "spectral_gap": 0.041444,
+     "assortativity": -0.033042
+    },
+    "values": {
+     "clustering": 0.437771,
+     "avg_path_length": 5.129228,
+     "modularity": 0.681989,
+     "spectral_gap": 0.030744,
+     "assortativity": -0.09495
+    },
+    "start_hash": "3cd9dac5cd67",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0034
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.400299,
+     "avg_path_length": 2.964271,
+     "modularity": 0.473854,
+     "spectral_gap": 0.178178,
+     "assortativity": -0.140613
+    },
+    "values": {
+     "clustering": 0.36598,
+     "avg_path_length": 3.90955,
+     "modularity": 0.462453,
+     "spectral_gap": 0.162887,
+     "assortativity": -0.229081
+    },
+    "start_hash": "23816d942b5f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.2286
+   },
+   {
+    "orig_target": 23,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.077238,
+     "avg_path_length": 3.213086,
+     "modularity": 0.502362,
+     "spectral_gap": 0.188916,
+     "assortativity": 0.0168
+    },
+    "values": {
+     "clustering": 0.033085,
+     "avg_path_length": 4.429243,
+     "modularity": 0.487694,
+     "spectral_gap": 0.169243,
+     "assortativity": -0.097019
+    },
+    "start_hash": "420a26cf62bd",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3043
+   },
+   {
+    "orig_target": 25,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.081652,
+     "avg_path_length": 3.667538,
+     "modularity": 0.623449,
+     "spectral_gap": 0.06232,
+     "assortativity": 0.150268
+    },
+    "values": {
+     "clustering": 0.051031,
+     "avg_path_length": 4.510975,
+     "modularity": 0.613276,
+     "spectral_gap": 0.048676,
+     "assortativity": 0.071332
+    },
+    "start_hash": "a713b8927879",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.9474
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.197435,
+     "avg_path_length": 3.312507,
+     "modularity": 0.52808,
+     "spectral_gap": 0.166746,
+     "assortativity": 0.05696
+    },
+    "values": {
+     "clustering": 0.141303,
+     "avg_path_length": 4.858622,
+     "modularity": 0.509432,
+     "spectral_gap": 0.141736,
+     "assortativity": -0.087739
+    },
+    "start_hash": "711b3b2613cc",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.2628
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.106431,
+     "avg_path_length": 2.800151,
+     "modularity": 0.362424,
+     "spectral_gap": 0.313038,
+     "assortativity": -0.1596
+    },
+    "values": {
+     "clustering": 0.07655,
+     "avg_path_length": 3.623192,
+     "modularity": 0.352497,
+     "spectral_gap": 0.299724,
+     "assortativity": -0.236627
+    },
+    "start_hash": "de1611d02138",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.1767
+   }
+  ],
+  "8": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.223417,
+     "avg_path_length": 3.505779,
+     "modularity": 0.564407,
+     "spectral_gap": 0.133124,
+     "assortativity": -0.029587
+    },
+    "values": {
+     "clustering": 0.185732,
+     "avg_path_length": 4.543787,
+     "modularity": 0.551887,
+     "spectral_gap": 0.116333,
+     "assortativity": -0.126733
+    },
+    "start_hash": "d98f53fdd179",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.8817
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.277572,
+     "avg_path_length": 2.868442,
+     "modularity": 0.425216,
+     "spectral_gap": 0.24849,
+     "assortativity": -0.156762
+    },
+    "values": {
+     "clustering": 0.241014,
+     "avg_path_length": 3.875409,
+     "modularity": 0.413071,
+     "spectral_gap": 0.232201,
+     "assortativity": -0.251003
+    },
+    "start_hash": "2a181ebfdec5",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8005
+   },
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.058639,
+     "avg_path_length": 3.211762,
+     "modularity": 0.453591,
+     "spectral_gap": 0.195084,
+     "assortativity": -0.026058
+    },
+    "values": {
+     "clustering": 0.022279,
+     "avg_path_length": 4.21328,
+     "modularity": 0.441512,
+     "spectral_gap": 0.178883,
+     "assortativity": -0.119789
+    },
+    "start_hash": "e2761f5a6e34",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.1096
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.103473,
+     "avg_path_length": 3.642773,
+     "modularity": 0.633881,
+     "spectral_gap": 0.083386,
+     "assortativity": 0.03394
+    },
+    "values": {
+     "clustering": 0.080241,
+     "avg_path_length": 4.282685,
+     "modularity": 0.626163,
+     "spectral_gap": 0.073035,
+     "assortativity": -0.025949
+    },
+    "start_hash": "1e757f700096",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.5696
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.094495,
+     "avg_path_length": 2.859497,
+     "modularity": 0.344618,
+     "spectral_gap": 0.313763,
+     "assortativity": -0.056215
+    },
+    "values": {
+     "clustering": 0.049318,
+     "avg_path_length": 4.103858,
+     "modularity": 0.32961,
+     "spectral_gap": 0.293634,
+     "assortativity": -0.172673
+    },
+    "start_hash": "5258519630a7",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0835
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.204401,
+     "avg_path_length": 3.44598,
+     "modularity": 0.539612,
+     "spectral_gap": 0.158894,
+     "assortativity": -0.087313
+    },
+    "values": {
+     "clustering": 0.173463,
+     "avg_path_length": 4.298151,
+     "modularity": 0.529334,
+     "spectral_gap": 0.145109,
+     "assortativity": -0.167067
+    },
+    "start_hash": "4e03323dd1d9",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.2123
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.287881,
+     "avg_path_length": 2.932663,
+     "modularity": 0.445421,
+     "spectral_gap": 0.222608,
+     "assortativity": -0.135582
+    },
+    "values": {
+     "clustering": 0.249163,
+     "avg_path_length": 3.999133,
+     "modularity": 0.432558,
+     "spectral_gap": 0.205357,
+     "assortativity": -0.235392
+    },
+    "start_hash": "7cc7bf8ad11b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5188
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.035606,
+     "avg_path_length": 3.267905,
+     "modularity": 0.416566,
+     "spectral_gap": 0.123324,
+     "assortativity": 0.075304
+    },
+    "values": {
+     "clustering": 0.023563,
+     "avg_path_length": 3.599613,
+     "modularity": 0.412565,
+     "spectral_gap": 0.117958,
+     "assortativity": 0.04426
+    },
+    "start_hash": "0cef4d781082",
+    "shift_id": "pc4+",
+    "mahal": 3.9239,
+    "mahal0": 3.7698
+   },
+   {
+    "orig_target": 11,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.058689,
+     "avg_path_length": 3.279435,
+     "modularity": 0.445715,
+     "spectral_gap": 0.216292,
+     "assortativity": 0.016133
+    },
+    "values": {
+     "clustering": 0.014886,
+     "avg_path_length": 4.48595,
+     "modularity": 0.431163,
+     "spectral_gap": 0.196775,
+     "assortativity": -0.096783
+    },
+    "start_hash": "d3c3ffd8c43a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.0839
+   },
+   {
+    "orig_target": 12,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.588634,
+     "avg_path_length": 4.300157,
+     "modularity": 0.799534,
+     "spectral_gap": 0.041071,
+     "assortativity": 0.055196
+    },
+    "values": {
+     "clustering": 0.54533,
+     "avg_path_length": 5.492931,
+     "modularity": 0.785148,
+     "spectral_gap": 0.021777,
+     "assortativity": -0.056434
+    },
+    "start_hash": "284c9b72a834",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.8273
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.071189,
+     "avg_path_length": 2.923719,
+     "modularity": 0.355396,
+     "spectral_gap": 0.296747,
+     "assortativity": -0.072856
+    },
+    "values": {
+     "clustering": 0.030618,
+     "avg_path_length": 4.041228,
+     "modularity": 0.341918,
+     "spectral_gap": 0.27867,
+     "assortativity": -0.177442
+    },
+    "start_hash": "b9c7563967f5",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.658
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.159242,
+     "avg_path_length": 3.376784,
+     "modularity": 0.512201,
+     "spectral_gap": 0.161676,
+     "assortativity": -0.029716
+    },
+    "values": {
+     "clustering": 0.121224,
+     "avg_path_length": 4.423966,
+     "modularity": 0.499571,
+     "spectral_gap": 0.144737,
+     "assortativity": -0.12772
+    },
+    "start_hash": "2aa4d4700811",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.7632
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.295957,
+     "avg_path_length": 2.973467,
+     "modularity": 0.432374,
+     "spectral_gap": 0.218611,
+     "assortativity": -0.159773
+    },
+    "values": {
+     "clustering": 0.263446,
+     "avg_path_length": 3.868961,
+     "modularity": 0.421573,
+     "spectral_gap": 0.204125,
+     "assortativity": -0.243581
+    },
+    "start_hash": "644fafe6f51c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.773
+   },
+   {
+    "orig_target": 16,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.051634,
+     "avg_path_length": 3.339221,
+     "modularity": 0.504446,
+     "spectral_gap": 0.166069,
+     "assortativity": -0.018781
+    },
+    "values": {
+     "clustering": 0.020087,
+     "avg_path_length": 4.208149,
+     "modularity": 0.493966,
+     "spectral_gap": 0.152013,
+     "assortativity": -0.100103
+    },
+    "start_hash": "3ea0bf5fca68",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5538
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.560151,
+     "avg_path_length": 4.217425,
+     "modularity": 0.7817,
+     "spectral_gap": 0.031795,
+     "assortativity": 0.04242
+    },
+    "values": {
+     "clustering": 0.517292,
+     "avg_path_length": 5.397936,
+     "modularity": 0.767462,
+     "spectral_gap": 0.012699,
+     "assortativity": -0.068063
+    },
+    "start_hash": "55c1954988a0",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.4225
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.09753,
+     "avg_path_length": 2.846131,
+     "modularity": 0.373471,
+     "spectral_gap": 0.297984,
+     "assortativity": -0.140415
+    },
+    "values": {
+     "clustering": 0.064932,
+     "avg_path_length": 3.74401,
+     "modularity": 0.362642,
+     "spectral_gap": 0.28346,
+     "assortativity": -0.224446
+    },
+    "start_hash": "4a8bc98235da",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.8747
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.424063,
+     "avg_path_length": 4.248241,
+     "modularity": 0.653662,
+     "spectral_gap": 0.056727,
+     "assortativity": -0.02946
+    },
+    "values": {
+     "clustering": 0.396471,
+     "avg_path_length": 5.00825,
+     "modularity": 0.644495,
+     "spectral_gap": 0.044433,
+     "assortativity": -0.100588
+    },
+    "start_hash": "cfa2e18a310b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7596
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.359265,
+     "avg_path_length": 2.875075,
+     "modularity": 0.461231,
+     "spectral_gap": 0.197458,
+     "assortativity": -0.15474
+    },
+    "values": {
+     "clustering": 0.323625,
+     "avg_path_length": 3.856741,
+     "modularity": 0.449391,
+     "spectral_gap": 0.181578,
+     "assortativity": -0.246613
+    },
+    "start_hash": "7393b1437910",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.9486
+   },
+   {
+    "orig_target": 23,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.050328,
+     "avg_path_length": 3.174813,
+     "modularity": 0.419538,
+     "spectral_gap": 0.140886,
+     "assortativity": 0.004081
+    },
+    "values": {
+     "clustering": 0.034382,
+     "avg_path_length": 3.614038,
+     "modularity": 0.41424,
+     "spectral_gap": 0.133781,
+     "assortativity": -0.037026
+    },
+    "start_hash": "6bd2df9e7ffd",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.0249
+   },
+   {
+    "orig_target": 25,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.058502,
+     "avg_path_length": 3.233769,
+     "modularity": 0.476388,
+     "spectral_gap": 0.153713,
+     "assortativity": 0.029008
+    },
+    "values": {
+     "clustering": 0.021993,
+     "avg_path_length": 4.239382,
+     "modularity": 0.464259,
+     "spectral_gap": 0.137446,
+     "assortativity": -0.065106
+    },
+    "start_hash": "f425577779a3",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.7626
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.342019,
+     "avg_path_length": 3.573417,
+     "modularity": 0.654314,
+     "spectral_gap": 0.107872,
+     "assortativity": 0.070447
+    },
+    "values": {
+     "clustering": 0.284529,
+     "avg_path_length": 5.156937,
+     "modularity": 0.635215,
+     "spectral_gap": 0.082257,
+     "assortativity": -0.077753
+    },
+    "start_hash": "e528d411056f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.891
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.061805,
+     "avg_path_length": 2.959196,
+     "modularity": 0.356302,
+     "spectral_gap": 0.29487,
+     "assortativity": -0.072443
+    },
+    "values": {
+     "clustering": 0.022362,
+     "avg_path_length": 4.045612,
+     "modularity": 0.343199,
+     "spectral_gap": 0.277296,
+     "assortativity": -0.174119
+    },
+    "start_hash": "c4d5a547bf1a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6193
+   }
+  ],
+  "9": [
+   {
+    "orig_target": 0,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.40271,
+     "avg_path_length": 4.116482,
+     "modularity": 0.679001,
+     "spectral_gap": 0.060266,
+     "assortativity": 0.091844
+    },
+    "values": {
+     "clustering": 0.352978,
+     "avg_path_length": 5.486314,
+     "modularity": 0.662479,
+     "spectral_gap": 0.038107,
+     "assortativity": -0.036357
+    },
+    "start_hash": "0a50e424521b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.5052
+   },
+   {
+    "orig_target": 1,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.462426,
+     "avg_path_length": 2.992111,
+     "modularity": 0.506521,
+     "spectral_gap": 0.132347,
+     "assortativity": -0.169576
+    },
+    "values": {
+     "clustering": 0.440896,
+     "avg_path_length": 3.585135,
+     "modularity": 0.499368,
+     "spectral_gap": 0.122754,
+     "assortativity": -0.225076
+    },
+    "start_hash": "c71935796235",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.834
+   },
+   {
+    "orig_target": 2,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.083126,
+     "avg_path_length": 3.471055,
+     "modularity": 0.625357,
+     "spectral_gap": 0.129682,
+     "assortativity": -0.038564
+    },
+    "values": {
+     "clustering": 0.069134,
+     "avg_path_length": 3.856463,
+     "modularity": 0.620709,
+     "spectral_gap": 0.123448,
+     "assortativity": -0.074634
+    },
+    "start_hash": "3ed47363b8e5",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.0118
+   },
+   {
+    "orig_target": 4,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.054071,
+     "avg_path_length": 3.241005,
+     "modularity": 0.404822,
+     "spectral_gap": 0.170187,
+     "assortativity": -0.060495
+    },
+    "values": {
+     "clustering": 0.035518,
+     "avg_path_length": 3.752045,
+     "modularity": 0.398658,
+     "spectral_gap": 0.16192,
+     "assortativity": -0.108323
+    },
+    "start_hash": "3556f9d1cc73",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.504
+   },
+   {
+    "orig_target": 5,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.277328,
+     "avg_path_length": 3.458399,
+     "modularity": 0.580849,
+     "spectral_gap": 0.140618,
+     "assortativity": -0.012263
+    },
+    "values": {
+     "clustering": 0.23141,
+     "avg_path_length": 4.723176,
+     "modularity": 0.565594,
+     "spectral_gap": 0.120159,
+     "assortativity": -0.130632
+    },
+    "start_hash": "452af2f7f031",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 0.857
+   },
+   {
+    "orig_target": 6,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.072156,
+     "avg_path_length": 2.957538,
+     "modularity": 0.360322,
+     "spectral_gap": 0.295004,
+     "assortativity": -0.077827
+    },
+    "values": {
+     "clustering": 0.032865,
+     "avg_path_length": 4.039768,
+     "modularity": 0.347269,
+     "spectral_gap": 0.277498,
+     "assortativity": -0.179112
+    },
+    "start_hash": "a6ecbe845bec",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6397
+   },
+   {
+    "orig_target": 7,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.419345,
+     "avg_path_length": 4.166432,
+     "modularity": 0.67486,
+     "spectral_gap": 0.054513,
+     "assortativity": 0.04674
+    },
+    "values": {
+     "clustering": 0.377821,
+     "avg_path_length": 5.310168,
+     "modularity": 0.661065,
+     "spectral_gap": 0.036012,
+     "assortativity": -0.060301
+    },
+    "start_hash": "209f673b6c6b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3974
+   },
+   {
+    "orig_target": 8,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.476171,
+     "avg_path_length": 3.013417,
+     "modularity": 0.536972,
+     "spectral_gap": 0.094105,
+     "assortativity": -0.140835
+    },
+    "values": {
+     "clustering": 0.458608,
+     "avg_path_length": 3.497172,
+     "modularity": 0.531137,
+     "spectral_gap": 0.08628,
+     "assortativity": -0.186109
+    },
+    "start_hash": "0aa90874b188",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.1089
+   },
+   {
+    "orig_target": 9,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.070277,
+     "avg_path_length": 3.419217,
+     "modularity": 0.552205,
+     "spectral_gap": 0.122564,
+     "assortativity": -0.010627
+    },
+    "values": {
+     "clustering": 0.04409,
+     "avg_path_length": 4.140519,
+     "modularity": 0.543505,
+     "spectral_gap": 0.110896,
+     "assortativity": -0.078133
+    },
+    "start_hash": "55bff3bed74c",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0479
+   },
+   {
+    "orig_target": 11,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.046526,
+     "avg_path_length": 3.309071,
+     "modularity": 0.430491,
+     "spectral_gap": 0.216628,
+     "assortativity": -0.016008
+    },
+    "values": {
+     "clustering": 0.009345,
+     "avg_path_length": 4.333202,
+     "modularity": 0.418139,
+     "spectral_gap": 0.200062,
+     "assortativity": -0.111855
+    },
+    "start_hash": "284b27f6fd05",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.0881
+   },
+   {
+    "orig_target": 12,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.290667,
+     "avg_path_length": 3.512297,
+     "modularity": 0.616724,
+     "spectral_gap": 0.132461,
+     "assortativity": 0.017239
+    },
+    "values": {
+     "clustering": 0.241541,
+     "avg_path_length": 4.865428,
+     "modularity": 0.600404,
+     "spectral_gap": 0.110573,
+     "assortativity": -0.109399
+    },
+    "start_hash": "60c0afef465b",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4084
+   },
+   {
+    "orig_target": 13,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.109791,
+     "avg_path_length": 2.828693,
+     "modularity": 0.360479,
+     "spectral_gap": 0.292357,
+     "assortativity": -0.119514
+    },
+    "values": {
+     "clustering": 0.072763,
+     "avg_path_length": 3.848606,
+     "modularity": 0.348178,
+     "spectral_gap": 0.275859,
+     "assortativity": -0.214966
+    },
+    "start_hash": "d31b2b742a51",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.6481
+   },
+   {
+    "orig_target": 14,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.092952,
+     "avg_path_length": 3.252312,
+     "modularity": 0.458563,
+     "spectral_gap": 0.23479,
+     "assortativity": -0.048456
+    },
+    "values": {
+     "clustering": 0.054852,
+     "avg_path_length": 4.301743,
+     "modularity": 0.445906,
+     "spectral_gap": 0.217814,
+     "assortativity": -0.146671
+    },
+    "start_hash": "c50ea1bc6adb",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.302
+   },
+   {
+    "orig_target": 15,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.170165,
+     "avg_path_length": 2.870854,
+     "modularity": 0.396278,
+     "spectral_gap": 0.257156,
+     "assortativity": -0.113521
+    },
+    "values": {
+     "clustering": 0.130483,
+     "avg_path_length": 3.963865,
+     "modularity": 0.383095,
+     "spectral_gap": 0.239475,
+     "assortativity": -0.215815
+    },
+    "start_hash": "d38fc93ac940",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.3164
+   },
+   {
+    "orig_target": 16,
+    "family": "sbm",
+    "orig": {
+     "clustering": 0.049327,
+     "avg_path_length": 3.229849,
+     "modularity": 0.417129,
+     "spectral_gap": 0.168136,
+     "assortativity": -0.038643
+    },
+    "values": {
+     "clustering": 0.026442,
+     "avg_path_length": 3.860187,
+     "modularity": 0.409526,
+     "spectral_gap": 0.15794,
+     "assortativity": -0.097636
+    },
+    "start_hash": "1b195cc49c1a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.2852
+   },
+   {
+    "orig_target": 19,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.514755,
+     "avg_path_length": 3.998692,
+     "modularity": 0.767647,
+     "spectral_gap": 0.057265,
+     "assortativity": 0.011843
+    },
+    "values": {
+     "clustering": 0.475166,
+     "avg_path_length": 5.089145,
+     "modularity": 0.754495,
+     "spectral_gap": 0.039626,
+     "assortativity": -0.090211
+    },
+    "start_hash": "ee1a1ea2900d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.6014
+   },
+   {
+    "orig_target": 20,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.078813,
+     "avg_path_length": 2.901055,
+     "modularity": 0.365123,
+     "spectral_gap": 0.297914,
+     "assortativity": -0.001809
+    },
+    "values": {
+     "clustering": 0.026314,
+     "avg_path_length": 4.347098,
+     "modularity": 0.347682,
+     "spectral_gap": 0.274523,
+     "assortativity": -0.137142
+    },
+    "start_hash": "9ad5cf127f7d",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.0845
+   },
+   {
+    "orig_target": 21,
+    "family": "ws",
+    "orig": {
+     "clustering": 0.364325,
+     "avg_path_length": 3.984221,
+     "modularity": 0.662289,
+     "spectral_gap": 0.062275,
+     "assortativity": 0.008856
+    },
+    "values": {
+     "clustering": 0.328188,
+     "avg_path_length": 4.979585,
+     "modularity": 0.650284,
+     "spectral_gap": 0.046174,
+     "assortativity": -0.084299
+    },
+    "start_hash": "8fe03fa4c466",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 1.4261
+   },
+   {
+    "orig_target": 22,
+    "family": "holme_kim",
+    "orig": {
+     "clustering": 0.576176,
+     "avg_path_length": 3.195276,
+     "modularity": 0.608075,
+     "spectral_gap": 0.043305,
+     "assortativity": -0.139472
+    },
+    "values": {
+     "clustering": 0.564133,
+     "avg_path_length": 3.526984,
+     "modularity": 0.604074,
+     "spectral_gap": 0.037939,
+     "assortativity": -0.170516
+    },
+    "start_hash": "edd25a5f0af0",
+    "shift_id": "pc4+",
+    "mahal": 3.7687,
+    "mahal0": 3.5525
+   },
+   {
+    "orig_target": 25,
+    "family": "gaussian_part",
+    "orig": {
+     "clustering": 0.082714,
+     "avg_path_length": 3.381206,
+     "modularity": 0.532063,
+     "spectral_gap": 0.117963,
+     "assortativity": 0.256677
+    },
+    "values": {
+     "clustering": 0.024009,
+     "avg_path_length": 4.998198,
+     "modularity": 0.51256,
+     "spectral_gap": 0.091806,
+     "assortativity": 0.105345
+    },
+    "start_hash": "5eb0562de04f",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 3.6955
+   },
+   {
+    "orig_target": 26,
+    "family": "relaxed_caveman",
+    "orig": {
+     "clustering": 0.507758,
+     "avg_path_length": 3.980115,
+     "modularity": 0.760752,
+     "spectral_gap": 0.057382,
+     "assortativity": 0.003833
+    },
+    "values": {
+     "clustering": 0.468823,
+     "avg_path_length": 5.052537,
+     "modularity": 0.747817,
+     "spectral_gap": 0.040034,
+     "assortativity": -0.096534
+    },
+    "start_hash": "2ee81d170d94",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.4927
+   },
+   {
+    "orig_target": 27,
+    "family": "extended_ba",
+    "orig": {
+     "clustering": 0.075108,
+     "avg_path_length": 2.852764,
+     "modularity": 0.356078,
+     "spectral_gap": 0.328034,
+     "assortativity": -0.086311
+    },
+    "values": {
+     "clustering": 0.036899,
+     "avg_path_length": 3.905208,
+     "modularity": 0.343384,
+     "spectral_gap": 0.31101,
+     "assortativity": -0.184808
+    },
+    "start_hash": "95ab7042dd3a",
+    "shift_id": "pc4+",
+    "mahal": 3.5349,
+    "mahal0": 2.3693
+   }
+  ]
+ }
+}

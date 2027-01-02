@@ -1,0 +1,128 @@
+{
+ "n_targets": 280,
+ "ell_lower_bound": 1.9673366834170853,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "mean": {
+  "clustering": 0.2602838607142857,
+  "avg_path_length": 4.126454264285714,
+  "modularity": 0.5468921357142857,
+  "spectral_gap": 0.15111045714285715,
+  "assortativity": 0.04296480714285714
+ },
+ "sd": {
+  "clustering": 0.21332163509435004,
+  "avg_path_length": 2.031553918375907,
+  "modularity": 0.15402794335700495,
+  "spectral_gap": 0.09949976862143746,
+  "assortativity": 0.21174510395816867
+ },
+ "eigenvalues": [
+  0.04364793894278167,
+  0.05492436545082873,
+  0.22544285173610315,
+  0.6376733612748018,
+  4.038311482595484
+ ],
+ "participation_ratio": 1.49072768091742,
+ "eigvec_pc5": [
+  -0.1846827332593385,
+  0.11771269687944137,
+  0.7640368759252015,
+  0.588162374297708,
+  -0.1494947581561639
+ ],
+ "eigvec_pc4": [
+  -0.24088393403102923,
+  0.6966993913069333,
+  -0.11083176420769633,
+  -0.23010507214953319,
+  -0.6255820204353311
+ ],
+ "mahal_orig_median": 1.8571811768856006,
+ "mahal_orig_p90": 3.2127664074920275,
+ "D95": 3.5339104085732997,
+ "cells": {
+  "pc4+": {
+   "kept": 223,
+   "dropped": 57,
+   "drop_reasons": {
+    "lam": 43,
+    "C": 14
+   },
+   "mahal_median": 3.534910993512946,
+   "mahal_min": 3.5348977171938936,
+   "kept_by_family": {
+    "ws": 40,
+    "holme_kim": 40,
+    "extended_ba": 40,
+    "relaxed_caveman": 37,
+    "sbm": 36,
+    "gaussian_part": 30
+   }
+  },
+  "pc4-": {
+   "kept": 217,
+   "dropped": 63,
+   "drop_reasons": {
+    "ell_lb": 63
+   },
+   "mahal_median": 3.534911861435216,
+   "mahal_min": 3.5348986538868497,
+   "kept_by_family": {
+    "soft_rgg": 40,
+    "relaxed_caveman": 40,
+    "gaussian_part": 35,
+    "sbm": 33,
+    "ws": 32,
+    "holme_kim": 20,
+    "extended_ba": 17
+   }
+  },
+  "pc5+": {
+   "kept": 274,
+   "dropped": 6,
+   "drop_reasons": {
+    "C": 6
+   },
+   "mahal_median": 3.534909850902027,
+   "mahal_min": 3.534887474773759,
+   "kept_by_family": {
+    "ws": 40,
+    "holme_kim": 40,
+    "soft_rgg": 40,
+    "relaxed_caveman": 40,
+    "extended_ba": 40,
+    "gaussian_part": 39,
+    "sbm": 35
+   }
+  },
+  "pc5-": {
+   "kept": 225,
+   "dropped": 55,
+   "drop_reasons": {
+    "lam": 55
+   },
+   "mahal_median": 3.5349111600200427,
+   "mahal_min": 3.5348865256939344,
+   "kept_by_family": {
+    "holme_kim": 40,
+    "sbm": 40,
+    "gaussian_part": 40,
+    "extended_ba": 40,
+    "ws": 38,
+    "relaxed_caveman": 27
+   }
+  }
+ }
+}
